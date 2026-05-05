@@ -1,4 +1,5 @@
-import { decorativeAssets, getBackgroundAsset } from "../game/assets";
+import { type CSSProperties, useState } from "react";
+import { decorativeAssets } from "../game/assets";
 import { gameTitle, titleScreenCopy } from "../game/uiText";
 import type { GameAction } from "../game/state";
 import type { GameState } from "../game/types";
@@ -10,10 +11,13 @@ type Props = {
 };
 
 export default function TitleScreen({ state, hasProgress, dispatch }: Props) {
-  const background = getBackgroundAsset("courtMemory");
+  const [castImage] = useState(() =>
+    Math.random() < 0.5 ? decorativeAssets.castLineupOne : decorativeAssets.castLineupTwo
+  );
+  const castStyle = { "--cast-image": `url(${castImage})` } as CSSProperties;
 
   return (
-    <main className="title-screen" style={{ backgroundImage: `url(${background.path})` }}>
+    <main className="title-screen">
       <section className="title-copy">
         <p className="eyebrow">{titleScreenCopy.eyebrow}</p>
         <h1>{gameTitle}</h1>
@@ -35,9 +39,8 @@ export default function TitleScreen({ state, hasProgress, dispatch }: Props) {
           <p className="save-note">{state.completedEpisodeIds.length} episode saved in this browser.</p>
         ) : null}
       </section>
-      <div className="title-cast" aria-hidden="true">
-        <img src={decorativeAssets.castLineupOne} alt="" />
-        <img src={decorativeAssets.castLineupTwo} alt="" />
+      <div className="title-cast" aria-hidden="true" style={castStyle}>
+        <img src={castImage} alt="" />
       </div>
     </main>
   );

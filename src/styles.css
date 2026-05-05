@@ -686,27 +686,35 @@ blockquote {
 .title-screen {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(320px, 560px) minmax(260px, 1fr);
-  align-items: center;
+  grid-template-rows: minmax(245px, 31vh) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0;
+  height: 100vh;
   min-height: 100vh;
   overflow: hidden;
-  padding: clamp(1rem, 4vw, 4rem);
-  background-position: center;
-  background-size: cover;
+  padding: 0;
+  background: #090b0f;
 }
 
 .title-screen::before {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background:
-    linear-gradient(90deg, rgba(18, 19, 22, 0.9), rgba(18, 19, 22, 0.56) 58%, rgba(18, 19, 22, 0.36)),
-    linear-gradient(180deg, rgba(18, 19, 22, 0.12), rgba(18, 19, 22, 0.78));
+  content: none;
 }
 
 .title-copy {
   position: relative;
   z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  height: 100%;
+  padding: clamp(1.4rem, 3vw, 2.5rem) clamp(2rem, 6vw, 6rem);
+  border-right: 0;
+  border-bottom: 1px solid rgba(240, 207, 121, 0.32);
+  background:
+    linear-gradient(90deg, rgba(14, 16, 20, 0.96), rgba(14, 16, 20, 0.86)),
+    rgba(14, 16, 20, 0.84);
+  box-shadow: 0 12px 38px rgba(0, 0, 0, 0.38);
   color: #fff7df;
 }
 
@@ -715,14 +723,15 @@ blockquote {
 }
 
 .title-copy h1 {
-  max-width: 12ch;
-  margin-bottom: 1rem;
-  font-size: clamp(2.6rem, 8vw, 6.4rem);
-  line-height: 0.92;
+  max-width: none;
+  margin-bottom: 0.75rem;
+  font-size: clamp(2.6rem, 6.2vw, 5.8rem);
+  line-height: 0.96;
 }
 
 .title-copy p {
   max-width: 56ch;
+  margin-bottom: 0;
   font-size: 1.08rem;
 }
 
@@ -733,17 +742,44 @@ blockquote {
 .title-cast {
   position: relative;
   z-index: 1;
-  display: grid;
-  gap: 1rem;
-  justify-items: end;
-  opacity: 0.94;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(246, 225, 178, 0.92), rgba(204, 174, 119, 0.98) 68%),
+    #d8bd83;
+}
+
+.title-cast::before {
+  position: absolute;
+  inset: -18px;
+  content: "";
+  background-image: var(--cast-image);
+  background-position: center;
+  background-size: cover;
+  filter: blur(14px) saturate(0.85);
+  opacity: 0.28;
+  transform: scale(1.02);
+}
+
+.title-cast::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(180deg, rgba(222, 195, 139, 0.45), rgba(243, 225, 184, 0.16), rgba(192, 154, 91, 0.35));
 }
 
 .title-cast img {
-  width: min(42vw, 720px);
-  max-height: 38vh;
-  object-fit: contain;
-  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.52));
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  object-position: top center;
 }
 
 .episode-select-screen {
@@ -772,6 +808,8 @@ blockquote {
 }
 
 .episode-card {
+  display: grid;
+  grid-template-rows: 170px 1fr;
   overflow: hidden;
   border: 1px solid #c2ac75;
   border-radius: 8px;
@@ -784,19 +822,25 @@ blockquote {
 }
 
 .episode-thumb {
-  min-height: 170px;
   background-position: center;
   background-size: cover;
 }
 
 .episode-card-body {
   display: grid;
+  grid-template-rows: 1fr auto;
   gap: 0.75rem;
   padding: 1rem;
 }
 
-.episode-card-body h2,
-.episode-card-body p {
+.episode-card-copy {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+.episode-card-copy h2,
+.episode-card-copy p {
   margin-bottom: 0;
 }
 
@@ -835,8 +879,7 @@ blockquote {
   .court-header,
   .play-layout,
   .inventory-grid,
-  .testimony-scene,
-  .title-screen {
+  .testimony-scene {
     grid-template-columns: 1fr;
   }
 
@@ -855,11 +898,12 @@ blockquote {
   }
 
   .title-cast {
-    justify-items: center;
+    justify-content: center;
   }
 
   .title-cast img {
-    width: min(88vw, 760px);
+    width: 100%;
+    height: 100%;
   }
 
   .episode-grid {
@@ -870,6 +914,14 @@ blockquote {
 @media (max-width: 760px) {
   .app-shell {
     padding: 0.65rem;
+  }
+
+  .title-screen {
+    grid-template-rows: minmax(320px, 40vh) minmax(0, 1fr);
+  }
+
+  .title-copy {
+    padding: 2rem;
   }
 
   .court-header,

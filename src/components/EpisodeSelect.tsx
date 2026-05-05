@@ -18,7 +18,7 @@ export default function EpisodeSelect({ state, dispatch }: Props) {
           <h1>{gameTitle}</h1>
         </div>
         <button type="button" className="ghost-button" onClick={() => dispatch({ type: "GO_TO_TITLE" })}>
-          Title
+          Title Screen
         </button>
       </header>
 
@@ -39,12 +39,14 @@ export default function EpisodeSelect({ state, dispatch }: Props) {
                 aria-label={background.alt}
               />
               <div className="episode-card-body">
-                <p className="episode-kicker">{completed ? "Completed" : episode.status}</p>
-                <h2>
-                  {episode.title}: {episode.subtitle}
-                </h2>
-                <p>{episode.description}</p>
-                <p className="learning-goal">{episode.learningGoal}</p>
+                <div className="episode-card-copy">
+                  <p className="episode-kicker">{completed ? "Completed" : episode.status}</p>
+                  <h2>
+                    {episode.title}: {episode.subtitle}
+                  </h2>
+                  <p>{episode.description}</p>
+                  <p className="learning-goal">{episode.learningGoal}</p>
+                </div>
                 <button
                   type="button"
                   disabled={episode.status !== "available"}

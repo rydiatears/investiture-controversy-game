@@ -1,0 +1,89 @@
+import { useEffect, useMemo, useReducer } from "react";
+import CourtHeader from "./components/CourtHeader";
+import DialogueSceneView from "./components/DialogueSceneView";
+import EpisodeSelect from "./components/EpisodeSelect";
+import EvidenceDeck from "./components/EvidenceDeck";
+import EvidenceInventory from "./components/EvidenceInventory";
+import InvestigationSceneView from "./components/InvestigationSceneView";
+import ReflectionSceneView from "./components/ReflectionSceneView";
+import SummarySceneView from "./components/SummarySceneView";
+import TestimonySceneView from "./components/TestimonySceneView";
+import TitleScreen from "./components/TitleScreen";
+import { getEpisode } from "./game/episodes";
+import { getScene } from "./game/scenes";
+import { gameReducer, loadGameState, saveGameState } from "./game/state";
+import type { Scene } from "./game/types";
+
+export default function App() {
+  const [state, dispatch] = useReducer(gameReducer, undefined, loadGameState);
+  const currentScene = getScene(state.currentSceneId);
+  const currentEpisode = getEpisode(state.currentEpisodeId);
+
+  useEffect(() => {
+    saveGameState(state);
+  }, [state]);
+
+  const hasProgress = useMemo(
+    () => Boolean(state.currentEpisodeId && state.currentSceneId) || state.completedEpisodeIds.length > 0,
+    [state.completedEpisodeIds.length, state.currentEpisodeId, state.currentSceneId]
+  );
+
+  if (state.appMode === "title") {
+    return <TitleScreen state={state} hasProgress={hasProgress} dispatch={dispatch} />;
+  }
+
+  if (state.appMode === "episodeSelect") {
+    return <EpisodeSelect state={state} dispatch={dispatch} />;
+  }
+
+  return (
+    <main className="app-shell">
+      <CourtHeader
+        episode={currentEpisode}
+        scene={currentScene}
+        score={state.authorityScore}
+        onTitle={() => dispatch({ type: "GO_TO_TITLE" })}
+        onEpisodeSelect={() => dispatch({ type: "GO_TO_EPISODE_SELECT" })}
+        onReset={() => dispatch({ type: "RESET_SAVE" })}
+      />
+      <div className="play-layout">
+        <EvidenceDeck state={state} dispatch={dispatch} />
+        <section className="stage-shell" aria-live="polite">
+          {state.appMode === "evidenceInventory" ? (
+            <EvidenceInventory state={state} dispatch={dispatch} />
+          ) : (
+            <SceneRouter scene={currentScene} />
+          )}
+        </section>
+      </div>
+    </main>
+  );
+
+  function SceneRouter({ scene }: { scene: Scene | undefined }) {
+    if (!scene) {
+      return (
+        <section className="empty-stage">
+          <h1>Case file unavailable</h1>
+          <button type="button" onClick={() => dispatch({ type: "GO_TO_EPISODE_SELECT" })}>
+            Return to Episode Select
+          </button>
+        </section>
+      );
+    }
+
+    switch (scene.type) {
+      case "dialogue":
+        return <DialogueSceneView scene={scene} state={state} dispatch={dispatch} />;
+      case "investigation":
+        return <InvestigationSceneView scene={scene} state={state} dispatch={dispatch} />;
+      case "testimony":
+        return <TestimonySceneView scene={scene} state={state} dispatch={dispatch} />;
+      case "reflection":
+        return <ReflectionSceneView scene={scene} dispatch={dispatch} />;
+      case "summary":
+        return <SummarySceneView scene={scene} state={state} dispatch={dispatch} />;
+      default:
+        return null;
+    }
+  }
+}

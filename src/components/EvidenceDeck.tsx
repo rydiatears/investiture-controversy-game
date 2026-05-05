@@ -1,0 +1,63 @@
+import { decorativeAssets, evidenceCardSkins, getEvidenceAsset } from "../game/assets";
+import { getEvidence, getEpisodeEvidence } from "../game/evidence";
+import { uiFeedback } from "../game/feedback";
+import type { GameAction } from "../game/state";
+import type { GameState } from "../game/types";
+
+type Props = {
+  state: GameState;
+  dispatch: React.Dispatch<GameAction>;
+};
+
+export default function EvidenceDeck({ state, dispatch }: Props) {
+  const episodeId = state.currentEpisodeId;
+  const unlockedIds = episodeId ? state.unlockedEvidenceIdsByEpisode[episodeId] ?? [] : [];
+  const episodeEvidence = episodeId ? getEpisodeEvidence(episodeId) : [];
+  const unlockedEvidence = unlockedIds.map((id) => getEvidence(id)).filter(Boolean);
+
+  return (
+    <aside className="evidence-deck" style={{ backgroundImage: `url(${evidenceCardSkins.panelPath})` }}>
+      <div className="deck-header">
+        <div>
+          <p className="eyebrow">Evidence Deck</p>
+          <h2>{unlockedEvidence.length}/{episodeEvidence.length}</h2>
+        </div>
+        <button type="button" onClick={() => dispatch({ type: "OPEN_INVENTORY" })}>
+          Open Deck
+        </button>
+      </div>
+
+      <div className="mini-card-list">
+        {unlockedEvidence.length === 0 ? <p className="quiet-note">{uiFeedback.inventoryEmpty}</p> : null}
+        {unlockedEvidence.map((item) => {
+          if (!item) return null;
+          const asset = getEvidenceAsset(item.assetId);
+          const selected = state.selectedEvidenceId === item.id;
+          const badge =
+            item.affiliation === "imperial"
+              ? decorativeAssets.sourceBadgeImperial
+              : item.affiliation === "papal"
+                ? decorativeAssets.sourceBadgePapal
+                : decorativeAssets.sourceBadgeArchive;
+
+          return (
+            <button
+              type="button"
+              key={item.id}
+              className={`mini-evidence-card ${selected ? "selected" : ""}`}
+              style={{
+                backgroundImage: `url(${selected ? evidenceCardSkins.selectedPath : evidenceCardSkins.neutralPath})`
+              }}
+              onClick={() => dispatch({ type: "SELECT_EVIDENCE", evidenceId: item.id })}
+            >
+              {asset?.iconPath ? <img className="mini-evidence-icon" src={asset.iconPath} alt={asset.alt} /> : null}
+              <img className="source-badge" src={badge} alt="" aria-hidden="true" />
+              <span>{item.title}</span>
+            </button>
+          );
+        })}
+      </div>
+      {state.lastFeedback ? <p className="deck-feedback">{state.lastFeedback}</p> : null}
+    </aside>
+  );
+}

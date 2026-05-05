@@ -1,0 +1,303 @@
+export type AppMode =
+  | "title"
+  | "episodeSelect"
+  | "dialogue"
+  | "investigation"
+  | "evidenceInventory"
+  | "testimony"
+  | "reflection"
+  | "summary";
+
+export type SceneMode = Exclude<AppMode, "title" | "episodeSelect" | "evidenceInventory">;
+
+export type EpisodeStatus = "available" | "planned" | "locked";
+
+export type AuthorityScore = {
+  historicalClarity: number;
+  nuance: number;
+  sourceUse: number;
+  settlementQuality: number;
+};
+
+export type AuthorityScoreKey = keyof AuthorityScore;
+
+export type CharacterFrameId =
+  | "neutral"
+  | "confident"
+  | "thoughtful"
+  | "stern"
+  | "startled"
+  | "defensive"
+  | "humbled"
+  | "formal";
+
+export type Character = {
+  id: string;
+  displayName: string;
+  shortName: string;
+  role: string;
+  description: string;
+  defaultFrameId: CharacterFrameId;
+};
+
+export type DialogueLine = {
+  id: string;
+  speakerId: string;
+  text: string;
+  frameId?: CharacterFrameId;
+};
+
+export type CharacterPlacement = {
+  characterId: string;
+  position: "left" | "center" | "right";
+  frameId?: CharacterFrameId;
+};
+
+export type InvestigationHotspot = {
+  id: string;
+  label: string;
+  rect: {
+    xPct: number;
+    yPct: number;
+    widthPct: number;
+    heightPct: number;
+  };
+  evidenceId?: string;
+  sourceDocumentId?: string;
+  description: string;
+  collectFeedback: string;
+};
+
+export type EvidenceAffiliation = "imperial" | "papal" | "archive" | "mixed";
+
+export type Evidence = {
+  id: string;
+  episodeId: string;
+  title: string;
+  shortDescription: string;
+  inspectText: string;
+  teachingPoint: string;
+  assetId: string;
+  sourceDocumentId?: string;
+  sourceNote?: string;
+  affiliation: EvidenceAffiliation;
+  tags: string[];
+  glossary?: Record<string, string>;
+};
+
+export type SourceLine = {
+  id: string;
+  text: string;
+  isKey?: boolean;
+  glossaryTerms?: string[];
+};
+
+export type SourceDocument = {
+  id: string;
+  episodeId: string;
+  title: string;
+  artifactType: "codex" | "letter" | "scroll";
+  historicalDate?: string;
+  sourceNote: string;
+  citation: string;
+  excerpt: SourceLine[];
+  glossary?: Record<string, string>;
+  keyIdea: string;
+  evidenceId?: string;
+  requiredForProgress?: boolean;
+};
+
+export type Misconception =
+  | "bishops_only_religious"
+  | "investiture_only_symbolic"
+  | "bishoprics_not_political"
+  | "single_side_simple_answer"
+  | "source_not_connected";
+
+export type FeedbackRecord = {
+  id: string;
+  episodeId: string;
+  kind: "success" | "misconception" | "hint";
+  misconception?: Misconception;
+  evidenceUsed?: string[];
+  message: string;
+};
+
+export type TestimonyStatement = {
+  id: string;
+  speakerId: string;
+  text: string;
+  pressFeedback: string;
+  contradictionId?: string;
+};
+
+export type Contradiction = {
+  id: string;
+  statementId: string;
+  acceptedEvidenceIds: string[];
+  successFeedback: string;
+  failureFeedback: string;
+  misconception: Misconception;
+  unlocks?: {
+    evidenceIds?: string[];
+    sceneIds?: string[];
+    sourceDocumentIds?: string[];
+  };
+  scoreDelta: Partial<AuthorityScore>;
+};
+
+export type DialogueScene = {
+  id: string;
+  episodeId: string;
+  type: "dialogue";
+  title: string;
+  backgroundId: string;
+  lines: DialogueLine[];
+  characterPlacements: CharacterPlacement[];
+  nextSceneId: string;
+};
+
+export type InvestigationScene = {
+  id: string;
+  episodeId: string;
+  type: "investigation";
+  title: string;
+  backgroundId: string;
+  introduction: string;
+  hotspots: InvestigationHotspot[];
+  requiredEvidenceIds: string[];
+  incompleteFeedback: string;
+  completeFeedback: string;
+  nextSceneId: string;
+};
+
+export type TestimonyScene = {
+  id: string;
+  episodeId: string;
+  type: "testimony";
+  title: string;
+  backgroundId: string;
+  witnessId: string;
+  openingPrompt: string;
+  statements: TestimonyStatement[];
+  contradictions: Contradiction[];
+  completeFeedback: string;
+  nextSceneId: string;
+};
+
+export type ReflectionScene = {
+  id: string;
+  episodeId: string;
+  type: "reflection";
+  title: string;
+  body: string;
+  keyTakeaways: string[];
+  nextSceneId: string;
+};
+
+export type SummaryScene = {
+  id: string;
+  episodeId: string;
+  type: "summary";
+  title: string;
+  body: string;
+  teacherNote: string;
+};
+
+export type Scene = DialogueScene | InvestigationScene | TestimonyScene | ReflectionScene | SummaryScene;
+
+export type Episode = {
+  id: string;
+  title: string;
+  subtitle: string;
+  sequence: number;
+  status: EpisodeStatus;
+  description: string;
+  learningGoal: string;
+  startSceneId?: string;
+  thumbnailBackgroundId: string;
+};
+
+export type SettlementClause = {
+  id: string;
+  text: string;
+  historicallyCorrect: boolean;
+  category: "spiritual" | "secular" | "overreach" | "chaos";
+  explanation: string;
+};
+
+export type GameState = {
+  saveVersion: number;
+  appMode: AppMode;
+  currentEpisodeId?: string;
+  currentSceneId?: string;
+  currentDialoguePosition: number;
+  unlockedEvidenceIdsByEpisode: Record<string, string[]>;
+  selectedEvidenceId?: string;
+  solvedContradictionIdsByEpisode: Record<string, string[]>;
+  completedEpisodeIds: string[];
+  inspectedEvidenceIdsByEpisode: Record<string, string[]>;
+  readSourceDocumentIdsByEpisode: Record<string, string[]>;
+  authorityScore: AuthorityScore;
+  activeTestimonyStatementId?: string;
+  feedbackRecords: FeedbackRecord[];
+  lastFeedback?: string;
+};
+
+export type SpriteFrame = {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  anchorX: number;
+  anchorY: number;
+  column: number;
+  row: number;
+  alt: string;
+};
+
+export type CharacterSpriteAsset = {
+  id: string;
+  characterId: string;
+  path: string;
+  sheetWidth: number;
+  sheetHeight: number;
+  columns: number;
+  rows: number;
+  frameWidth: number;
+  frameHeight: number;
+  frames: Record<CharacterFrameId, SpriteFrame>;
+};
+
+export type BackgroundAsset = {
+  id: string;
+  path: string;
+  sceneUse: string[];
+  alt: string;
+};
+
+export type EvidenceAsset = {
+  id: string;
+  pickupPath?: string;
+  inspectPath?: string;
+  iconPath?: string;
+  alt: string;
+};
+
+export type EvidenceCardSkinAsset = {
+  neutralPath: string;
+  selectedPath: string;
+  lockedPath: string;
+  panelPath: string;
+};
+
+export type SourceReaderFrameAsset = {
+  artifactType: SourceDocument["artifactType"];
+  path: string;
+  textSafeArea: {
+    leftPct: number;
+    topPct: number;
+    widthPct: number;
+    heightPct: number;
+  };
+};

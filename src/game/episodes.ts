@@ -1,0 +1,50 @@
+import type { Episode } from "./types";
+
+export const episodes: Episode[] = [
+  {
+    id: "episode-1",
+    title: "Episode 1",
+    subtitle: "The Bishop's Ring",
+    sequence: 1,
+    status: "available",
+    description: "Investigate why bishops mattered to royal power before the larger conflict begins.",
+    learningGoal:
+      "Explain that bishops were spiritual leaders whose offices could also hold land, income, legal rights, loyalty obligations, and political power.",
+    startSceneId: "ep1-opening-court",
+    thumbnailBackgroundId: "royalChapel"
+  },
+  {
+    id: "episode-2",
+    title: "Episode 2",
+    subtitle: "False Monk, False King",
+    sequence: 2,
+    status: "planned",
+    description: "Future case about Henry IV, Gregory VII, and competing claims of sacred authority.",
+    learningGoal: "Compare royal and papal authority claims in 1076.",
+    thumbnailBackgroundId: "wormsAssembly"
+  },
+  {
+    id: "episode-3",
+    title: "Episode 3",
+    subtitle: "Snow at Canossa",
+    sequence: 3,
+    status: "planned",
+    description: "Future case about repentance, politics, and the crisis after excommunication.",
+    learningGoal: "Explain why Canossa was both religious and political.",
+    thumbnailBackgroundId: "canossaCourtyard"
+  },
+  {
+    id: "episode-4",
+    title: "Episode 4",
+    subtitle: "The Concordat Clause",
+    sequence: 4,
+    status: "planned",
+    description: "Future settlement case about separating spiritual investiture from secular regalia.",
+    learningGoal: "Build a historically sound compromise based on the Concordat of Worms.",
+    thumbnailBackgroundId: "wormsSettlement"
+  }
+];
+
+export function getEpisode(episodeId: string | undefined): Episode | undefined {
+  return episodes.find((episode) => episode.id === episodeId);
+}

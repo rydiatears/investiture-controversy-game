@@ -1,0 +1,24 @@
+{
+  "characterId": "bishop_anselm",
+  "displayName": "Bishop Anselm of Fictionalburg",
+  "status": "concept_reference_not_final_sprite",
+  "files": {
+    "conceptSheet": "bishop_anselm_concept_sheet.png",
+    "mainReference": "anselm_reference_main.png",
+    "neutralReference": "anselm_reference_neutral.png",
+    "nervousReference": "anselm_reference_nervous.png",
+    "startledReference": "anselm_reference_startled.png",
+    "defensiveReference": "anselm_reference_defensive.png"
+  },
+  "recommendedFinalSprites": [
+    "anselm_neutral.png",
+    "anselm_confident.png",
+    "anselm_nervous.png",
+    "anselm_startled.png",
+    "anselm_defensive.png",
+    "anselm_humbled.png",
+    "anselm_oath.png",
+    "anselm_crozier.png",
+    "anselm_contradicted.png"
+  ]
+}

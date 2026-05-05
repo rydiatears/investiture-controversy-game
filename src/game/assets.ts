@@ -1,0 +1,278 @@
+import courtMemory from "../assets/backgrounds/court-of-historical-memory.png";
+import royalChapel from "../assets/backgrounds/royal-chapel-investiture.png";
+import wormsAssembly from "../assets/backgrounds/worms-imperial-assembly.png";
+import canossaCourtyard from "../assets/backgrounds/canossa-snowy-courtyard.png";
+import wormsSettlement from "../assets/backgrounds/worms-settlement-chamber.png";
+import archiveLibrary from "../assets/backgrounds/archive-library-investigation.png";
+
+import judgeHistoriaSprite from "../assets/characters/judge_historia/sprites/judge-historia-sprite-sheet.png";
+import bishopAnselmSprite from "../assets/characters/bishop_anselm/sprites/bishop-anselm-sprite-sheet.png";
+import chancellorOttoSprite from "../assets/characters/chancellor_otto/sprites/chancellor-otto-sprite-sheet.png";
+import magisterCanonSprite from "../assets/characters/magister_canon/sprites/magister-canon-sprite-sheet.png";
+import henrySprite from "../assets/characters/henry_iv/sprites/henry-iv-sprite-sheet.png";
+import gregorySprite from "../assets/characters/gregory_vii/sprites/gregory-vii-sprite-sheet.png";
+import matildaSprite from "../assets/characters/countess_matilda/sprites/countess-matilda-sprite-sheet.png";
+import abbotHughSprite from "../assets/characters/abbot_hugh/sprites/abbot-hugh-sprite-sheet.png";
+
+import castLineupOne from "../assets/characters/approval/batch-1-lineup.png";
+import castLineupTwo from "../assets/characters/approval/batch-2-lineup.png";
+
+import ringStaffPickup from "../assets/evidence/pickups/ring-and-staff-display.png";
+import oathPickup from "../assets/evidence/pickups/oath-of-fealty-parchment.png";
+import landsMapPickup from "../assets/evidence/pickups/bishopric-lands-map.png";
+import ledgerPickup from "../assets/evidence/pickups/royal-service-ledger.png";
+import dictatusPickup from "../assets/evidence/pickups/dictatus-papae-codex.png";
+import henryLetterPickup from "../assets/evidence/pickups/henry-iv-sealed-letter.png";
+import excommunicationPickup from "../assets/evidence/pickups/excommunication-decree.png";
+import augsburgPickup from "../assets/evidence/pickups/augsburg-assembly-notice.png";
+import rudolfPickup from "../assets/evidence/pickups/rudolf-anti-king-notice.png";
+import concordatPickup from "../assets/evidence/pickups/concordat-draft-scroll.png";
+
+import evidenceCardNeutral from "../assets/evidence/cards/evidence-card-neutral.png";
+import evidenceCardSelected from "../assets/evidence/cards/evidence-card-selected.png";
+import evidenceCardLocked from "../assets/evidence/cards/evidence-card-locked.png";
+import inventoryPanelFrame from "../assets/evidence/cards/inventory-panel-frame.png";
+
+import sourceBadgeArchive from "../assets/evidence/icons/source-badge-archive.png";
+import sourceBadgeImperial from "../assets/evidence/icons/source-badge-imperial.png";
+import sourceBadgePapal from "../assets/evidence/icons/source-badge-papal.png";
+import markerContradiction from "../assets/evidence/icons/marker-contradiction.png";
+import markerImportant from "../assets/evidence/icons/marker-important.png";
+import markerReadRequired from "../assets/evidence/icons/marker-read-required.png";
+
+import codexFrame from "../assets/ui/source-reader/reader-open-codex-frame.png";
+import letterFrame from "../assets/ui/source-reader/reader-imperial-letter-frame.png";
+import scrollFrame from "../assets/ui/source-reader/reader-scroll-frame.png";
+
+import type {
+  BackgroundAsset,
+  CharacterFrameId,
+  CharacterSpriteAsset,
+  EvidenceAsset,
+  EvidenceCardSkinAsset,
+  SourceReaderFrameAsset,
+  SpriteFrame
+} from "./types";
+
+export const decorativeAssets = {
+  castLineupOne,
+  castLineupTwo,
+  sourceBadgeArchive,
+  sourceBadgeImperial,
+  sourceBadgePapal,
+  markerContradiction,
+  markerImportant,
+  markerReadRequired
+};
+
+export const backgroundAssets: Record<string, BackgroundAsset> = {
+  courtMemory: {
+    id: "courtMemory",
+    path: courtMemory,
+    sceneUse: ["dialogue", "testimony", "title"],
+    alt: "A candlelit medieval court chamber prepared for historical judgment."
+  },
+  royalChapel: {
+    id: "royalChapel",
+    path: royalChapel,
+    sceneUse: ["investigation", "dialogue"],
+    alt: "A royal chapel with investiture objects arranged for examination."
+  },
+  wormsAssembly: {
+    id: "wormsAssembly",
+    path: wormsAssembly,
+    sceneUse: ["futureEpisode"],
+    alt: "A formal imperial assembly hall at Worms."
+  },
+  archiveLibrary: {
+    id: "archiveLibrary",
+    path: archiveLibrary,
+    sceneUse: ["futureEpisode", "sourceReader"],
+    alt: "A medieval archive library with shelves and manuscript tables."
+  },
+  canossaCourtyard: {
+    id: "canossaCourtyard",
+    path: canossaCourtyard,
+    sceneUse: ["futureEpisode"],
+    alt: "A snowy courtyard at Canossa."
+  },
+  wormsSettlement: {
+    id: "wormsSettlement",
+    path: wormsSettlement,
+    sceneUse: ["futureEpisode", "summary"],
+    alt: "A settlement chamber prepared for negotiation."
+  }
+};
+
+const frame = (
+  column: number,
+  row: number,
+  width: number,
+  height: number,
+  alt: string
+): SpriteFrame => ({
+  x: column * width,
+  y: row * height,
+  width,
+  height,
+  anchorX: 0.5,
+  anchorY: 1,
+  column,
+  row,
+  alt
+});
+
+const sharedFrames = (width = 512, height = 512): Record<CharacterFrameId, SpriteFrame> => ({
+  neutral: frame(0, 0, width, height, "Neutral courtroom portrait."),
+  thoughtful: frame(1, 0, width, height, "Thoughtful courtroom portrait."),
+  stern: frame(2, 0, width, height, "Stern courtroom portrait."),
+  startled: frame(0, 1, width, height, "Startled courtroom portrait."),
+  humbled: frame(1, 1, width, height, "Humbled courtroom portrait."),
+  confident: frame(2, 1, width, height, "Confident courtroom portrait."),
+  defensive: frame(0, 1, width, height, "Defensive courtroom portrait."),
+  formal: frame(2, 1, width, height, "Formal courtroom portrait.")
+});
+
+const spriteAsset = (
+  id: string,
+  characterId: string,
+  path: string,
+  sheetWidth = 1536,
+  sheetHeight = 1024
+): CharacterSpriteAsset => {
+  const width = sheetWidth / 3;
+  const height = sheetHeight / 2;
+  return {
+    id,
+    characterId,
+    path,
+    sheetWidth,
+    sheetHeight,
+    columns: 3,
+    rows: 2,
+    frameWidth: width,
+    frameHeight: height,
+    frames: sharedFrames(width, height)
+  };
+};
+
+export const characterSpriteAssets: Record<string, CharacterSpriteAsset> = {
+  judge_historia: spriteAsset("judge-historia-sheet", "judge_historia", judgeHistoriaSprite),
+  bishop_anselm: spriteAsset("bishop-anselm-sheet", "bishop_anselm", bishopAnselmSprite, 1402, 1024),
+  chancellor_otto: spriteAsset("chancellor-otto-sheet", "chancellor_otto", chancellorOttoSprite),
+  magister_canon: spriteAsset("magister-canon-sheet", "magister_canon", magisterCanonSprite),
+  henry_iv: spriteAsset("henry-iv-sheet", "henry_iv", henrySprite),
+  gregory_vii: spriteAsset("gregory-vii-sheet", "gregory_vii", gregorySprite),
+  countess_matilda: spriteAsset("countess-matilda-sheet", "countess_matilda", matildaSprite),
+  abbot_hugh: spriteAsset("abbot-hugh-sheet", "abbot_hugh", abbotHughSprite)
+};
+
+export const evidenceAssets: Record<string, EvidenceAsset> = {
+  ringStaff: {
+    id: "ringStaff",
+    pickupPath: ringStaffPickup,
+    inspectPath: ringStaffPickup,
+    iconPath: ringStaffPickup,
+    alt: "A bishop's ring and staff displayed together."
+  },
+  oathFealty: {
+    id: "oathFealty",
+    pickupPath: oathPickup,
+    inspectPath: oathPickup,
+    iconPath: oathPickup,
+    alt: "A sealed parchment representing an oath of fealty."
+  },
+  bishopricLands: {
+    id: "bishopricLands",
+    pickupPath: landsMapPickup,
+    inspectPath: landsMapPickup,
+    iconPath: landsMapPickup,
+    alt: "A map showing the lands attached to a bishopric."
+  },
+  royalServiceLedger: {
+    id: "royalServiceLedger",
+    pickupPath: ledgerPickup,
+    inspectPath: ledgerPickup,
+    iconPath: ledgerPickup,
+    alt: "A royal ledger recording services and obligations."
+  },
+  dictatusPapae: {
+    id: "dictatusPapae",
+    pickupPath: dictatusPickup,
+    inspectPath: dictatusPickup,
+    iconPath: dictatusPickup,
+    alt: "A closed codex representing a papal reform document."
+  },
+  henryLetter: {
+    id: "henryLetter",
+    pickupPath: henryLetterPickup,
+    inspectPath: henryLetterPickup,
+    iconPath: henryLetterPickup,
+    alt: "A sealed royal letter."
+  },
+  excommunication: {
+    id: "excommunication",
+    pickupPath: excommunicationPickup,
+    inspectPath: excommunicationPickup,
+    iconPath: excommunicationPickup,
+    alt: "A sealed decree document."
+  },
+  augsburgNotice: {
+    id: "augsburgNotice",
+    pickupPath: augsburgPickup,
+    inspectPath: augsburgPickup,
+    iconPath: augsburgPickup,
+    alt: "A parchment notice for an assembly."
+  },
+  rudolfNotice: {
+    id: "rudolfNotice",
+    pickupPath: rudolfPickup,
+    inspectPath: rudolfPickup,
+    iconPath: rudolfPickup,
+    alt: "A tall notice naming a rival king."
+  },
+  concordatDraft: {
+    id: "concordatDraft",
+    pickupPath: concordatPickup,
+    inspectPath: concordatPickup,
+    iconPath: concordatPickup,
+    alt: "A scroll representing a draft settlement."
+  }
+};
+
+export const evidenceCardSkins: EvidenceCardSkinAsset = {
+  neutralPath: evidenceCardNeutral,
+  selectedPath: evidenceCardSelected,
+  lockedPath: evidenceCardLocked,
+  panelPath: inventoryPanelFrame
+};
+
+export const sourceReaderFrames: Record<SourceReaderFrameAsset["artifactType"], SourceReaderFrameAsset> = {
+  codex: {
+    artifactType: "codex",
+    path: codexFrame,
+    textSafeArea: { leftPct: 16, topPct: 18, widthPct: 68, heightPct: 58 }
+  },
+  letter: {
+    artifactType: "letter",
+    path: letterFrame,
+    textSafeArea: { leftPct: 24, topPct: 17, widthPct: 52, heightPct: 62 }
+  },
+  scroll: {
+    artifactType: "scroll",
+    path: scrollFrame,
+    textSafeArea: { leftPct: 20, topPct: 15, widthPct: 60, heightPct: 64 }
+  }
+};
+
+export function getBackgroundAsset(id: string): BackgroundAsset {
+  return backgroundAssets[id] ?? backgroundAssets.courtMemory;
+}
+
+export function getEvidenceAsset(id: string): EvidenceAsset | undefined {
+  return evidenceAssets[id];
+}
+
+export function getCharacterSpriteAsset(characterId: string): CharacterSpriteAsset | undefined {
+  return characterSpriteAssets[characterId];
+}

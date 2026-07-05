@@ -41,33 +41,47 @@ export const scenes: Scene[] = [
         speakerId: "judge_historia",
         frameId: "stern",
         text:
-          "The Court of Historical Memory is now in session. Today's question is why kings cared so fiercely about appointing bishops."
+          "This court does not try men. It tries accounts. Today it rules on what the record will say about the investiture of bishops — and what this record says, every chronicle and schoolroom will repeat."
       },
       {
         id: "ep1-open-2",
-        speakerId: "judge_historia",
-        frameId: "thoughtful",
+        speakerId: "chancellor_otto",
+        frameId: "formal",
         text:
-          "Do not begin by choosing a favorite side. Begin by asking what a bishop actually held."
+          "Bishop Anselm has petitioned the court. He asks the record to state that investiture was a purely spiritual rite — ring, staff, prayer — and that the king's part in it was courtesy. Nothing more."
       },
       {
         id: "ep1-open-3",
         speakerId: "junior_advocate",
-        text: "Spiritual office, surely. But the case file suggests there is more hidden under the vestments."
+        text: "And if the court grants the petition?"
       },
       {
         id: "ep1-open-4",
         speakerId: "chancellor_otto",
         frameId: "confident",
         text:
-          "Hidden? Hardly. Lands, income, rights, counsel, service. A careful ruler notices those things."
+          "Then that is what happened, Advocate. Forever. I have retained you because half the truth, once sealed, is worse than a lie — it cannot even be argued with."
       },
       {
         id: "ep1-open-5",
         speakerId: "judge_historia",
         frameId: "stern",
         text:
-          "Then investigate the investiture setting. Bring this court evidence, not guesses."
+          "Mind your tone, Chancellor. The bishop's half is true. The ring and the staff are sacred, and no finding of this court will make them less so."
+      },
+      {
+        id: "ep1-open-6",
+        speakerId: "chancellor_otto",
+        frameId: "thoughtful",
+        text:
+          "I do not ask the court to make them less. I ask it to notice what else a man was handed when he was handed the staff."
+      },
+      {
+        id: "ep1-open-7",
+        speakerId: "judge_historia",
+        frameId: "stern",
+        text:
+          "Then bring evidence. The record keeps what is proven — not what is argued loudly. Advocate, the investiture chapel has been preserved for examination. Begin there."
       }
     ],
     nextSceneId: "ep1-royal-chapel-investigation"
@@ -237,6 +251,87 @@ export const scenes: Scene[] = [
     contradictions: episodeOneContradictions,
     completeFeedback:
       "The contradictions are resolved. The court can now explain why the bishop's office stood in two worlds.",
+    nextSceneIdByPerformance: { strong: "ep1-closing-strong", weak: "ep1-closing-weak", maxMissesForStrong: 2 },
+    nextSceneId: "ep1-closing-strong"
+  },
+  {
+    id: "ep1-closing-strong",
+    episodeId: "episode-1",
+    type: "dialogue",
+    title: "The Record Is Sealed",
+    backgroundId: "courtMemory",
+    focusSpeakerOnly: true,
+    characterPlacements: [
+      { characterId: "judge_historia", position: "center", frameId: "formal" },
+      { characterId: "bishop_anselm", position: "left", frameId: "humbled" },
+      { characterId: "chancellor_otto", position: "right", frameId: "confident" }
+    ],
+    lines: [
+      {
+        id: "ep1-closing-strong-1",
+        speakerId: "judge_historia",
+        frameId: "formal",
+        text:
+          "The court finds as follows, and the record will carry it: the ring and the staff are sacred signs, and the ceremony that bestows them is a sacred rite. The court further finds that the same ceremony bound office to land, land to service, and service to the king. Both findings are true. Neither is complete without the other."
+      },
+      {
+        id: "ep1-closing-strong-2",
+        speakerId: "bishop_anselm",
+        frameId: "humbled",
+        text:
+          "Then write also that we prayed, Judge. That the men who held these lands also kept vigils, fed the poor, and buried the dead. If the record must keep both, let it keep both."
+      },
+      {
+        id: "ep1-closing-strong-3",
+        speakerId: "judge_historia",
+        frameId: "thoughtful",
+        text: "It will, Bishop. That is the only kind of record worth sealing."
+      },
+      {
+        id: "ep1-closing-strong-4",
+        speakerId: "chancellor_otto",
+        frameId: "confident",
+        text:
+          "A clean day's work, Advocate. Half-truths die quietly when someone makes them answer questions. Remember how this felt — the next case will not be so gentle."
+      }
+    ],
+    nextSceneId: "ep1-reflection"
+  },
+  {
+    id: "ep1-closing-weak",
+    episodeId: "episode-1",
+    type: "dialogue",
+    title: "The Record Is Sealed",
+    backgroundId: "courtMemory",
+    focusSpeakerOnly: true,
+    characterPlacements: [
+      { characterId: "judge_historia", position: "center", frameId: "stern" },
+      { characterId: "bishop_anselm", position: "left", frameId: "neutral" },
+      { characterId: "chancellor_otto", position: "right", frameId: "stern" }
+    ],
+    lines: [
+      {
+        id: "ep1-closing-weak-1",
+        speakerId: "judge_historia",
+        frameId: "stern",
+        text:
+          "The court finds that investiture carried both sacred and feudal meaning. The record will carry the finding — though it will not note how narrowly the court arrived at it, nor how often the Advocate asked the evidence to say things it did not say."
+      },
+      {
+        id: "ep1-closing-weak-2",
+        speakerId: "bishop_anselm",
+        frameId: "neutral",
+        text:
+          "The finding is fair. I confess I hoped, once or twice today, that it would go otherwise. Your missteps were… encouraging."
+      },
+      {
+        id: "ep1-closing-weak-3",
+        speakerId: "chancellor_otto",
+        frameId: "stern",
+        text:
+          "The Chancellery's confidence in you was expensive today, Advocate. The record is safe. Spend my confidence more carefully in the next case."
+      }
+    ],
     nextSceneId: "ep1-reflection"
   },
   {

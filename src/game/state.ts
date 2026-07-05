@@ -650,6 +650,16 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
           lastFeedbackLines: undefined
         };
       }
+      if (scene.nextSceneIdByPerformance) {
+        const misses = state.feedbackRecords.filter(
+          (record) => record.episodeId === scene.episodeId && record.kind === "misconception"
+        ).length;
+        const nextSceneId =
+          misses <= scene.nextSceneIdByPerformance.maxMissesForStrong
+            ? scene.nextSceneIdByPerformance.strong
+            : scene.nextSceneIdByPerformance.weak;
+        return enterScene(state, nextSceneId, scene.completeFeedback);
+      }
       return enterScene(state, scene.nextSceneId, scene.completeFeedback);
     }
 

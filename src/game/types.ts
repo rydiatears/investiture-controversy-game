@@ -197,6 +197,7 @@ export type TestimonyScene = {
   statements: TestimonyStatement[];
   contradictions: Contradiction[];
   completeFeedback: string;
+  nextSceneIdByPerformance?: { strong: string; weak: string; maxMissesForStrong: number };
   nextSceneId: string;
 };
 

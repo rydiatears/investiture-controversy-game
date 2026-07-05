@@ -1,8 +1,9 @@
 import AuthorityMeter from "./AuthorityMeter";
 import { getBackgroundAsset } from "../game/assets";
-import { misconceptionNotes } from "../game/feedback";
+import { getEvidence } from "../game/evidence";
+import { getEpisodeScenes } from "../game/scenes";
 import type { GameAction } from "../game/state";
-import type { GameState, SummaryScene } from "../game/types";
+import type { GameState, SummaryScene, TestimonyScene } from "../game/types";
 
 type Props = {
   scene: SummaryScene;
@@ -12,7 +13,12 @@ type Props = {
 
 export default function SummarySceneView({ scene, state, dispatch }: Props) {
   const background = getBackgroundAsset("wormsSettlement");
-  const feedback = state.feedbackRecords.filter((record) => record.episodeId === scene.episodeId).slice(0, 4);
+  const testimonyScene = getEpisodeScenes(scene.episodeId).find(
+    (item): item is TestimonyScene => item.type === "testimony"
+  );
+  const solved = state.solvedContradictionIdsByEpisode[scene.episodeId] ?? [];
+  const courtFindings =
+    testimonyScene?.contradictions.filter((contradiction) => solved.includes(contradiction.id)) ?? [];
 
   return (
     <section className="scene-frame summary-scene" style={{ backgroundImage: `url(${background.path})` }}>
@@ -24,15 +30,19 @@ export default function SummarySceneView({ scene, state, dispatch }: Props) {
         <section className="teacher-summary">
           <h2>Case Summary</h2>
           <p>{scene.teacherNote}</p>
-          {feedback.length > 0 ? (
-            <div className="feedback-log">
-              {feedback.map((record) => (
-                <p key={record.id}>
-                  <strong>{record.kind === "success" ? "Accepted" : "Review"}:</strong>{" "}
-                  {record.misconception ? misconceptionNotes[record.misconception] : record.message}
-                </p>
-              ))}
-            </div>
+          {courtFindings.length > 0 ? (
+            <ol className="court-findings">
+              {courtFindings.map((contradiction) => {
+                const evidence = getEvidence(contradiction.courtFinding.evidenceId);
+                return (
+                  <li key={contradiction.id}>
+                    <strong>{contradiction.courtFinding.title}</strong>
+                    <span>{contradiction.courtFinding.text}</span>
+                    {evidence ? <em>Evidence: {evidence.title}</em> : null}
+                  </li>
+                );
+              })}
+            </ol>
           ) : null}
         </section>
         <button type="button" onClick={() => dispatch({ type: "COMPLETE_EPISODE" })}>

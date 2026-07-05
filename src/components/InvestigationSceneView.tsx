@@ -1,4 +1,5 @@
-import { getBackgroundAsset, getEvidenceAsset } from "../game/assets";
+import FeedbackExchange from "./FeedbackExchange";
+import { getBackgroundAsset } from "../game/assets";
 import { getEvidence } from "../game/evidence";
 import type { GameAction } from "../game/state";
 import type { GameState, InvestigationScene } from "../game/types";
@@ -15,7 +16,8 @@ export default function InvestigationSceneView({ scene, state, dispatch }: Props
   const allCollected = scene.requiredEvidenceIds.every((evidenceId) => unlocked.includes(evidenceId));
 
   return (
-    <section className="scene-frame investigation-scene" style={{ backgroundImage: `url(${background.path})` }}>
+    <section className="scene-frame investigation-scene">
+      <img className="scene-background-image" src={background.path} alt="" aria-hidden="true" draggable={false} />
       <div className="investigation-topbar">
         <div>
           <p className="eyebrow">Investigation</p>
@@ -30,8 +32,9 @@ export default function InvestigationSceneView({ scene, state, dispatch }: Props
       <div className="hotspot-layer">
         {scene.hotspots.map((hotspot) => {
           const evidence = hotspot.evidenceId ? getEvidence(hotspot.evidenceId) : undefined;
-          const asset = evidence ? getEvidenceAsset(evidence.assetId) : undefined;
           const collected = Boolean(hotspot.evidenceId && unlocked.includes(hotspot.evidenceId));
+          const label = evidence?.title ?? hotspot.label;
+          const description = evidence?.shortDescription ?? hotspot.description;
 
           return (
             <button
@@ -47,14 +50,31 @@ export default function InvestigationSceneView({ scene, state, dispatch }: Props
               aria-label={`${hotspot.label}. ${hotspot.description}`}
               onClick={() => dispatch({ type: "COLLECT_HOTSPOT", hotspotId: hotspot.id })}
             >
-              {asset?.pickupPath ? <img src={asset.pickupPath} alt="" aria-hidden="true" /> : null}
-              <span>{collected ? "Collected" : hotspot.label}</span>
+              <span>
+                <strong>{collected ? `Collected: ${label}` : label}</strong>
+                <small>{description}</small>
+              </span>
             </button>
           );
         })}
       </div>
 
-      {state.lastFeedback ? <p className="scene-feedback">{state.lastFeedback}</p> : null}
+      {scene.exits?.length ? (
+        <div className="investigation-exits" aria-label="Investigation movement">
+          {scene.exits.map((exit) => (
+            <button
+              type="button"
+              key={exit.id}
+              className={`investigation-exit ${exit.position}`}
+              onClick={() => dispatch({ type: "GO_TO_SCENE", sceneId: exit.targetSceneId })}
+            >
+              {exit.label}
+            </button>
+          ))}
+        </div>
+      ) : null}
+
+      <FeedbackExchange message={state.lastFeedback} lines={state.lastFeedbackLines} />
     </section>
   );
 }

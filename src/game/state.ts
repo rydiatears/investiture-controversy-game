@@ -6,10 +6,12 @@ import type {
   AppMode,
   AuthorityScore,
   Contradiction,
+  FeedbackLine,
   FeedbackRecord,
   GameState,
   InvestigationScene,
   Scene,
+  TestimonyPhase,
   TestimonyScene
 } from "./types";
 
@@ -24,16 +26,23 @@ export type GameAction =
   | { type: "START_EPISODE"; episodeId: string }
   | { type: "RESET_SAVE" }
   | { type: "ADVANCE_DIALOGUE" }
+  | { type: "GO_TO_SCENE"; sceneId: string }
   | { type: "COLLECT_HOTSPOT"; hotspotId: string }
   | { type: "ATTEMPT_COMPLETE_INVESTIGATION" }
+  | { type: "ADVANCE_INVESTIGATION_COMPLETE" }
   | { type: "OPEN_INVENTORY" }
+  | { type: "OPEN_COURT_EVIDENCE" }
   | { type: "CLOSE_INVENTORY" }
+  | { type: "CONTINUE_TO_COURT" }
   | { type: "SELECT_EVIDENCE"; evidenceId: string }
   | { type: "INSPECT_EVIDENCE"; evidenceId: string }
   | { type: "MARK_SOURCE_READ"; sourceDocumentId: string }
   | { type: "SET_ACTIVE_STATEMENT"; statementId: string }
   | { type: "PRESS_STATEMENT" }
+  | { type: "ADVANCE_TESTIMONY_EXCHANGE" }
   | { type: "PRESENT_EVIDENCE" }
+  | { type: "TRY_TESTIMONY_AGAIN" }
+  | { type: "NEXT_TESTIMONY_STATEMENT" }
   | { type: "COMPLETE_TESTIMONY" }
   | { type: "CONTINUE_REFLECTION" }
   | { type: "COMPLETE_EPISODE" };
@@ -43,6 +52,13 @@ const initialScore: AuthorityScore = {
   nuance: 0,
   sourceUse: 0,
   settlementQuality: 0
+};
+
+const maxScore: AuthorityScore = {
+  historicalClarity: 4,
+  nuance: 3,
+  sourceUse: 4,
+  settlementQuality: 4
 };
 
 export function createInitialState(appMode: AppMode = "title"): GameState {
@@ -56,6 +72,9 @@ export function createInitialState(appMode: AppMode = "title"): GameState {
     inspectedEvidenceIdsByEpisode: {},
     readSourceDocumentIdsByEpisode: {},
     authorityScore: initialScore,
+    testimonyPhase: "statement",
+    testimonyExchangeLinePosition: 0,
+    currentTransitionLinePosition: 0,
     feedbackRecords: []
   };
 }
@@ -72,7 +91,8 @@ export function loadGameState(): GameState {
       ...fallback,
       ...parsed,
       appMode: "title",
-      lastFeedback: undefined
+      lastFeedback: undefined,
+      lastFeedbackLines: undefined
     };
   } catch {
     return fallback;
@@ -89,10 +109,10 @@ export function clearGameState() {
 
 function scoreWithDelta(score: AuthorityScore, delta: Partial<AuthorityScore> = {}): AuthorityScore {
   return {
-    historicalClarity: score.historicalClarity + (delta.historicalClarity ?? 0),
-    nuance: score.nuance + (delta.nuance ?? 0),
-    sourceUse: score.sourceUse + (delta.sourceUse ?? 0),
-    settlementQuality: score.settlementQuality + (delta.settlementQuality ?? 0)
+    historicalClarity: Math.min(maxScore.historicalClarity, score.historicalClarity + (delta.historicalClarity ?? 0)),
+    nuance: Math.min(maxScore.nuance, score.nuance + (delta.nuance ?? 0)),
+    sourceUse: Math.min(maxScore.sourceUse, score.sourceUse + (delta.sourceUse ?? 0)),
+    settlementQuality: Math.min(maxScore.settlementQuality, score.settlementQuality + (delta.settlementQuality ?? 0))
   };
 }
 
@@ -109,9 +129,10 @@ function sceneMode(scene: Scene | undefined): AppMode {
   return scene?.type ?? "episodeSelect";
 }
 
-function enterScene(state: GameState, sceneId: string, feedback?: string): GameState {
+function enterScene(state: GameState, sceneId: string, feedback?: string, feedbackLines?: FeedbackLine[]): GameState {
   const scene = getScene(sceneId);
-  if (!scene) return { ...state, appMode: "episodeSelect", lastFeedback: feedback };
+  if (!scene) return { ...state, appMode: "episodeSelect", lastFeedback: feedback, lastFeedbackLines: feedbackLines };
+  const isTestimony = scene.type === "testimony";
 
   return {
     ...state,
@@ -119,8 +140,16 @@ function enterScene(state: GameState, sceneId: string, feedback?: string): GameS
     currentEpisodeId: scene.episodeId,
     currentSceneId: scene.id,
     currentDialoguePosition: 0,
-    activeTestimonyStatementId: scene.type === "testimony" ? scene.statements[0]?.id : undefined,
-    lastFeedback: feedback
+    currentTransitionLinePosition: 0,
+    inventoryReturnMode: undefined,
+    selectedEvidenceId: isTestimony ? undefined : state.selectedEvidenceId,
+    activeTestimonyStatementId: isTestimony ? scene.statements[0]?.id : undefined,
+    testimonyPhase: "statement",
+    testimonyExchangeLinePosition: 0,
+    testimonyRuling: undefined,
+    presentedEvidenceId: undefined,
+    lastFeedback: feedback,
+    lastFeedbackLines: feedbackLines
   };
 }
 
@@ -151,13 +180,82 @@ function getActiveContradiction(scene: TestimonyScene, statementId: string | und
   return scene.contradictions.find((item) => item.id === statement?.contradictionId);
 }
 
+function getActiveStatement(scene: TestimonyScene, state: GameState) {
+  return scene.statements.find((item) => item.id === state.activeTestimonyStatementId) ?? scene.statements[0];
+}
+
+function getNextUnsolvedStatement(scene: TestimonyScene, solvedIds: string[]) {
+  return scene.statements.find((statement) => {
+    const contradiction = scene.contradictions.find((item) => item.id === statement.contradictionId);
+    return contradiction && !solvedIds.includes(contradiction.id);
+  });
+}
+
+function testimonyLinesForState(scene: TestimonyScene, state: GameState): FeedbackLine[] {
+  const activeStatement = getActiveStatement(scene, state);
+  const contradiction = getActiveContradiction(scene, activeStatement?.id);
+
+  if (state.testimonyPhase === "press") {
+    return activeStatement?.pressFeedbackLines ?? [];
+  }
+
+  if (state.testimonyPhase === "ruling" && contradiction) {
+    if (state.testimonyRuling === "success") {
+      return contradiction.successFeedbackLines ?? [];
+    }
+
+    if (state.presentedEvidenceId) {
+      return contradiction.failureFeedbackLinesByEvidenceId?.[state.presentedEvidenceId] ?? [];
+    }
+  }
+
+  return [];
+}
+
+function enterInvestigationComplete(state: GameState, scene: InvestigationScene): GameState {
+  return {
+    ...state,
+    appMode: "investigationComplete",
+    currentEpisodeId: scene.episodeId,
+    currentSceneId: scene.id,
+    currentTransitionLinePosition: 0,
+    inventoryReturnMode: undefined,
+    lastFeedback: undefined,
+    lastFeedbackLines: undefined
+  };
+}
+
+function continueToCourt(state: GameState): GameState {
+  const scene = getCurrentScene(state);
+  if (scene?.type !== "investigation") return state;
+  return enterScene(state, scene.nextSceneId);
+}
+
+function flattenFeedbackLines(lines: FeedbackLine[] | undefined): string | undefined {
+  return lines?.map((line) => line.text).join(" ");
+}
+
+function failureFeedbackFor(
+  contradiction: Contradiction,
+  evidenceId: string
+): { message: string; lines?: FeedbackLine[] } {
+  const lines = contradiction.failureFeedbackLinesByEvidenceId?.[evidenceId];
+  return {
+    message:
+      contradiction.failureFeedbackByEvidenceId?.[evidenceId] ??
+      flattenFeedbackLines(lines) ??
+      contradiction.failureFeedback,
+    lines
+  };
+}
+
 export function gameReducer(state: GameState, action: GameAction): GameState {
   switch (action.type) {
     case "GO_TO_TITLE":
-      return { ...state, appMode: "title", lastFeedback: undefined };
+      return { ...state, appMode: "title", lastFeedback: undefined, lastFeedbackLines: undefined };
 
     case "GO_TO_EPISODE_SELECT":
-      return { ...state, appMode: "episodeSelect", lastFeedback: undefined };
+      return { ...state, appMode: "episodeSelect", lastFeedback: undefined, lastFeedbackLines: undefined };
 
     case "START_NEW_GAME":
       clearGameState();
@@ -169,14 +267,14 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 
     case "CONTINUE_GAME": {
       const scene = getCurrentScene(state);
-      if (scene) return { ...state, appMode: sceneMode(scene), lastFeedback: undefined };
-      return { ...state, appMode: "episodeSelect", lastFeedback: undefined };
+      if (scene) return { ...state, appMode: sceneMode(scene), lastFeedback: undefined, lastFeedbackLines: undefined };
+      return { ...state, appMode: "episodeSelect", lastFeedback: undefined, lastFeedbackLines: undefined };
     }
 
     case "START_EPISODE": {
       const episode = getEpisode(action.episodeId);
       if (!episode?.startSceneId || episode.status !== "available") {
-        return { ...state, lastFeedback: "That episode is planned for a later build." };
+        return { ...state, lastFeedback: "That episode is planned for a later build.", lastFeedbackLines: undefined };
       }
 
       if (state.currentEpisodeId === action.episodeId && state.currentSceneId) {
@@ -216,57 +314,110 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         return {
           ...state,
           currentDialoguePosition: state.currentDialoguePosition + 1,
-          lastFeedback: undefined
+          lastFeedback: undefined,
+          lastFeedbackLines: undefined
         };
       }
       return enterScene(state, scene.nextSceneId);
     }
 
+    case "GO_TO_SCENE":
+      return enterScene(state, action.sceneId);
+
     case "COLLECT_HOTSPOT": {
       const scene = getCurrentScene(state);
       if (scene?.type !== "investigation") return state;
       const hotspot = scene.hotspots.find((item) => item.id === action.hotspotId);
-      if (!hotspot?.evidenceId) return { ...state, lastFeedback: hotspot?.description };
+      if (!hotspot?.evidenceId) {
+        return { ...state, lastFeedback: hotspot?.description, lastFeedbackLines: undefined };
+      }
 
       const unlocked = unlockedEvidenceFor(state, scene.episodeId);
       if (unlocked.includes(hotspot.evidenceId)) {
         return {
           ...state,
           selectedEvidenceId: hotspot.evidenceId,
-          lastFeedback: `${getEvidence(hotspot.evidenceId)?.title ?? "This evidence"} is already in the deck.`
+          lastFeedback: `${getEvidence(hotspot.evidenceId)?.title ?? "This evidence"} is already in the deck.`,
+          lastFeedbackLines: undefined
         };
       }
 
-      return {
+      const newUnlocked = [...unlocked, hotspot.evidenceId];
+      const completedInvestigation = scene.requiredEvidenceIds.every((evidenceId) => newUnlocked.includes(evidenceId));
+
+      const updatedState: GameState = {
         ...state,
         selectedEvidenceId: hotspot.evidenceId,
         unlockedEvidenceIdsByEpisode: {
           ...state.unlockedEvidenceIdsByEpisode,
-          [scene.episodeId]: [...unlocked, hotspot.evidenceId]
+          [scene.episodeId]: newUnlocked
         },
-        lastFeedback: hotspot.collectFeedback
+        lastFeedback: completedInvestigation ? undefined : hotspot.collectFeedback,
+        lastFeedbackLines: undefined
       };
+
+      if (completedInvestigation) {
+        return enterInvestigationComplete(updatedState, scene);
+      }
+
+      return updatedState;
     }
 
     case "ATTEMPT_COMPLETE_INVESTIGATION": {
       const scene = getCurrentScene(state);
       if (scene?.type !== "investigation") return state;
       if (!allRequiredEvidenceCollected(state, scene)) {
-        return { ...state, lastFeedback: scene.incompleteFeedback };
+        return { ...state, lastFeedback: scene.incompleteFeedback, lastFeedbackLines: undefined };
       }
-      return enterScene(state, scene.nextSceneId, scene.completeFeedback);
+      return enterInvestigationComplete(state, scene);
+    }
+
+    case "ADVANCE_INVESTIGATION_COMPLETE": {
+      const scene = getCurrentScene(state);
+      if (scene?.type !== "investigation") return state;
+      const lineCount = scene.completeFeedbackLines?.length ?? 1;
+      return {
+        ...state,
+        currentTransitionLinePosition: Math.min(state.currentTransitionLinePosition + 1, lineCount - 1),
+        lastFeedback: undefined,
+        lastFeedbackLines: undefined
+      };
     }
 
     case "OPEN_INVENTORY":
-      return { ...state, appMode: "evidenceInventory", lastFeedback: undefined };
+      return {
+        ...state,
+        appMode: "evidenceInventory",
+        inventoryReturnMode: "scene",
+        lastFeedback: undefined,
+        lastFeedbackLines: undefined
+      };
+
+    case "OPEN_COURT_EVIDENCE":
+      return {
+        ...state,
+        appMode: "evidenceInventory",
+        inventoryReturnMode: "court",
+        lastFeedback: undefined,
+        lastFeedbackLines: undefined
+      };
 
     case "CLOSE_INVENTORY": {
       const scene = getCurrentScene(state);
-      return { ...state, appMode: sceneMode(scene), lastFeedback: undefined };
+      return {
+        ...state,
+        appMode: sceneMode(scene),
+        inventoryReturnMode: undefined,
+        lastFeedback: undefined,
+        lastFeedbackLines: undefined
+      };
     }
 
+    case "CONTINUE_TO_COURT":
+      return continueToCourt(state);
+
     case "SELECT_EVIDENCE":
-      return { ...state, selectedEvidenceId: action.evidenceId, lastFeedback: undefined };
+      return { ...state, selectedEvidenceId: action.evidenceId, lastFeedback: undefined, lastFeedbackLines: undefined };
 
     case "INSPECT_EVIDENCE": {
       const item = getEvidence(action.evidenceId);
@@ -293,40 +444,96 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
           [currentEpisodeId]: uniquePush(read, action.sourceDocumentId)
         },
         authorityScore: scoreWithDelta(state.authorityScore, { sourceUse: 1 }),
-        lastFeedback: "Source marked as read."
+        lastFeedback: "Source marked as read.",
+        lastFeedbackLines: undefined
       };
     }
 
     case "SET_ACTIVE_STATEMENT":
-      return { ...state, activeTestimonyStatementId: action.statementId, lastFeedback: undefined };
+      return {
+        ...state,
+        activeTestimonyStatementId: action.statementId,
+        selectedEvidenceId: undefined,
+        testimonyPhase: "statement",
+        testimonyExchangeLinePosition: 0,
+        testimonyRuling: undefined,
+        presentedEvidenceId: undefined,
+        lastFeedback: undefined,
+        lastFeedbackLines: undefined
+      };
 
     case "PRESS_STATEMENT": {
       const scene = getCurrentScene(state);
       if (scene?.type !== "testimony") return state;
       const statement =
         scene.statements.find((item) => item.id === state.activeTestimonyStatementId) ?? scene.statements[0];
-      return { ...state, activeTestimonyStatementId: statement?.id, lastFeedback: statement?.pressFeedback };
+      return {
+        ...state,
+        activeTestimonyStatementId: statement?.id,
+        selectedEvidenceId: undefined,
+        testimonyPhase: "press",
+        testimonyExchangeLinePosition: 0,
+        testimonyRuling: undefined,
+        presentedEvidenceId: undefined,
+        lastFeedback: undefined,
+        lastFeedbackLines: undefined
+      };
+    }
+
+    case "ADVANCE_TESTIMONY_EXCHANGE": {
+      const scene = getCurrentScene(state);
+      if (scene?.type !== "testimony") return state;
+      const lines = testimonyLinesForState(scene, state);
+      const lastIndex = Math.max(0, lines.length - 1);
+
+      if (state.testimonyExchangeLinePosition < lastIndex) {
+        return {
+          ...state,
+          testimonyExchangeLinePosition: state.testimonyExchangeLinePosition + 1,
+          lastFeedback: undefined,
+          lastFeedbackLines: undefined
+        };
+      }
+
+      if (state.testimonyPhase === "press") {
+        return {
+          ...state,
+          testimonyPhase: "challenge",
+          testimonyExchangeLinePosition: 0,
+          lastFeedback: undefined,
+          lastFeedbackLines: undefined
+        };
+      }
+
+      return state;
     }
 
     case "PRESENT_EVIDENCE": {
       const scene = getCurrentScene(state);
       if (scene?.type !== "testimony") return state;
       const activeContradiction = getActiveContradiction(scene, state.activeTestimonyStatementId);
-      if (!state.selectedEvidenceId) return { ...state, lastFeedback: uiFeedback.chooseEvidenceFirst };
-      if (!activeContradiction) return { ...state, lastFeedback: uiFeedback.statementHasNoContradiction };
+      if (state.testimonyPhase !== "challenge") {
+        return {
+          ...state,
+          lastFeedback: "Press the statement first, then choose evidence for the court.",
+          lastFeedbackLines: undefined
+        };
+      }
+      if (!state.selectedEvidenceId) {
+        return { ...state, lastFeedback: uiFeedback.chooseEvidenceFirst, lastFeedbackLines: undefined };
+      }
+      if (!activeContradiction) {
+        return { ...state, lastFeedback: uiFeedback.statementHasNoContradiction, lastFeedbackLines: undefined };
+      }
 
       const solved = solvedContradictionsFor(state, scene.episodeId);
       if (solved.includes(activeContradiction.id)) {
-        return { ...state, lastFeedback: uiFeedback.statementAlreadySolved };
+        return { ...state, lastFeedback: uiFeedback.statementAlreadySolved, lastFeedbackLines: undefined };
       }
 
       const selectedEvidence = state.selectedEvidenceId;
       if (activeContradiction.acceptedEvidenceIds.includes(selectedEvidence)) {
         const newSolved = [...solved, activeContradiction.id];
-        const nextUnsolved = scene.statements.find((statement) => {
-          const contradiction = scene.contradictions.find((item) => item.id === statement.contradictionId);
-          return contradiction && !newSolved.includes(contradiction.id);
-        });
 
         return {
           ...state,
@@ -335,34 +542,76 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
             [scene.episodeId]: newSolved
           },
           authorityScore: scoreWithDelta(state.authorityScore, activeContradiction.scoreDelta),
-          activeTestimonyStatementId: nextUnsolved?.id ?? state.activeTestimonyStatementId,
+          selectedEvidenceId: undefined,
+          testimonyPhase: "ruling",
+          testimonyExchangeLinePosition: 0,
+          testimonyRuling: "success",
+          presentedEvidenceId: selectedEvidence,
           feedbackRecords: addFeedback(
             state,
             makeFeedbackRecord(
               scene.episodeId,
-              activeContradiction.successFeedback,
+              activeContradiction.successFeedback ?? flattenFeedbackLines(activeContradiction.successFeedbackLines) ?? "",
               "success",
               undefined,
               [selectedEvidence]
             )
           ),
-          lastFeedback: activeContradiction.successFeedback
+          lastFeedback: undefined,
+          lastFeedbackLines: undefined
         };
       }
 
+      const failure = failureFeedbackFor(activeContradiction, selectedEvidence);
+
       return {
         ...state,
+        testimonyPhase: "ruling",
+        testimonyExchangeLinePosition: 0,
+        testimonyRuling: "failure",
+        presentedEvidenceId: selectedEvidence,
         feedbackRecords: addFeedback(
           state,
           makeFeedbackRecord(
             scene.episodeId,
-            activeContradiction.failureFeedback,
+            failure.message,
             "misconception",
             activeContradiction.misconception,
             [selectedEvidence]
           )
         ),
-        lastFeedback: activeContradiction.failureFeedback
+        lastFeedback: undefined,
+        lastFeedbackLines: undefined
+      };
+    }
+
+    case "TRY_TESTIMONY_AGAIN":
+      return {
+        ...state,
+        selectedEvidenceId: undefined,
+        testimonyPhase: "challenge",
+        testimonyExchangeLinePosition: 0,
+        testimonyRuling: undefined,
+        presentedEvidenceId: undefined,
+        lastFeedback: undefined,
+        lastFeedbackLines: undefined
+      };
+
+    case "NEXT_TESTIMONY_STATEMENT": {
+      const scene = getCurrentScene(state);
+      if (scene?.type !== "testimony") return state;
+      const solved = solvedContradictionsFor(state, scene.episodeId);
+      const nextStatement = getNextUnsolvedStatement(scene, solved);
+      return {
+        ...state,
+        activeTestimonyStatementId: nextStatement?.id ?? state.activeTestimonyStatementId,
+        selectedEvidenceId: undefined,
+        testimonyPhase: "statement",
+        testimonyExchangeLinePosition: 0,
+        testimonyRuling: undefined,
+        presentedEvidenceId: undefined,
+        lastFeedback: undefined,
+        lastFeedbackLines: undefined
       };
     }
 
@@ -370,7 +619,11 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       const scene = getCurrentScene(state);
       if (scene?.type !== "testimony") return state;
       if (!allContradictionsSolved(state, scene)) {
-        return { ...state, lastFeedback: "Resolve each contradiction before closing testimony." };
+        return {
+          ...state,
+          lastFeedback: "Resolve each contradiction before closing testimony.",
+          lastFeedbackLines: undefined
+        };
       }
       return enterScene(state, scene.nextSceneId, scene.completeFeedback);
     }
@@ -388,7 +641,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         ...state,
         appMode: "episodeSelect",
         completedEpisodeIds: uniquePush(state.completedEpisodeIds, scene.episodeId),
-        lastFeedback: `${scene.title} saved.`
+        lastFeedback: `${scene.title} saved.`,
+        lastFeedbackLines: undefined
       };
     }
 

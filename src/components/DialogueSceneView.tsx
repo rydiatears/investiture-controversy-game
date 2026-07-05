@@ -15,18 +15,27 @@ export default function DialogueSceneView({ scene, state, dispatch }: Props) {
   const line = scene.lines[state.currentDialoguePosition] ?? scene.lines[0];
   const speaker = getCharacter(line.speakerId);
   const isLast = state.currentDialoguePosition >= scene.lines.length - 1;
+  const activePlacement = scene.characterPlacements.find((placement) => placement.characterId === line.speakerId);
 
   return (
     <section className="scene-frame dialogue-scene" style={{ backgroundImage: `url(${background.path})` }}>
       <div className="character-layer" aria-hidden="true">
-        {scene.characterPlacements.map((placement) => (
+        {scene.focusSpeakerOnly ? (
           <CharacterSprite
-            key={placement.characterId}
-            characterId={placement.characterId}
-            position={placement.position}
-            frameId={placement.characterId === line.speakerId ? line.frameId ?? placement.frameId : placement.frameId}
+            characterId={line.speakerId}
+            position="center"
+            frameId={line.frameId ?? activePlacement?.frameId ?? speaker.defaultFrameId}
           />
-        ))}
+        ) : (
+          scene.characterPlacements.map((placement) => (
+            <CharacterSprite
+              key={placement.characterId}
+              characterId={placement.characterId}
+              position={placement.position}
+              frameId={placement.characterId === line.speakerId ? line.frameId ?? placement.frameId : placement.frameId}
+            />
+          ))
+        )}
       </div>
       <article className="dialogue-panel">
         <div className="speaker-name">{speaker.displayName}</div>

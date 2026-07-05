@@ -1,6 +1,7 @@
-import { decorativeAssets, evidenceCardSkins, getEvidenceAsset, sourceReaderFrames } from "../game/assets";
+import { decorativeAssets, getEvidenceAsset, sourceReaderFrames } from "../game/assets";
 import { getEvidence, getEpisodeEvidence } from "../game/evidence";
 import { uiFeedback } from "../game/feedback";
+import { getScene } from "../game/scenes";
 import { getSourceDocument } from "../game/sources";
 import type { GameAction } from "../game/state";
 import type { Evidence, GameState, SourceDocument } from "../game/types";
@@ -14,6 +15,13 @@ export default function EvidenceInventory({ state, dispatch }: Props) {
   const episodeId = state.currentEpisodeId;
   const unlockedIds = episodeId ? state.unlockedEvidenceIdsByEpisode[episodeId] ?? [] : [];
   const episodeEvidence = episodeId ? getEpisodeEvidence(episodeId) : [];
+  const isCourtReview = state.inventoryReturnMode === "court";
+  const currentScene = getScene(state.currentSceneId);
+  const returnLabel = isCourtReview
+    ? "Continue to Court"
+    : currentScene?.type === "testimony"
+      ? "Return to Testimony"
+      : "Return to Scene";
   const selected =
     (state.selectedEvidenceId ? getEvidence(state.selectedEvidenceId) : undefined) ??
     unlockedIds.map((id) => getEvidence(id)).find(Boolean);
@@ -26,8 +34,11 @@ export default function EvidenceInventory({ state, dispatch }: Props) {
           <p className="eyebrow">Evidence Inventory</p>
           <h1>Case Deck</h1>
         </div>
-        <button type="button" onClick={() => dispatch({ type: "CLOSE_INVENTORY" })}>
-          Return to Scene
+        <button
+          type="button"
+          onClick={() => dispatch(isCourtReview ? { type: "CONTINUE_TO_COURT" } : { type: "CLOSE_INVENTORY" })}
+        >
+          {returnLabel}
         </button>
       </header>
 
@@ -84,21 +95,27 @@ function EvidenceCard({
     <button
       type="button"
       className={`inventory-evidence-card ${selected ? "selected" : ""} ${unlocked ? "" : "locked"}`}
-      style={{
-        backgroundImage: `url(${
-          unlocked ? (selected ? evidenceCardSkins.selectedPath : evidenceCardSkins.neutralPath) : evidenceCardSkins.lockedPath
-        })`
-      }}
       disabled={!unlocked}
       onClick={() => {
         dispatch({ type: "SELECT_EVIDENCE", evidenceId: evidence.id });
         dispatch({ type: "INSPECT_EVIDENCE", evidenceId: evidence.id });
       }}
     >
-      {unlocked && asset?.iconPath ? <img src={asset.iconPath} alt={asset.alt} /> : <span className="locked-slot" />}
-      <img className="source-badge" src={badge} alt="" aria-hidden="true" />
-      <strong>{unlocked ? evidence.title : "Undiscovered Evidence"}</strong>
-      {unlocked ? <span>{evidence.shortDescription}</span> : null}
+      {unlocked && asset?.iconPath ? (
+        <span
+          className="inventory-evidence-icon"
+          style={{ backgroundImage: `url(${asset.iconPath})` }}
+          role="img"
+          aria-label={asset.alt}
+        />
+      ) : (
+        <span className="locked-slot" />
+      )}
+      <span className="source-badge" style={{ backgroundImage: `url(${badge})` }} aria-hidden="true" />
+      <span className="inventory-evidence-copy">
+        <strong>{unlocked ? evidence.title : "Undiscovered Evidence"}</strong>
+        {unlocked ? <span>{evidence.shortDescription}</span> : null}
+      </span>
     </button>
   );
 }
@@ -131,7 +148,14 @@ function EvidenceDetail({
         </button>
       </div>
       <div className="detail-art-and-copy">
-        {asset?.inspectPath ? <img src={asset.inspectPath} alt={asset.alt} /> : null}
+        {asset?.inspectPath ? (
+          <span
+            className="detail-evidence-art"
+            style={{ backgroundImage: `url(${asset.inspectPath})` }}
+            role="img"
+            aria-label={asset.alt}
+          />
+        ) : null}
         <div>
           <p>{evidence.inspectText}</p>
           <p className="teaching-point">{evidence.teachingPoint}</p>

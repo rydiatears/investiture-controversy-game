@@ -3,12 +3,13 @@ export type AppMode =
   | "episodeSelect"
   | "dialogue"
   | "investigation"
+  | "investigationComplete"
   | "evidenceInventory"
   | "testimony"
   | "reflection"
   | "summary";
 
-export type SceneMode = Exclude<AppMode, "title" | "episodeSelect" | "evidenceInventory">;
+export type SceneMode = Exclude<AppMode, "title" | "episodeSelect" | "investigationComplete" | "evidenceInventory">;
 
 export type EpisodeStatus = "available" | "planned" | "locked";
 
@@ -47,6 +48,8 @@ export type DialogueLine = {
   frameId?: CharacterFrameId;
 };
 
+export type FeedbackLine = DialogueLine;
+
 export type CharacterPlacement = {
   characterId: string;
   position: "left" | "center" | "right";
@@ -66,6 +69,13 @@ export type InvestigationHotspot = {
   sourceDocumentId?: string;
   description: string;
   collectFeedback: string;
+};
+
+export type InvestigationExit = {
+  id: string;
+  label: string;
+  targetSceneId: string;
+  position: "bottomLeft" | "bottomRight";
 };
 
 export type EvidenceAffiliation = "imperial" | "papal" | "archive" | "mixed";
@@ -123,11 +133,14 @@ export type FeedbackRecord = {
   message: string;
 };
 
+export type TestimonyPhase = "statement" | "press" | "challenge" | "ruling";
+
 export type TestimonyStatement = {
   id: string;
   speakerId: string;
   text: string;
   pressFeedback: string;
+  pressFeedbackLines?: FeedbackLine[];
   contradictionId?: string;
 };
 
@@ -136,7 +149,15 @@ export type Contradiction = {
   statementId: string;
   acceptedEvidenceIds: string[];
   successFeedback: string;
+  successFeedbackLines?: FeedbackLine[];
   failureFeedback: string;
+  failureFeedbackByEvidenceId?: Record<string, string>;
+  failureFeedbackLinesByEvidenceId?: Record<string, FeedbackLine[]>;
+  courtFinding: {
+    title: string;
+    evidenceId: string;
+    text: string;
+  };
   misconception: Misconception;
   unlocks?: {
     evidenceIds?: string[];
@@ -154,6 +175,7 @@ export type DialogueScene = {
   backgroundId: string;
   lines: DialogueLine[];
   characterPlacements: CharacterPlacement[];
+  focusSpeakerOnly?: boolean;
   nextSceneId: string;
 };
 
@@ -168,6 +190,8 @@ export type InvestigationScene = {
   requiredEvidenceIds: string[];
   incompleteFeedback: string;
   completeFeedback: string;
+  completeFeedbackLines?: FeedbackLine[];
+  exits?: InvestigationExit[];
   nextSceneId: string;
 };
 
@@ -240,8 +264,15 @@ export type GameState = {
   readSourceDocumentIdsByEpisode: Record<string, string[]>;
   authorityScore: AuthorityScore;
   activeTestimonyStatementId?: string;
+  testimonyPhase: TestimonyPhase;
+  testimonyExchangeLinePosition: number;
+  testimonyRuling?: "success" | "failure";
+  presentedEvidenceId?: string;
+  currentTransitionLinePosition: number;
+  inventoryReturnMode?: "scene" | "court";
   feedbackRecords: FeedbackRecord[];
   lastFeedback?: string;
+  lastFeedbackLines?: FeedbackLine[];
 };
 
 export type SpriteFrame = {

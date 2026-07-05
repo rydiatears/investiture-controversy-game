@@ -14,13 +14,16 @@ export default function EvidenceDeck({ state, dispatch }: Props) {
   const unlockedIds = episodeId ? state.unlockedEvidenceIdsByEpisode[episodeId] ?? [] : [];
   const episodeEvidence = episodeId ? getEpisodeEvidence(episodeId) : [];
   const unlockedEvidence = unlockedIds.map((id) => getEvidence(id)).filter(Boolean);
+  const showDeckFeedback = Boolean(state.lastFeedback && state.appMode !== "testimony");
 
   return (
     <aside className="evidence-deck" style={{ backgroundImage: `url(${evidenceCardSkins.panelPath})` }}>
       <div className="deck-header">
-        <div>
+        <div className="deck-title-block">
           <p className="eyebrow">Evidence Deck</p>
-          <h2>{unlockedEvidence.length}/{episodeEvidence.length}</h2>
+          <h2 aria-label={`${unlockedEvidence.length} of ${episodeEvidence.length} evidence items collected`}>
+            {unlockedEvidence.length}/{episodeEvidence.length}
+          </h2>
         </div>
         <button type="button" onClick={() => dispatch({ type: "OPEN_INVENTORY" })}>
           Open Deck
@@ -50,14 +53,21 @@ export default function EvidenceDeck({ state, dispatch }: Props) {
               }}
               onClick={() => dispatch({ type: "SELECT_EVIDENCE", evidenceId: item.id })}
             >
-              {asset?.iconPath ? <img className="mini-evidence-icon" src={asset.iconPath} alt={asset.alt} /> : null}
-              <img className="source-badge" src={badge} alt="" aria-hidden="true" />
-              <span>{item.title}</span>
+              {asset?.iconPath ? (
+                <span
+                  className="mini-evidence-icon"
+                  style={{ backgroundImage: `url(${asset.iconPath})` }}
+                  role="img"
+                  aria-label={asset.alt}
+                />
+              ) : null}
+              <span className="source-badge" style={{ backgroundImage: `url(${badge})` }} aria-hidden="true" />
+              <span className="mini-evidence-title">{item.title}</span>
             </button>
           );
         })}
       </div>
-      {state.lastFeedback ? <p className="deck-feedback">{state.lastFeedback}</p> : null}
+      {showDeckFeedback ? <p className="deck-feedback">{state.lastFeedback}</p> : null}
     </aside>
   );
 }

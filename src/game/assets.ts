@@ -4,7 +4,9 @@ import wormsAssembly from "../assets/backgrounds/worms-imperial-assembly.png";
 import canossaCourtyard from "../assets/backgrounds/canossa-snowy-courtyard.png";
 import wormsSettlement from "../assets/backgrounds/worms-settlement-chamber.png";
 import archiveLibrary from "../assets/backgrounds/archive-library-investigation.png";
+import royalChanceryAntechamber from "../assets/backgrounds/royal-chancery-antechamber.png";
 
+import juniorAdvocateSprite from "../assets/characters/junior_advocate/sprites/junior-advocate-sprite-sheet.png";
 import judgeHistoriaSprite from "../assets/characters/judge_historia/sprites/judge-historia-sprite-sheet.png";
 import bishopAnselmSprite from "../assets/characters/bishop_anselm/sprites/bishop-anselm-sprite-sheet.png";
 import chancellorOttoSprite from "../assets/characters/chancellor_otto/sprites/chancellor-otto-sprite-sheet.png";
@@ -76,7 +78,13 @@ export const backgroundAssets: Record<string, BackgroundAsset> = {
     id: "royalChapel",
     path: royalChapel,
     sceneUse: ["investigation", "dialogue"],
-    alt: "A royal chapel with investiture objects arranged for examination."
+    alt: "A royal chapel with investiture objects and an oath parchment displayed on a lectern beside the altar steps."
+  },
+  royalChanceryAntechamber: {
+    id: "royalChanceryAntechamber",
+    path: royalChanceryAntechamber,
+    sceneUse: ["investigation", "episode-1"],
+    alt: "A royal chancery antechamber with a sealed file copy on a lectern, a bishopric lands map, and a service ledger."
   },
   wormsAssembly: {
     id: "wormsAssembly",
@@ -157,6 +165,7 @@ const spriteAsset = (
 };
 
 export const characterSpriteAssets: Record<string, CharacterSpriteAsset> = {
+  junior_advocate: spriteAsset("junior-advocate-sheet", "junior_advocate", juniorAdvocateSprite),
   judge_historia: spriteAsset("judge-historia-sheet", "judge_historia", judgeHistoriaSprite),
   bishop_anselm: spriteAsset("bishop-anselm-sheet", "bishop_anselm", bishopAnselmSprite, 1402, 1024),
   chancellor_otto: spriteAsset("chancellor-otto-sheet", "chancellor_otto", chancellorOttoSprite),

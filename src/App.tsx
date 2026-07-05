@@ -4,6 +4,7 @@ import DialogueSceneView from "./components/DialogueSceneView";
 import EpisodeSelect from "./components/EpisodeSelect";
 import EvidenceDeck from "./components/EvidenceDeck";
 import EvidenceInventory from "./components/EvidenceInventory";
+import InvestigationCompleteSceneView from "./components/InvestigationCompleteSceneView";
 import InvestigationSceneView from "./components/InvestigationSceneView";
 import ReflectionSceneView from "./components/ReflectionSceneView";
 import SummarySceneView from "./components/SummarySceneView";
@@ -18,6 +19,10 @@ export default function App() {
   const [state, dispatch] = useReducer(gameReducer, undefined, loadGameState);
   const currentScene = getScene(state.currentSceneId);
   const currentEpisode = getEpisode(state.currentEpisodeId);
+  const focusedStage = state.appMode === "investigationComplete" || state.appMode === "evidenceInventory";
+  const courtTransitionActive =
+    state.appMode === "investigationComplete" ||
+    (state.appMode === "evidenceInventory" && state.inventoryReturnMode === "court");
 
   useEffect(() => {
     saveGameState(state);
@@ -41,16 +46,19 @@ export default function App() {
       <CourtHeader
         episode={currentEpisode}
         scene={currentScene}
+        sceneTitle={courtTransitionActive ? "Court Transition" : undefined}
         score={state.authorityScore}
         onTitle={() => dispatch({ type: "GO_TO_TITLE" })}
         onEpisodeSelect={() => dispatch({ type: "GO_TO_EPISODE_SELECT" })}
         onReset={() => dispatch({ type: "RESET_SAVE" })}
       />
-      <div className="play-layout">
-        <EvidenceDeck state={state} dispatch={dispatch} />
+      <div className={`play-layout ${focusedStage ? "focused-layout" : ""}`}>
+        {focusedStage ? null : <EvidenceDeck state={state} dispatch={dispatch} />}
         <section className="stage-shell" aria-live="polite">
           {state.appMode === "evidenceInventory" ? (
             <EvidenceInventory state={state} dispatch={dispatch} />
+          ) : state.appMode === "investigationComplete" && currentScene?.type === "investigation" ? (
+            <InvestigationCompleteSceneView scene={currentScene} state={state} dispatch={dispatch} />
           ) : (
             <SceneRouter scene={currentScene} />
           )}

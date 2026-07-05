@@ -18,8 +18,8 @@ export default function AuthorityMeter({ score }: { score: AuthorityScore }) {
   return (
     <section className="authority-meter" aria-label="Authority meter">
       {(Object.keys(labels) as AuthorityScoreKey[]).map((key) => {
-        const value = score[key];
         const max = maxByKey[key];
+        const value = Math.min(score[key], max);
         const pct = Math.min(100, Math.round((value / max) * 100));
         return (
           <div className="meter-row" key={key}>

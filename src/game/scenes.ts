@@ -101,7 +101,7 @@ export const scenes: Scene[] = [
     exits: [
       {
         id: "ep1-exit-left-to-chancery",
-        label: "Exit Left",
+        label: "Go to the Chancery",
         targetSceneId: "ep1-royal-chancery-antechamber",
         position: "bottomLeft"
       }
@@ -177,7 +177,7 @@ export const scenes: Scene[] = [
     exits: [
       {
         id: "ep1-exit-right-to-chapel",
-        label: "Go Right",
+        label: "Go to the Chapel",
         targetSceneId: "ep1-royal-chapel-investigation",
         position: "bottomRight"
       }

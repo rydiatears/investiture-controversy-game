@@ -123,7 +123,7 @@ The generic `failureFeedbackLines` fallback on each contradiction (added in the 
 
 The current success exchange for contradiction 3 already contains Anselm's best line ("I do not deny the map. I deny that it defines me"). Precede it with one beat of temper — the only one in the episode, so it lands:
 
-> **Anselm** (startled): "Towns and tolls — is a man to be *inventoried*? Is that what this court calls memory?"
+> **Anselm** (startled): "Towns and tolls — is a man to be inventoried? Is that what this court calls memory?"
 >
 > **Anselm** (defensive): "…I do not deny the map. I deny that it defines me."
 

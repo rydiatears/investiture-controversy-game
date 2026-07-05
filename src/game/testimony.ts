@@ -16,14 +16,16 @@ export const episodeOneTestimonyStatements: TestimonyStatement[] = [
       {
         id: "ep1-press-ceremony-bishop-1",
         speakerId: "bishop_anselm",
+        frameId: "defensive",
         text:
-          "There are... formalities. Oaths of various kinds. Administrative details. But the heart of the ceremony is the bestowal of the ring and the staff. That is the moment a man becomes a bishop."
+          "The king places the ring on my hand, and the staff in it. There are words spoken — old words, about the lands, because a bishop must eat like other men. No one remembers the words. They remember the ring."
       },
       {
-        id: "ep1-press-ceremony-advocate-2",
-        speakerId: "junior_advocate",
+        id: "ep1-press-ceremony-judge",
+        speakerId: "judge_historia",
+        frameId: "stern",
         text:
-          'The bishop acknowledges "oaths of various kinds" but calls them formalities. The evidence may tell a different story.'
+          "The witness says no one remembers the old words. The record remembers, Advocate. Consult it before you make claims in this court."
       }
     ],
     contradictionId: "ep1-contradiction-ceremony-oath"
@@ -50,7 +52,7 @@ export const episodeOneTestimonyStatements: TestimonyStatement[] = [
         id: "ep1-press-lands-advocate-2",
         speakerId: "junior_advocate",
         text:
-          "And does the bishopric owe anything to anyone outside the Church? Any obligations that flow not to God but to the crown?"
+          "A generous accounting, Bishop. And is the diocese's account settled once God is served — or does anyone else have a claim on it?"
       },
       {
         id: "ep1-press-lands-bishop-2",
@@ -59,10 +61,11 @@ export const episodeOneTestimonyStatements: TestimonyStatement[] = [
           "I am a faithful subject of the king, naturally. But that is a personal matter, not a function of the bishopric itself."
       },
       {
-        id: "ep1-press-lands-advocate-3",
-        speakerId: "junior_advocate",
+        id: "ep1-press-lands-anselm",
+        speakerId: "bishop_anselm",
+        frameId: "neutral",
         text:
-          "The bishop insists his obligations to the crown are personal, not institutional. The evidence may show otherwise."
+          "Write it as I said it, clerk: the bishopric serves God. What I owe anyone else, I owe as one man among many."
       }
     ],
     contradictionId: "ep1-contradiction-lands-service"
@@ -86,10 +89,11 @@ export const episodeOneTestimonyStatements: TestimonyStatement[] = [
           "I did not seek those things. They came with the office. I accepted them because I had to, not because they define what a bishop is."
       },
       {
-        id: "ep1-press-secondary-advocate-2",
-        speakerId: "junior_advocate",
+        id: "ep1-press-secondary-judge",
+        speakerId: "judge_historia",
+        frameId: "thoughtful",
         text:
-          'The bishop says the secular obligations "came with the office." That is precisely the point. They are not separate from the office - they are built into it.'
+          "'Came with the office.' The court will weigh how much came with it. Proceed, Advocate."
       }
     ],
     contradictionId: "ep1-contradiction-secondary-scale"
@@ -116,8 +120,15 @@ export const episodeOneContradictions: Contradiction[] = [
       {
         id: "ep1-success-ceremony-judge-1",
         speakerId: "judge_historia",
+        frameId: "formal",
         text:
-          "Accepted. The ceremony was not merely a bestowal of sacred symbols. It also bound the bishop to the king through an oath of fealty - a political obligation, not a spiritual one."
+          "Accepted, and entered: the rite that made a man a shepherd of souls made him, in the same hour, a sworn man of the king. Two promises, one ceremony. The court begins to see why men would one day fight over who may hold it."
+      },
+      {
+        id: "ep1-success-ceremony-otto-1",
+        speakerId: "chancellor_otto",
+        frameId: "confident",
+        text: "There it is. The court remembers what petitions omit."
       }
     ],
     failureFeedbackLines: [
@@ -133,8 +144,16 @@ export const episodeOneContradictions: Contradiction[] = [
         {
           id: "ep1-fail-ceremony-ring-judge-1",
           speakerId: "judge_historia",
+          frameId: "stern",
           text:
             "Advocate, the bishop just told you the ring and staff are sacred symbols. You are confirming his claim, not challenging it. Try again."
+        },
+        {
+          id: "ep1-fail-ceremony-ring-anselm-1",
+          speakerId: "bishop_anselm",
+          frameId: "neutral",
+          text:
+            "If it please the court — the Advocate's own evidence seems to say what I have said all along."
         },
         {
           id: "ep1-fail-ceremony-ring-judge-2",
@@ -146,8 +165,15 @@ export const episodeOneContradictions: Contradiction[] = [
         {
           id: "ep1-fail-ceremony-map-judge-1",
           speakerId: "judge_historia",
+          frameId: "stern",
+          text: "The map shows what the bishopric controls. The bishop's claim is about the ceremony itself."
+        },
+        {
+          id: "ep1-fail-ceremony-map-anselm-1",
+          speakerId: "bishop_anselm",
+          frameId: "neutral",
           text:
-            "The map shows what the bishopric controls, but the bishop's claim is about the ceremony itself. What happened during investiture that was not purely sacred?"
+            "If it please the court — the Advocate's own evidence seems to say what I have said all along."
         },
         {
           id: "ep1-fail-ceremony-map-judge-2",
@@ -159,8 +185,16 @@ export const episodeOneContradictions: Contradiction[] = [
         {
           id: "ep1-fail-ceremony-ledger-judge-1",
           speakerId: "judge_historia",
+          frameId: "stern",
           text:
-            "The ledger shows what the bishopric owes the crown, but that is not what the bishop is describing. He is telling you about the ceremony. What part of the ceremony was not spiritual?"
+            "Close, Advocate — the ledger proves the office owed the crown service. But the bishop's claim is about the ceremony. What was sworn in the chapel, not what was collected after?"
+        },
+        {
+          id: "ep1-fail-ceremony-ledger-anselm-1",
+          speakerId: "bishop_anselm",
+          frameId: "neutral",
+          text:
+            "If it please the court — the Advocate's own evidence seems to say what I have said all along."
         },
         {
           id: "ep1-fail-ceremony-ledger-judge-2",
@@ -200,8 +234,9 @@ export const episodeOneContradictions: Contradiction[] = [
       {
         id: "ep1-success-lands-judge-1",
         speakerId: "judge_historia",
+        frameId: "formal",
         text:
-          "Accepted. The bishopric's lands did not serve the Church alone. The office carried documented obligations to the crown - military, administrative, and political."
+          "Accepted, and entered: the same lands that fed the poor lodged the king's messengers and mounted his knights. The court does not find hypocrisy in this, Bishop. It finds an office standing in two worlds — and enters that it stood in both honestly."
       }
     ],
     failureFeedbackLines: [
@@ -217,8 +252,14 @@ export const episodeOneContradictions: Contradiction[] = [
         {
           id: "ep1-fail-lands-ring-judge-1",
           speakerId: "judge_historia",
-          text:
-            "The ring and staff are symbols of spiritual office. The bishop is discussing the lands. What does the evidence show about how those lands served the crown?"
+          frameId: "stern",
+          text: "The court has seen the ring and staff. The bishop is discussing his lands. Match the evidence to the claim."
+        },
+        {
+          id: "ep1-fail-lands-ring-otto-1",
+          speakerId: "chancellor_otto",
+          frameId: "stern",
+          text: "Advocate. I did not retain you to strengthen the petition."
         },
         {
           id: "ep1-fail-lands-ring-judge-2",
@@ -230,8 +271,15 @@ export const episodeOneContradictions: Contradiction[] = [
         {
           id: "ep1-fail-lands-oath-judge-1",
           speakerId: "judge_historia",
+          frameId: "stern",
           text:
-            "The oath shows the bishop's pledge to the king. But Bishop Anselm is claiming the lands serve only the Church. You need evidence about what the bishopric's lands and income actually supported."
+            "Close — the oath binds the man. But the bishop has just conceded the man is loyal. His claim is that the bishopric owes nothing. What names the office, not the person?"
+        },
+        {
+          id: "ep1-fail-lands-oath-anselm-1",
+          speakerId: "bishop_anselm",
+          frameId: "confident",
+          text: "I begin to think the record may be sealed as I petitioned it, Judge."
         },
         {
           id: "ep1-fail-lands-oath-judge-2",
@@ -243,8 +291,15 @@ export const episodeOneContradictions: Contradiction[] = [
         {
           id: "ep1-fail-lands-map-judge-1",
           speakerId: "judge_historia",
+          frameId: "stern",
           text:
-            "The map shows how extensive the bishopric's holdings are, but the bishop is not denying that the lands exist. You need evidence showing they also served the crown's purposes."
+            "The bishop does not deny his holdings, Advocate — he is proud of them. Extent is not the question. Obligation is."
+        },
+        {
+          id: "ep1-fail-lands-map-anselm-1",
+          speakerId: "bishop_anselm",
+          frameId: "confident",
+          text: "I begin to think the record may be sealed as I petitioned it, Judge."
         },
         {
           id: "ep1-fail-lands-map-judge-2",
@@ -278,9 +333,16 @@ export const episodeOneContradictions: Contradiction[] = [
           'The map shows towns, estates, mills, forests, road tolls, river crossings, and courts. This is not a "worldly distraction." This is a territory.'
       },
       {
+        id: "ep1-success-secondary-bishop-startled-1",
+        speakerId: "bishop_anselm",
+        frameId: "startled",
+        text: "Towns and tolls — is a man to be inventoried? Is that what this court calls memory?"
+      },
+      {
         id: "ep1-success-secondary-bishop-1",
         speakerId: "bishop_anselm",
-        text: "I do not deny the map. I deny that it defines me."
+        frameId: "defensive",
+        text: "…I do not deny the map. I deny that it defines me."
       },
       {
         id: "ep1-success-secondary-otto-1",
@@ -290,8 +352,9 @@ export const episodeOneContradictions: Contradiction[] = [
       {
         id: "ep1-success-secondary-judge-1",
         speakerId: "judge_historia",
+        frameId: "formal",
         text:
-          "Accepted. The bishop's spiritual vocation is genuine, but the office encompasses far more than spiritual duties. A bishopric is a territorial lordship as well as a pastoral charge."
+          "Accepted, and entered: the office is a pastoral charge and a territorial lordship, and the record will refuse every account that keeps one and drops the other. That refusal, Advocate, is what this court is for."
       }
     ],
     failureFeedbackLines: [
@@ -307,8 +370,15 @@ export const episodeOneContradictions: Contradiction[] = [
         {
           id: "ep1-fail-secondary-ring-judge-1",
           speakerId: "judge_historia",
+          frameId: "stern",
           text:
-            "The bishop is not discussing the ceremony. He is claiming everything beyond prayer and teaching is secondary. Show the court evidence of how substantial those secondary obligations actually are."
+            "Advocate. The record is one careless afternoon away from being sealed half-empty. Read the claim. Then choose."
+        },
+        {
+          id: "ep1-fail-secondary-ring-anselm-1",
+          speakerId: "bishop_anselm",
+          frameId: "confident",
+          text: "Perhaps the difficulty, Advocate, is that there is nothing to find."
         },
         {
           id: "ep1-fail-secondary-ring-judge-2",
@@ -320,8 +390,15 @@ export const episodeOneContradictions: Contradiction[] = [
         {
           id: "ep1-fail-secondary-oath-judge-1",
           speakerId: "judge_historia",
+          frameId: "stern",
           text:
-            "The oath has already shown a political obligation. The bishop is now making a broader claim that secular obligations are minor. You need evidence showing the scale of what a bishop controlled."
+            "The oath is answered and entered. The bishop now claims his worldly role is small. You are re-arguing a finding this court has already made."
+        },
+        {
+          id: "ep1-fail-secondary-oath-anselm-1",
+          speakerId: "bishop_anselm",
+          frameId: "confident",
+          text: "Perhaps the difficulty, Advocate, is that there is nothing to find."
         },
         {
           id: "ep1-fail-secondary-oath-judge-2",
@@ -333,8 +410,15 @@ export const episodeOneContradictions: Contradiction[] = [
         {
           id: "ep1-fail-secondary-ledger-judge-1",
           speakerId: "judge_historia",
+          frameId: "stern",
           text:
-            "Close - the ledger shows obligations owed to the crown. But the bishop's claim is that everything beyond spiritual duties is secondary. You need evidence showing the full scope of what the bishop governs."
+            "Close — the ledger shows what the office owed. But the bishop calls all of it secondary. Show the court the scale of what he governs, or concede the point."
+        },
+        {
+          id: "ep1-fail-secondary-ledger-anselm-1",
+          speakerId: "bishop_anselm",
+          frameId: "confident",
+          text: "Perhaps the difficulty, Advocate, is that there is nothing to find."
         },
         {
           id: "ep1-fail-secondary-ledger-judge-2",

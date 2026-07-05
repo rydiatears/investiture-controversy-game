@@ -79,24 +79,45 @@ Design notes:
 
 All dialogue data; no engine changes. The mechanism: failure exchanges are per-contradiction data (`failureFeedbackLinesByEvidenceId`), so escalation is written *across statements* — statement 1 failures are patient, statement 2 brisker, statement 3 sharp. Within-statement escalation (2nd failure on the same statement harsher than the 1st) would need an attempt counter in state; **deferred** — the across-statement arc gives the feel at zero engine cost.
 
-### 2a. Historia's patience thins (Content)
+### Pacing rule for all failure exchanges (governs 2a–2b)
 
-Rewrite the *first* Historia line of each failure exchange to the statement's temperature. The second line (the Socratic "Judge's question…" hint) is kept in all cases — it is the best teaching in the episode and must survive every pass. Representative drafts (full set written at implementation, one per evidence × contradiction):
+Every failure exchange in `failureFeedbackLinesByEvidenceId` is exactly **three lines**:
 
-- **Statement 1 (patient — teaching voice, close to current):**
-  > "Advocate, the bishop just told you the ring and staff are sacred. You have confirmed his petition, not tested it. Again."
-- **Statement 2 (brisk):**
-  > "The court has seen that document once today already, Advocate. It answered a different question then, and it answers a different question now."
-- **Statement 3 (sharp):**
-  > "Advocate. The record is one careless afternoon away from being sealed half-empty. Read the claim. *Then* choose."
+1. **Historia's rebuke** — temperature set by the statement (patient → brisk → sharp), graded near-misses acknowledged with "Close" (§3d).
+2. **One character beat** — Anselm's growing confidence, or Otto's displeasure (statement 2 only).
+3. **Historia's Socratic hint** — the existing "Judge's question:" line, kept **byte-identical** in all nine exchanges. It stays last so a struggling player always exits on the teaching line.
 
-### 2b. Anselm gains confidence when the player misses (Content)
+The playthrough critique flagged the failure loop as the episode's drag point; three lines is the ceiling, not a target to exceed later.
 
-Add one Anselm line to each failure exchange (the schema supports any speaker in `failureFeedbackLinesByEvidenceId`; the sprite `frameId` field on `FeedbackLine` already exists). His confidence grows with each statement:
+### 2a–2b. The nine failure exchanges (Content — FINAL COPY)
 
-- **Statement 1** (neutral): "If it please the court — the Advocate's own evidence seems to say what I have said all along."
-- **Statement 2** (confident): "I begin to think the record may be sealed as I petitioned it, Judge."
-- **Statement 3** (confident): "Perhaps the difficulty, Advocate, is that there is nothing to find."
+All rebukes and beats below are final; hints are the current build's judge-2 lines, unchanged.
+
+**Contradiction 1 (statement 1, ceremony — patient).** Beat for all three (Anselm, `neutral`): *"If it please the court — the Advocate's own evidence seems to say what I have said all along."*
+
+| Presented | Historia's rebuke (line 1, `stern`) |
+|---|---|
+| Ring & Staff | "Advocate, the bishop just told you the ring and staff are sacred symbols. You are confirming his claim, not challenging it. Try again." *(kept from current build)* |
+| Map | "The map shows what the bishopric controls. The bishop's claim is about the ceremony itself." |
+| Ledger *(near-miss)* | "Close, Advocate — the ledger proves the office owed the crown service. But the bishop's claim is about the ceremony. What was sworn in the chapel, not what was collected after?" |
+
+**Contradiction 2 (statement 2, lands — brisk).**
+
+| Presented | Historia's rebuke (line 1, `stern`) | Beat (line 2) |
+|---|---|---|
+| Ring & Staff | "The court has seen the ring and staff. The bishop is discussing his lands. Match the evidence to the claim." | Otto, `stern`: "Advocate. I did not retain you to strengthen the petition." |
+| Oath *(near-miss)* | "Close — the oath binds the man. But the bishop has just conceded the man is loyal. His claim is that the bishopric owes nothing. What names the office, not the person?" | Anselm, `confident`: "I begin to think the record may be sealed as I petitioned it, Judge." |
+| Map | "The bishop does not deny his holdings, Advocate — he is proud of them. Extent is not the question. Obligation is." | Anselm, `confident`: "I begin to think the record may be sealed as I petitioned it, Judge." |
+
+**Contradiction 3 (statement 3, "everything else is secondary" — sharp).** Beat for all three (Anselm, `confident`): *"Perhaps the difficulty, Advocate, is that there is nothing to find."*
+
+| Presented | Historia's rebuke (line 1, `stern`) |
+|---|---|
+| Ring & Staff | "Advocate. The record is one careless afternoon away from being sealed half-empty. Read the claim. Then choose." |
+| Oath | "The oath is answered and entered. The bishop now claims his worldly role is small. You are re-arguing a finding this court has already made." |
+| Ledger *(near-miss)* | "Close — the ledger shows what the office owed. But the bishop calls all of it secondary. Show the court the scale of what he governs, or concede the point." |
+
+The generic `failureFeedbackLines` fallback on each contradiction (added in the engine batch) is unchanged — it never fires in Episode 1 and needs no escalation.
 
 ### 2c. The flash of anger — Anselm at contradiction 3 (Content)
 
@@ -110,8 +131,8 @@ The existing Otto reply ("No one says it defines you, Bishop…") and Historia r
 
 ### 2d. Otto reacts to performance (Content)
 
-- After the **first solved contradiction** (append to success exchange 1): **Otto** (confident): "There it is. The court remembers what petitions omit."
-- After **any statement-2 failure** (append): **Otto** (stern): "Advocate. I did not retain you to strengthen the petition."
+- After the **first solved contradiction** (append to the END of success exchange 1, after Historia's ruling): **Otto** (`confident`): "There it is. The court remembers what petitions omit."
+- Otto's statement-2 failure line is folded into the §2a–2b table (ring-and-staff row) to respect the three-line pacing rule.
 - Otto's closing reactions are handled by the §1b variants.
 
 ---
@@ -151,13 +172,10 @@ Pattern: currently each success ruling restates the Advocate's presentation line
 
 Contradiction 3 works because the claim is about **scale**, the near-miss gets graded ("Close — the ledger shows obligations… but"), and the aha belongs to the player. Apply the same shape:
 
-- **Contradiction 1** becomes a claim about **kind**: after the §3b rewrite, Anselm's claim is "the words were incidental; the ceremony was the ring and staff." Graded failures:
-  - *Ledger* (near-miss): "Close, Advocate — the ledger proves the office owed the crown service. But the bishop's claim is about the **ceremony**. What was *sworn in the chapel*, not what was collected after?"
-  - *Map* (far): unchanged in spirit (wrong subject entirely).
-  - *Ring & Staff* (confirms petition): keep the current line — it is the funniest and most instructive failure in the episode.
-- **Contradiction 2** becomes a claim about **direction of obligation**: "the lands serve God's purposes; what I owe the king, I owe personally." Graded failures:
-  - *Oath* (near-miss): "Close — the oath binds the man. But the bishop has conceded the man is loyal. His claim is that the **bishopric** owes nothing. What document names the office, not the person?"
-  - *Ring & Staff*, *Map* (far): rewritten to the statement-2 temperature per §2a.
+- **Contradiction 1** becomes a claim about **kind**: after the §3b rewrite, Anselm's claim is "the words were incidental; the ceremony was the ring and staff."
+- **Contradiction 2** becomes a claim about **direction of obligation**: "the lands serve God's purposes; what I owe the king, I owe personally."
+
+The graded failure lines implementing this (ledger as C1's near-miss, oath as C2's near-miss, "Close —" grading) are written out in the §2a–2b table — that table is the single source of truth for all failure copy.
 
 All of §3 is **Content (data only)**. It also requires **deleting the redundant string-feedback fields** so the lines exist in exactly one place — see Appendix.
 

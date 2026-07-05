@@ -73,10 +73,12 @@ rationale lives in `docs/episode1_revision_spec.md`; GUI diagnosis history in
 
 ## Remaining planned work
 
-- **Spec §6 (failure cost, Option B):** misses subtract from a renamed
-  "Court's Confidence" meter. Waiting on family playtest verdict; the
-  per-episode scoring rework it needs is already done. `scoreWithDelta`
-  already clamps at 0.
+- **Spec §6 (failure cost): DECIDED — no mechanical penalty in Episode 1.**
+  Escalation dialogue is the only failure cost; Episode 1 is the tutorial
+  case. The "Court's Confidence" penalty (spec §6 Option B) is earmarked as
+  an Episode 2 difficulty step-up — the engine already supports it
+  (per-episode score, floor clamp); adoption is a `missPenalty` field on
+  `Contradiction` plus meter copy.
 - **Replay edge case:** `feedbackRecords` are not cleared when a completed
   episode is replayed, so old misses could affect the closing variant on a
   second run. Fix when replay flow matters.

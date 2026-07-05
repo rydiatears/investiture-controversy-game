@@ -253,7 +253,9 @@ Each failed presentation applies a small penalty (−1 to one axis, floor 0), an
 *Pros:* the Present button matters; performance variance feeds the §1b closing variants coherently; "confidence" reframing makes the meter legible for the first time.
 *Cons:* a struggling student's meter visibly drains while they're being taught; needs tuning so a maximally-clumsy run still ends respectable.
 
-**Recommendation: Option B, gently, and take Option A's dialogue anyway** (they're not exclusive; §2 ships regardless). Penalty of −1 confidence per miss with a floor, sized so that even a worst-case run ends around half. The deeper reason: §1b already makes performance matter narratively; a meter that doesn't move on failure would contradict what the characters are saying. Sequencing: Option B waits for the per-episode score rework; if that slips, ship Option A first — the spec is written so B layers on later without rewriting any dialogue.
+**DECISION (2026-07-05, after family playtest): Option A for Episode 1.** No mechanical failure cost; the escalation dialogue (shipped in §2) carries the consequences, and Otto's strong-closing line ("the next case will not be so gentle") sets up harder rules for Episode 2. Option B (Court's Confidence penalty) is deferred as an Episode 2 difficulty step-up; the engine work it needs (per-episode score, floor clamp) already shipped in the engine batch, so adopting it later is a `missPenalty` field on `Contradiction` plus meter copy.
+
+*(Original recommendation, superseded:)* Option B, gently, and take Option A's dialogue anyway (they're not exclusive; §2 ships regardless). Penalty of −1 confidence per miss with a floor, sized so that even a worst-case run ends around half. The deeper reason: §1b already makes performance matter narratively; a meter that doesn't move on failure would contradict what the characters are saying. Sequencing: Option B waits for the per-episode score rework; if that slips, ship Option A first — the spec is written so B layers on later without rewriting any dialogue.
 
 ---
 

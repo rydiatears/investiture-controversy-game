@@ -485,4 +485,70 @@ Each step leaves the game shippable.
 
 ---
 
-*End of spec. Awaiting Rachel's review before handoff to Claude Code.*
+## 10. Addendum — implementation gap-fill (Claude Code, reviewed by Rachel)
+
+Fills the gaps found in engine review. All quoted text is FINAL COPY.
+
+### 10a. Court findings (summary screen)
+
+| Contradiction | Finding title | Evidence | Finding text |
+|---|---|---|---|
+| 1 | The Judges Held the King's Gifts | `ep2-ev-roll` | "The subscription roll showed the sees of Worms filled by royal investiture — the assembly judged the very practice its own offices depended on. Not liars; not disinterested." |
+| 2 | The Case Was Older Than the Quarrel | `ep2-ev-attestation` | "The sworn attestation dated the reform decrees decades before 1076. The case the petition called a season's forgery had a generation's paper trail — and had never before been turned on a crowned king." |
+| 3 | The Claim Stood Written | `ep2-ev-codex` | "The registry codex held the pope's numbered claims over crowns, set down before the king's letter was sealed. Unprecedented in use; no improvisation in substance." |
+
+### 10b. Room topology, intros, and transitions
+
+Linear with backtracking, like Episode 1: opening → **annex** ⇄ **archive** ⇄ **assembly hall**. Exit labels are destinations: "Go to the Archive" / "Go to the Records Annex" / "Go to the Assembly Hall". `requiredEvidenceIds` (all three rooms): all six items. Collecting the sixth triggers the court transition from any room.
+
+Room `introduction` strings:
+- **Annex:** "The court's records office holds the king's petition — and the files of every case this court has sealed. Begin with what the petition itself leans on."
+- **Archive:** "The archive keeps the reform's paper trail, and its keeper. The petition says there is no argument here. The shelves are of another opinion."
+- **Assembly hall:** "The hall at Worms, preserved as it stood in January 1076. Twenty-six bishops signed here. The room remembers more than the roll does."
+
+`incompleteFeedback` (both variants may reuse this line): "The court needs the full file before testimony: the roll and the king's letter from Worms, the codex and the attestation from the archive, the proclamation and the oath from the annex."
+
+Court-transition `completeFeedbackLines`:
+
+> **Historia** (stern): "Six exhibits — the king's, the pope's, and the court's own files. Notice, Advocate, that the strongest of them disagree with one another and are all true. The court will now hear the king."
+>
+> **Otto** (thoughtful): "A last word from your patron. Henry will make it easy to forget that he is half right. Do not forget. The half that is right is the half I am paying you to save."
+
+Testimony scene `openingPrompt`: "The king testifies in defense of his petition. Press each statement for its full meaning; when it contradicts the evidence, present the item that completes the record."
+Testimony `completeFeedback` (scene-level transition string): "The petition is answered. The court will enter its ruling."
+
+### 10c. Source document metadata
+
+| Source | historicalDate | citation |
+|---|---|---|
+| `ep2-src-dictatus` | "Registry of Gregory VII, 1075" | "Prepared by the court's archivists from the registry of Pope Gregory the Seventh, 1075." |
+| `ep2-src-letter` | "Worms, January 1076" | "Prepared by the court's archivists from the letter of King Henry the Fourth to Gregory the Seventh." |
+| `ep2-src-attestation` | "Sworn this term" | "The deposition of Magister Canon, sworn before the court and entered as an exhibit." |
+| `ep2-src-roll` | "Worms, January 1076" | "Prepared from the subscription roll of the assembly at Worms, with the court clerk's annotations." |
+| `ep2-src-oath` | (Episode 1 values, unchanged) | (Episode 1 values, unchanged) |
+| `ep2-src-proclamation` | "Worms, January 1076" | "Issued by the assembly of Worms, concerning itself. Entered without endorsement." |
+
+### 10d. Evidence plumbing
+
+| Evidence | affiliation | assetId | Art |
+|---|---|---|---|
+| `ep2-ev-roll` | imperial | `wormsRoll` | new (art plan 2a) |
+| `ep2-ev-oath` | imperial | `oathFealty` | exists |
+| `ep2-ev-attestation` | papal | `attestation` | new (art plan 2b) |
+| `ep2-ev-codex` | papal | `dictatusPapae` | exists |
+| `ep2-ev-letter` | imperial | `henryLetter` | exists |
+| `ep2-ev-proclamation` | imperial | `proclamation` | new (art plan 2c) |
+
+### 10e. Frame vocabulary
+
+`CharacterFrameId` gains: `proud, dismissive, amused, shaken, composed, angry, dry`. Alias mapping for all existing sheets (shared frames): proud→confident, dismissive→stern, amused→thoughtful, shaken→startled, composed→formal, angry→defensive, dry→thoughtful. When Henry's expressive sheet lands (art plan 3a), his six new frames point at its real cells via the per-frame sheet override; aliases remain for everyone else.
+
+### 10f. State and save
+
+- New state field `contradictionResolutionsByEpisode: Record<string, Record<string, "full" | "partial">>` feeds the summary's partial reporting; `solvedContradictionIdsByEpisode` continues to gate progression.
+- `FeedbackRecord.kind` gains `"partial"`; the strong/weak closing threshold continues to count only `"misconception"` records, which keeps §1b's "partials are not misses" rule automatic.
+- `SAVE_VERSION` → 3 (one bump for the whole engine batch).
+
+---
+
+*End of spec. Addendum reviewed; ready for the engine handoff.*

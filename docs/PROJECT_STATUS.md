@@ -20,6 +20,7 @@ rationale lives in `docs/episode1_revision_spec.md`; GUI diagnosis history in
 | `d9a9ecc` | Reader frame locked to its artwork aspect ratio (1672/941, edge-to-edge background) so `textSafeArea` percentages map onto the painting at any panel width |
 | `c7a1f1f` | All three `textSafeArea` values retuned by drawing the boxes onto the actual frame art (codex 26/19/48/46, letter 24/27/52/40, scroll 23/17/54/56) |
 | `8f9e2b6` | Testimony statements unlock sequentially ("Locked" tabs + `SET_ACTIVE_STATEMENT` reducer guard) — statement 3 references earlier answers and the arc is written in order |
+| (current) | Historia context line added to the cold open (now 8 lines): defines the Investiture Controversy for players without prior background |
 
 ## Current rules and invariants (do not regress these)
 

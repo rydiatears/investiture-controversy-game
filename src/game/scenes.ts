@@ -44,6 +44,13 @@ export const scenes: Scene[] = [
           "This court does not try men. It tries accounts. Today it rules on what the record will say about the investiture of bishops — and what this record says, every chronicle and schoolroom will repeat."
       },
       {
+        id: "ep1-open-context",
+        speakerId: "judge_historia",
+        frameId: "thoughtful",
+        text:
+          "Some context, for the record. In the eleventh century, kings and popes fell into a great quarrel over a single question: who grants a bishop his office — the crown or the Church? The chronicles call it the Investiture Controversy, and it shook every throne and altar in Europe. Our case begins before that storm broke."
+      },
+      {
         id: "ep1-open-2",
         speakerId: "chancellor_otto",
         frameId: "formal",

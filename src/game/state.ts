@@ -470,7 +470,18 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       };
     }
 
-    case "SET_ACTIVE_STATEMENT":
+    case "SET_ACTIVE_STATEMENT": {
+      const scene = getCurrentScene(state);
+      if (scene?.type === "testimony") {
+        // Statements unlock in order; later statements reveal earlier answers.
+        const solved = solvedContradictionsFor(state, scene.episodeId);
+        const targetIndex = scene.statements.findIndex((item) => item.id === action.statementId);
+        const locked = scene.statements.slice(0, Math.max(0, targetIndex)).some((prior) => {
+          const priorContradiction = scene.contradictions.find((item) => item.id === prior.contradictionId);
+          return priorContradiction && !solved.includes(priorContradiction.id);
+        });
+        if (targetIndex === -1 || locked) return state;
+      }
       return {
         ...state,
         activeTestimonyStatementId: action.statementId,
@@ -482,6 +493,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         lastFeedback: undefined,
         lastFeedbackLines: undefined
       };
+    }
 
     case "PRESS_STATEMENT": {
       const scene = getCurrentScene(state);

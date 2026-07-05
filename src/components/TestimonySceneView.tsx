@@ -68,16 +68,22 @@ export default function TestimonySceneView({ scene, state, dispatch }: Props) {
           {scene.statements.map((statement, index) => {
             const contradiction = scene.contradictions.find((item) => item.id === statement.contradictionId);
             const isSolved = Boolean(contradiction && solved.includes(contradiction.id));
+            // Statements unlock in order: the testimony is written as an
+            // escalation, and later statements reveal earlier answers.
+            const isLocked = scene.statements.slice(0, index).some((prior) => {
+              const priorContradiction = scene.contradictions.find((item) => item.id === prior.contradictionId);
+              return priorContradiction && !solved.includes(priorContradiction.id);
+            });
             return (
               <button
                 type="button"
                 key={statement.id}
                 className={statement.id === active?.id ? "statement-tab active" : "statement-tab"}
-                disabled={phase !== "statement" || isSolved}
+                disabled={phase !== "statement" || isSolved || isLocked}
                 onClick={() => dispatch({ type: "SET_ACTIVE_STATEMENT", statementId: statement.id })}
               >
                 <span>{index + 1}</span>
-                {isSolved ? "Resolved" : "Statement"}
+                {isSolved ? "Resolved" : isLocked ? "Locked" : "Statement"}
               </button>
             );
           })}

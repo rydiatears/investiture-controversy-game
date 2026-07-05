@@ -839,12 +839,15 @@ li {
 .reader-frame {
   position: relative;
   width: 100%;
-  min-height: 430px;
+  /* All reader frame images are 1672x941. Lock the element to that shape
+     so the textSafeArea percentages map exactly onto the artwork at any
+     panel width — cover-cropping shifted the pages out from under the text. */
+  aspect-ratio: 1672 / 941;
   overflow: hidden;
   border: 1px solid #b99d5b;
   border-radius: 8px;
   background-position: center;
-  background-size: cover;
+  background-size: 100% 100%;
 }
 
 .reader-copy {
@@ -1378,10 +1381,6 @@ blockquote {
   .episode-grid,
   .detail-art-and-copy {
     grid-template-columns: 1fr;
-  }
-
-  .reader-frame {
-    min-height: 520px;
   }
 
   .reader-copy {

@@ -194,7 +194,7 @@ export const scenes: Scene[] = [
       {
         id: "ep1-hotspot-map",
         label: "Map of Bishopric Lands",
-        rect: { xPct: 70, yPct: 19, widthPct: 27, heightPct: 29 },
+        rect: { xPct: 70, yPct: 23, widthPct: 27, heightPct: 25 },
         evidenceId: "ep1-bishopric-lands",
         description:
           "Lands, towns, mills, and rights attached to a bishopric.",

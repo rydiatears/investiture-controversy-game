@@ -260,17 +260,17 @@ export const sourceReaderFrames: Record<SourceReaderFrameAsset["artifactType"], 
   codex: {
     artifactType: "codex",
     path: codexFrame,
-    textSafeArea: { leftPct: 16, topPct: 18, widthPct: 68, heightPct: 58 }
+    textSafeArea: { leftPct: 26, topPct: 19, widthPct: 48, heightPct: 46 }
   },
   letter: {
     artifactType: "letter",
     path: letterFrame,
-    textSafeArea: { leftPct: 24, topPct: 17, widthPct: 52, heightPct: 62 }
+    textSafeArea: { leftPct: 24, topPct: 27, widthPct: 52, heightPct: 40 }
   },
   scroll: {
     artifactType: "scroll",
     path: scrollFrame,
-    textSafeArea: { leftPct: 20, topPct: 15, widthPct: 60, heightPct: 64 }
+    textSafeArea: { leftPct: 23, topPct: 17, widthPct: 54, heightPct: 56 }
   }
 };
 

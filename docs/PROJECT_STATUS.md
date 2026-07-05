@@ -1,0 +1,83 @@
+# Project Status — Codex Briefing
+
+Last updated: 2026-07-05. Read this before making changes; it reflects the
+current state of the codebase after the Episode 1 revision work. The design
+rationale lives in `docs/episode1_revision_spec.md`; GUI diagnosis history in
+`docs/gui_triage.md`.
+
+## What changed (commit trail since the baseline)
+
+| Commit | Change |
+|---|---|
+| `c6d87bb` | Baseline: testimony exchange system, chancery room, spec §4 investigation rework (oath moved to chapel lectern, 8 flavor hotspots, 2/2 evidence split) |
+| `ca8f696` | Engine batch: per-episode score with content-derived maxima (`src/game/scoring.ts`), score floor+ceiling clamp, flat feedback strings removed in favor of `…Lines` arrays, dead `unlocks` field removed, meter hides zero-max axes, SAVE_VERSION=2 |
+| `6b94752` | De-narration + escalation: press exchanges rewritten (Anselm never says "oath" in statement 1), all nine failure exchanges are exactly 3 lines (Historia rebuke → character beat → unchanged Socratic hint), "Accepted, and entered" rulings, Anselm temper beat at contradiction 3 |
+| `d0b6aba` | Stakes-frame 7-line opening; two closing scenes (`ep1-closing-strong` / `ep1-closing-weak`); `TestimonyScene.nextSceneIdByPerformance` branches `COMPLETE_TESTIMONY` on misconception-record count (≤2 misses = strong) |
+| `119de55` | GUI triage doc + fixes: hotspot layer z-index 4 with pointer-events none/auto scheme, deck title safe area, map hotspot rect nudged (it intercepted the Call Court button) |
+| `de35151` | Source gate: `PRESENT_EVIDENCE` refuses evidence whose source document is unread (Historia's "Not yet, Advocate" via `lastFeedback` — NOT `lastFeedbackLines`, which the challenge phase never renders); unread badges (`markerReadRequired`) on deck+inventory cards; 4th source document `ep1-ring-staff-source` (Source Use max now 7); all "classroom composite" copy replaced with court-reconstruction language; deck no longer duplicates `lastFeedback` during investigation |
+| `1750b51` | Exit buttons renamed to destinations ("Go to the Chancery" / "Go to the Chapel") |
+| `49cdff7` | Mini evidence cards crop a band from the card art (`cover`, `50% 37%`) instead of squashing the portrait card |
+| `d9a9ecc` | Reader frame locked to its artwork aspect ratio (1672/941, edge-to-edge background) so `textSafeArea` percentages map onto the painting at any panel width |
+| `c7a1f1f` | All three `textSafeArea` values retuned by drawing the boxes onto the actual frame art (codex 26/19/48/46, letter 24/27/52/40, scroll 23/17/54/56) |
+| `8f9e2b6` | Testimony statements unlock sequentially ("Locked" tabs + `SET_ACTIVE_STATEMENT` reducer guard) — statement 3 references earlier answers and the arc is written in order |
+
+## Current rules and invariants (do not regress these)
+
+1. **Engine / content / presentation stay separated.** Engine = `state.ts`,
+   `types.ts`, `scoring.ts`. Content = `scenes.ts`, `testimony.ts`,
+   `evidence.ts`, `sources.ts`, `episodes.ts`, `characters.ts`, `feedback.ts`,
+   `assets.ts` registrations. Presentation = `components/*`, `styles.css`.
+2. **Feedback is `FeedbackLine[]` arrays only** — the flat-string variants were
+   deleted. Exception: transient reducer guards use `lastFeedback` (a string).
+   In the testimony challenge phase, ONLY `lastFeedback` renders; do not
+   deliver feedback there via `lastFeedbackLines`.
+3. **No markdown in player-facing copy.** Dialogue and hotspot text render as
+   plain text; `*emphasis*` shows literal asterisks.
+4. **Score is per-episode** (`authorityScoreByEpisode`); maxima are DERIVED
+   from content by `getAuthorityScoreMaxima` (contradiction `scoreDelta` sums;
+   +1 Source Use per episode source document). Adding a source document or
+   changing a `scoreDelta` changes the visible maxima automatically. Episode 1
+   is currently 6 / 3 / 7 / 0 (Settlement Quality hidden because max 0).
+5. **Any `GameState` shape change requires a `SAVE_VERSION` bump** (currently 2;
+   old saves are discarded on mismatch, which is acceptable).
+6. **Source gate:** evidence with a `sourceDocumentId` cannot be presented
+   against a contradiction until that document is marked read. All four
+   Episode 1 evidence items are source-backed.
+7. **Testimony is sequential** — statements unlock in authored order. Future
+   free-order testimony would need a new per-scene flag; do not remove the
+   guard.
+8. **Hotspot geometry:** the hotspot layer sits ABOVE the investigation topbar
+   (z-index 4) with `pointer-events: none` on the layer and `auto` on
+   hotspots. Hotspot rects must not overlap the Call Court button or exits —
+   check with hit-testing when adding rects near the top or edges.
+9. **Reader frames:** all three source-reader frame images are 1672×941; the
+   frame element is locked to that aspect ratio with edge-to-edge background.
+   `textSafeArea` percentages map 1:1 onto the artwork. If a new frame image
+   is added with different dimensions, this assumption breaks.
+10. **Dialogue voice:** the player is never told the conclusion (no advocate
+    lines summarizing contradictions); Historia's rulings always carry BOTH
+    halves of the finding (sacred and feudal) — see the framing constraint in
+    the spec, §0. Anselm keeps his dignity; he is never framed as a liar.
+
+## Workflow expectations for Codex sessions
+
+- Do not commit; report changes file-by-file and leave the tree for review.
+- Run `npm run build` (tsc + vite) before reporting done.
+- If browser verification is unavailable, SAY SO explicitly — an unverified
+  UI path is where the last display bug hid.
+- Kill any dev server you start and verify port 5173 is actually free with
+  netstat before reporting done.
+- Player-facing copy is authored in specs/prompts and transcribed verbatim;
+  do not write or paraphrase dialogue.
+
+## Remaining planned work
+
+- **Spec §6 (failure cost, Option B):** misses subtract from a renamed
+  "Court's Confidence" meter. Waiting on family playtest verdict; the
+  per-episode scoring rework it needs is already done. `scoreWithDelta`
+  already clamps at 0.
+- **Replay edge case:** `feedbackRecords` are not cleared when a completed
+  episode is replayed, so old misses could affect the closing variant on a
+  second run. Fix when replay flow matters.
+- Episodes 2–4 are content-only additions (plus one new scene type for the
+  Episode 4 settlement builder).

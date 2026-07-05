@@ -543,6 +543,14 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       if (!state.selectedEvidenceId) {
         return { ...state, lastFeedback: uiFeedback.chooseEvidenceFirst, lastFeedbackLines: undefined };
       }
+
+      const selectedEvidenceItem = getEvidence(state.selectedEvidenceId);
+      const selectedSourceDocumentId = selectedEvidenceItem?.sourceDocumentId;
+      const readSourceDocumentIds = state.readSourceDocumentIdsByEpisode[scene.episodeId] ?? [];
+      if (selectedSourceDocumentId && !readSourceDocumentIds.includes(selectedSourceDocumentId)) {
+        return { ...state, lastFeedback: uiFeedback.sourceMustBeRead, lastFeedbackLines: undefined };
+      }
+
       if (!activeContradiction) {
         return { ...state, lastFeedback: uiFeedback.statementHasNoContradiction, lastFeedbackLines: undefined };
       }

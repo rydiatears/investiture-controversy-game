@@ -26,6 +26,7 @@ export default function EvidenceInventory({ state, dispatch }: Props) {
     (state.selectedEvidenceId ? getEvidence(state.selectedEvidenceId) : undefined) ??
     unlockedIds.map((id) => getEvidence(id)).find(Boolean);
   const selectedSource = selected?.sourceDocumentId ? getSourceDocument(selected.sourceDocumentId) : undefined;
+  const readSourceDocumentIds = episodeId ? state.readSourceDocumentIdsByEpisode[episodeId] ?? [] : [];
 
   return (
     <section className="inventory-view">
@@ -52,6 +53,12 @@ export default function EvidenceInventory({ state, dispatch }: Props) {
                 evidence={item}
                 unlocked={unlocked}
                 selected={selected?.id === item.id}
+                sourceUnread={Boolean(
+                  unlocked &&
+                    item.sourceDocumentId &&
+                    getSourceDocument(item.sourceDocumentId) &&
+                    !readSourceDocumentIds.includes(item.sourceDocumentId)
+                )}
                 dispatch={dispatch}
               />
             );
@@ -76,11 +83,13 @@ function EvidenceCard({
   evidence,
   unlocked,
   selected,
+  sourceUnread,
   dispatch
 }: {
   evidence: Evidence;
   unlocked: boolean;
   selected: boolean;
+  sourceUnread: boolean;
   dispatch: React.Dispatch<GameAction>;
 }) {
   const asset = getEvidenceAsset(evidence.assetId);
@@ -112,6 +121,13 @@ function EvidenceCard({
         <span className="locked-slot" />
       )}
       <span className="source-badge" style={{ backgroundImage: `url(${badge})` }} aria-hidden="true" />
+      {sourceUnread ? (
+        <span
+          className="read-required-badge"
+          style={{ backgroundImage: `url(${decorativeAssets.markerReadRequired})` }}
+          aria-hidden="true"
+        />
+      ) : null}
       <span className="inventory-evidence-copy">
         <strong>{unlocked ? evidence.title : "Undiscovered Evidence"}</strong>
         {unlocked ? <span>{evidence.shortDescription}</span> : null}

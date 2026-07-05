@@ -11,6 +11,7 @@ export const evidence: Evidence[] = [
     teachingPoint:
       "The symbols mattered because they stood at the point where spiritual office and political power met.",
     assetId: "ringStaff",
+    sourceDocumentId: "ep1-ring-staff-source",
     sourceNote: "Artifact note prepared by the Court of Historical Memory.",
     affiliation: "mixed",
     tags: ["investiture", "bishop", "symbol"]
@@ -26,7 +27,7 @@ export const evidence: Evidence[] = [
       "An oath of fealty shows why investiture signaled obligations as well as religious status.",
     assetId: "oathFealty",
     sourceDocumentId: "ep1-oath-source",
-    sourceNote: "Composite classroom source based on feudal oath language.",
+    sourceNote: "Court reconstruction based on feudal oath language.",
     affiliation: "imperial",
     tags: ["fealty", "loyalty", "service"],
     glossary: {
@@ -64,7 +65,7 @@ export const evidence: Evidence[] = [
       "The ledger shows how a bishopric could support government, travel, income, and political loyalty.",
     assetId: "royalServiceLedger",
     sourceDocumentId: "ep1-ledger-source",
-    sourceNote: "Composite classroom ledger based on medieval service obligations.",
+    sourceNote: "Court reconstruction based on medieval service obligations.",
     affiliation: "imperial",
     tags: ["ledger", "income", "administration", "service"],
     glossary: {

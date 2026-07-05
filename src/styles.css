@@ -366,6 +366,27 @@ li {
   height: 24px;
 }
 
+.read-required-badge {
+  position: absolute;
+  z-index: 3;
+  top: 0.35rem;
+  right: 2.45rem;
+  display: block;
+  width: 28px;
+  height: 28px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.28));
+}
+
+.mini-evidence-card .read-required-badge {
+  top: 0.72rem;
+  right: 2.55rem;
+  width: 24px;
+  height: 24px;
+}
+
 .quiet-note,
 .deck-feedback,
 .scene-feedback,

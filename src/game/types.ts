@@ -114,7 +114,6 @@ export type SourceDocument = {
   glossary?: Record<string, string>;
   keyIdea: string;
   evidenceId?: string;
-  requiredForProgress?: boolean;
 };
 
 export type Misconception =

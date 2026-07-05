@@ -1,6 +1,8 @@
 import { decorativeAssets, evidenceCardSkins, getEvidenceAsset } from "../game/assets";
 import { getEvidence, getEpisodeEvidence } from "../game/evidence";
 import { uiFeedback } from "../game/feedback";
+import { getScene } from "../game/scenes";
+import { getSourceDocument } from "../game/sources";
 import type { GameAction } from "../game/state";
 import type { GameState } from "../game/types";
 
@@ -14,7 +16,11 @@ export default function EvidenceDeck({ state, dispatch }: Props) {
   const unlockedIds = episodeId ? state.unlockedEvidenceIdsByEpisode[episodeId] ?? [] : [];
   const episodeEvidence = episodeId ? getEpisodeEvidence(episodeId) : [];
   const unlockedEvidence = unlockedIds.map((id) => getEvidence(id)).filter(Boolean);
-  const showDeckFeedback = Boolean(state.lastFeedback && state.appMode !== "testimony");
+  const readSourceDocumentIds = episodeId ? state.readSourceDocumentIdsByEpisode[episodeId] ?? [] : [];
+  const currentScene = getScene(state.currentSceneId);
+  const showDeckFeedback = Boolean(
+    state.lastFeedback && state.appMode !== "testimony" && currentScene?.type !== "investigation"
+  );
 
   return (
     <aside className="evidence-deck" style={{ backgroundImage: `url(${evidenceCardSkins.panelPath})` }}>
@@ -36,6 +42,8 @@ export default function EvidenceDeck({ state, dispatch }: Props) {
           if (!item) return null;
           const asset = getEvidenceAsset(item.assetId);
           const selected = state.selectedEvidenceId === item.id;
+          const source = item.sourceDocumentId ? getSourceDocument(item.sourceDocumentId) : undefined;
+          const sourceUnread = Boolean(source && !readSourceDocumentIds.includes(source.id));
           const badge =
             item.affiliation === "imperial"
               ? decorativeAssets.sourceBadgeImperial
@@ -62,6 +70,13 @@ export default function EvidenceDeck({ state, dispatch }: Props) {
                 />
               ) : null}
               <span className="source-badge" style={{ backgroundImage: `url(${badge})` }} aria-hidden="true" />
+              {sourceUnread ? (
+                <span
+                  className="read-required-badge"
+                  style={{ backgroundImage: `url(${decorativeAssets.markerReadRequired})` }}
+                  aria-hidden="true"
+                />
+              ) : null}
               <span className="mini-evidence-title">{item.title}</span>
             </button>
           );

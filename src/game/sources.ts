@@ -2,14 +2,42 @@ import type { SourceDocument } from "./types";
 
 export const sourceDocuments: SourceDocument[] = [
   {
+    id: "ep1-ring-staff-source",
+    episodeId: "episode-1",
+    title: "Rite for the Investing of a Bishop",
+    artifactType: "codex",
+    historicalDate: "Reconstruction, 11th-century context",
+    sourceNote:
+      "This reconstruction, prepared for the court, follows the form of investiture rites recorded in imperial ceremonial books.",
+    citation: "Prepared by the court's archivists from medieval investiture rite descriptions.",
+    evidenceId: "ep1-ring-staff",
+    keyIdea: "The rite gives sacred symbols — and it is the king's hands that give them.",
+    excerpt: [
+      {
+        id: "rite-1",
+        isKey: true,
+        text: "Let the king place the ring upon his hand, saying: receive this ring, as a seal of faith."
+      },
+      {
+        id: "rite-2",
+        isKey: true,
+        glossaryTerms: ["committed"],
+        text: "Let the staff be given into his hand, that he may be shepherd to the people committed to him."
+      }
+    ],
+    glossary: {
+      committed: "Entrusted to a person's care and authority."
+    }
+  },
+  {
     id: "ep1-oath-source",
     episodeId: "episode-1",
     title: "Oath Formula for a Bishop's Lands",
     artifactType: "scroll",
-    historicalDate: "Composite, 11th century context",
+    historicalDate: "Reconstruction, 11th-century context",
     sourceNote:
-      "This classroom source summarizes the kind of loyalty language that could connect office, land, and royal service.",
-    citation: "Classroom composite based on medieval oath and vassalage formulas.",
+      "This reconstruction, prepared for the court, summarizes the kind of loyalty language that could connect office, land, and royal service.",
+    citation: "Prepared by the court's archivists from medieval oath and vassalage formulas.",
     evidenceId: "ep1-oath-fealty",
     keyIdea: "The oath connects a bishop's office to loyalty and service.",
     excerpt: [
@@ -36,10 +64,10 @@ export const sourceDocuments: SourceDocument[] = [
     episodeId: "episode-1",
     title: "Bishopric Lands Inventory",
     artifactType: "scroll",
-    historicalDate: "Composite, 11th century context",
+    historicalDate: "Reconstruction, 11th-century context",
     sourceNote:
-      "This classroom source describes the kinds of resources that could belong to a bishopric.",
-    citation: "Classroom composite based on medieval episcopal landholding patterns.",
+      "This reconstruction, prepared for the court, describes the kinds of resources that could belong to a bishopric.",
+    citation: "Prepared by the court's archivists from medieval episcopal landholding records.",
     evidenceId: "ep1-bishopric-lands",
     keyIdea: "A bishopric could contain land, income, courts, and local influence.",
     excerpt: [
@@ -64,10 +92,10 @@ export const sourceDocuments: SourceDocument[] = [
     episodeId: "episode-1",
     title: "Royal Service Ledger",
     artifactType: "scroll",
-    historicalDate: "Composite, 11th century context",
+    historicalDate: "Reconstruction, 11th-century context",
     sourceNote:
-      "This classroom source records the practical services a ruler might expect from a bishopric.",
-    citation: "Classroom composite based on medieval royal service and administrative obligations.",
+      "This reconstruction, prepared for the court, records the practical services a ruler might expect from a bishopric.",
+    citation: "Prepared by the court's archivists from medieval royal service and administrative records.",
     evidenceId: "ep1-royal-service-ledger",
     keyIdea: "A bishopric could support royal government in practical ways.",
     excerpt: [

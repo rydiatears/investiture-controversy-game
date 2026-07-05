@@ -5,6 +5,8 @@ export const uiFeedback = {
   statementHasNoContradiction:
     "Pressing helps clarify this statement, but there is no contradiction to expose here.",
   statementAlreadySolved: "The court has already accepted evidence for that contradiction.",
+  sourceMustBeRead:
+    "Not yet, Advocate. In this court we do not wave documents we have not read. Consult the record; then make your claim.",
   allEvidenceNeeded:
     "The court needs the full evidence set before testimony begins: ring and staff, oath, lands map, and service ledger.",
   inventoryEmpty: "No evidence has been collected for this episode yet."

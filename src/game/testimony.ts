@@ -110,7 +110,7 @@ export const episodeOneContradictions: Contradiction[] = [
         id: "ep1-success-ceremony-advocate-1",
         speakerId: "junior_advocate",
         text:
-          "The court directs Bishop Anselm's attention to this document: the oath of fealty sworn during investiture. This is not a formality. It is a vassal's oath."
+          "The record keeps the old words the bishop says no one remembers. 'I will be faithful in counsel and aid concerning the lands committed to my office. I will not knowingly work against the peace or rights of the lord from whom these temporal holdings are received.' Spoken in the chapel, Judge. In the same hour as the ring."
       },
       {
         id: "ep1-success-ceremony-bishop-1",

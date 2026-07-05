@@ -1,9 +1,11 @@
 # Episode 2 Art Plan
 
-Generation checklist for "False Monk, False King." Order matters only for
-the backgrounds (hotspot rects and flavor text get finalized against the
-painted props, per the Episode 1 chapel lesson). Evidence pickups and the
-Henry sheet can land any time before ship.
+Generation checklist for "False Monk, False King." Codex generates art
+reliably, so nothing here hedges toward reuse: every room gets the props
+its hotspots need, every evidence item gets real pickup art. Order
+matters only for the backgrounds (hotspot rects and flavor text get
+finalized against the painted props, per the Episode 1 chapel lesson).
+Evidence pickups and the Henry sheet can land any time before ship.
 
 Shared style block (prepend to every prompt):
 
@@ -62,12 +64,28 @@ targets do not overlap; mid-shot, eye level, like the other
 investigation rooms.
 ```
 
-### 1c. Archive — VERIFY ONLY (probably no work)
+### 1c. Archive — prop-insertion EDIT (guarantee every hotspot an anchor)
 
-Existing archive-library-investigation.png likely covers: reading stand
-(codex), shelves (synod shelf, chained shelf), table space (pamphlet,
-decree copy). Check against the §2b hotspot list when placing rects;
-request an edit only if a prop has no plausible anchor.
+```
+Asset: archive-library-investigation.png
+Location: src/assets/backgrounds/archive-library-investigation.png
+Task: revise this existing background by adding props. Keep the overall
+composition, shelving, camera angle, and lighting unchanged.
+
+ADD, clearly and separately visible:
+- A reading stand holding a large closed codex with metal clasps,
+  prominent (this is the room's key evidence object)
+- A posted/pinned document with a hanging seal on a ribbon (a copy of
+  a papal decree), on a wall or board
+- A thin, rough pamphlet lying apart from the fine bound volumes
+- One shelf section where the books are visibly chained to the wood
+- A small labeled shelf run of uniform record volumes (the synod
+  records), distinct from the general collection
+
+Also leave clear floor space at one side for a standing character
+sprite (a scholar works in this room).
+Output: overwrite the same file, same dimensions.
+```
 
 ---
 

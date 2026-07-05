@@ -159,7 +159,7 @@ export default function TestimonySceneView({ scene, state, dispatch }: Props) {
     if (phase !== "ruling" || !activeContradiction) return [];
     if (state.testimonyRuling === "success") return activeContradiction.successFeedbackLines ?? [];
     if (state.testimonyRuling === "failure" && state.presentedEvidenceId) {
-      return activeContradiction.failureFeedbackLinesByEvidenceId?.[state.presentedEvidenceId] ?? [];
+      return activeContradiction.failureFeedbackLinesByEvidenceId?.[state.presentedEvidenceId] ?? activeContradiction.failureFeedbackLines ?? [];
     }
     return [];
   }

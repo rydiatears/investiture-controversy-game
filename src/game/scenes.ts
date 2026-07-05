@@ -83,8 +83,6 @@ export const scenes: Scene[] = [
     requiredEvidenceIds: episodeOneRequiredEvidenceIds,
     incompleteFeedback:
       "The court needs two items from the chapel — ring and staff, and the oath of fealty — plus two from the chancery: the map of bishopric lands and the royal service ledger.",
-    completeFeedback:
-      "Four items of evidence have been collected. The court can now hear Bishop Anselm's testimony.",
     completeFeedbackLines: episodeOneInvestigationCompleteFeedbackLines,
     exits: [
       {
@@ -161,8 +159,6 @@ export const scenes: Scene[] = [
     requiredEvidenceIds: episodeOneRequiredEvidenceIds,
     incompleteFeedback:
       "The court still needs the complete two-and-two set: ring and staff and the oath of fealty from the chapel; the map of bishopric lands and the royal service ledger from the chancery.",
-    completeFeedback:
-      "Four items of evidence have been collected. The court can now hear Bishop Anselm's testimony.",
     completeFeedbackLines: episodeOneInvestigationCompleteFeedbackLines,
     exits: [
       {

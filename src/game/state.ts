@@ -1,7 +1,9 @@
 import { getEpisode } from "./episodes";
 import { getEvidence } from "./evidence";
 import { uiFeedback, makeFeedbackRecord } from "./feedback";
+import { getAuthorityScoreMaxima } from "./scoring";
 import { getScene } from "./scenes";
+import { getSourceDocument } from "./sources";
 import type {
   AppMode,
   AuthorityScore,
@@ -15,7 +17,7 @@ import type {
   TestimonyScene
 } from "./types";
 
-export const SAVE_VERSION = 1;
+export const SAVE_VERSION = 2;
 export const SAVE_KEY = "ring-staff-crown-save-v1";
 
 export type GameAction =
@@ -54,13 +56,6 @@ const initialScore: AuthorityScore = {
   settlementQuality: 0
 };
 
-const maxScore: AuthorityScore = {
-  historicalClarity: 4,
-  nuance: 3,
-  sourceUse: 4,
-  settlementQuality: 4
-};
-
 export function createInitialState(appMode: AppMode = "title"): GameState {
   return {
     saveVersion: SAVE_VERSION,
@@ -71,7 +66,7 @@ export function createInitialState(appMode: AppMode = "title"): GameState {
     completedEpisodeIds: [],
     inspectedEvidenceIdsByEpisode: {},
     readSourceDocumentIdsByEpisode: {},
-    authorityScore: initialScore,
+    authorityScoreByEpisode: {},
     testimonyPhase: "statement",
     testimonyExchangeLinePosition: 0,
     currentTransitionLinePosition: 0,
@@ -107,12 +102,27 @@ export function clearGameState() {
   localStorage.removeItem(SAVE_KEY);
 }
 
-function scoreWithDelta(score: AuthorityScore, delta: Partial<AuthorityScore> = {}): AuthorityScore {
+function scoreForEpisode(state: GameState, episodeId: string): AuthorityScore {
+  return state.authorityScoreByEpisode[episodeId] ?? initialScore;
+}
+
+function scoreWithDelta(
+  score: AuthorityScore,
+  delta: Partial<AuthorityScore> = {},
+  episodeId: string
+): AuthorityScore {
+  const maxima = getAuthorityScoreMaxima(episodeId) ?? initialScore;
+
+  function clamp(key: keyof AuthorityScore): number {
+    const max = Math.max(0, maxima[key]);
+    return Math.min(max, Math.max(0, score[key] + (delta[key] ?? 0)));
+  }
+
   return {
-    historicalClarity: Math.min(maxScore.historicalClarity, score.historicalClarity + (delta.historicalClarity ?? 0)),
-    nuance: Math.min(maxScore.nuance, score.nuance + (delta.nuance ?? 0)),
-    sourceUse: Math.min(maxScore.sourceUse, score.sourceUse + (delta.sourceUse ?? 0)),
-    settlementQuality: Math.min(maxScore.settlementQuality, score.settlementQuality + (delta.settlementQuality ?? 0))
+    historicalClarity: clamp("historicalClarity"),
+    nuance: clamp("nuance"),
+    sourceUse: clamp("sourceUse"),
+    settlementQuality: clamp("settlementQuality")
   };
 }
 
@@ -205,7 +215,7 @@ function testimonyLinesForState(scene: TestimonyScene, state: GameState): Feedba
     }
 
     if (state.presentedEvidenceId) {
-      return contradiction.failureFeedbackLinesByEvidenceId?.[state.presentedEvidenceId] ?? [];
+      return contradiction.failureFeedbackLinesByEvidenceId?.[state.presentedEvidenceId] ?? contradiction.failureFeedbackLines ?? [];
     }
   }
 
@@ -239,12 +249,9 @@ function failureFeedbackFor(
   contradiction: Contradiction,
   evidenceId: string
 ): { message: string; lines?: FeedbackLine[] } {
-  const lines = contradiction.failureFeedbackLinesByEvidenceId?.[evidenceId];
+  const lines = contradiction.failureFeedbackLinesByEvidenceId?.[evidenceId] ?? contradiction.failureFeedbackLines;
   return {
-    message:
-      contradiction.failureFeedbackByEvidenceId?.[evidenceId] ??
-      flattenFeedbackLines(lines) ??
-      contradiction.failureFeedback,
+    message: flattenFeedbackLines(lines) ?? "",
     lines
   };
 }
@@ -301,6 +308,10 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
           readSourceDocumentIdsByEpisode: {
             ...state.readSourceDocumentIdsByEpisode,
             [action.episodeId]: state.readSourceDocumentIdsByEpisode[action.episodeId] ?? []
+          },
+          authorityScoreByEpisode: {
+            ...state.authorityScoreByEpisode,
+            [action.episodeId]: state.authorityScoreByEpisode[action.episodeId] ?? initialScore
           }
         },
         episode.startSceneId
@@ -436,14 +447,24 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     case "MARK_SOURCE_READ": {
       const currentEpisodeId = state.currentEpisodeId;
       if (!currentEpisodeId) return state;
+      const sourceDocument = getSourceDocument(action.sourceDocumentId);
+      if (sourceDocument?.episodeId !== currentEpisodeId) return state;
       const read = state.readSourceDocumentIdsByEpisode[currentEpisodeId] ?? [];
+      const alreadyRead = read.includes(action.sourceDocumentId);
+      const currentScore = scoreForEpisode(state, currentEpisodeId);
+
       return {
         ...state,
         readSourceDocumentIdsByEpisode: {
           ...state.readSourceDocumentIdsByEpisode,
           [currentEpisodeId]: uniquePush(read, action.sourceDocumentId)
         },
-        authorityScore: scoreWithDelta(state.authorityScore, { sourceUse: 1 }),
+        authorityScoreByEpisode: {
+          ...state.authorityScoreByEpisode,
+          [currentEpisodeId]: alreadyRead
+            ? currentScore
+            : scoreWithDelta(currentScore, { sourceUse: 1 }, currentEpisodeId)
+        },
         lastFeedback: "Source marked as read.",
         lastFeedbackLines: undefined
       };
@@ -534,6 +555,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       const selectedEvidence = state.selectedEvidenceId;
       if (activeContradiction.acceptedEvidenceIds.includes(selectedEvidence)) {
         const newSolved = [...solved, activeContradiction.id];
+        const currentScore = scoreForEpisode(state, scene.episodeId);
 
         return {
           ...state,
@@ -541,7 +563,10 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
             ...state.solvedContradictionIdsByEpisode,
             [scene.episodeId]: newSolved
           },
-          authorityScore: scoreWithDelta(state.authorityScore, activeContradiction.scoreDelta),
+          authorityScoreByEpisode: {
+            ...state.authorityScoreByEpisode,
+            [scene.episodeId]: scoreWithDelta(currentScore, activeContradiction.scoreDelta, scene.episodeId)
+          },
           selectedEvidenceId: undefined,
           testimonyPhase: "ruling",
           testimonyExchangeLinePosition: 0,
@@ -551,7 +576,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
             state,
             makeFeedbackRecord(
               scene.episodeId,
-              activeContradiction.successFeedback ?? flattenFeedbackLines(activeContradiction.successFeedbackLines) ?? "",
+              flattenFeedbackLines(activeContradiction.successFeedbackLines) ?? "",
               "success",
               undefined,
               [selectedEvidence]

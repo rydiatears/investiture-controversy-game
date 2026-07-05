@@ -1,9 +1,17 @@
 import AuthorityMeter from "./AuthorityMeter";
 import { getBackgroundAsset } from "../game/assets";
 import { getEvidence } from "../game/evidence";
+import { getAuthorityScoreMaxima } from "../game/scoring";
 import { getEpisodeScenes } from "../game/scenes";
 import type { GameAction } from "../game/state";
-import type { GameState, SummaryScene, TestimonyScene } from "../game/types";
+import type { AuthorityScore, GameState, SummaryScene, TestimonyScene } from "../game/types";
+
+const emptyAuthorityScore: AuthorityScore = {
+  historicalClarity: 0,
+  nuance: 0,
+  sourceUse: 0,
+  settlementQuality: 0
+};
 
 type Props = {
   scene: SummaryScene;
@@ -19,6 +27,8 @@ export default function SummarySceneView({ scene, state, dispatch }: Props) {
   const solved = state.solvedContradictionIdsByEpisode[scene.episodeId] ?? [];
   const courtFindings =
     testimonyScene?.contradictions.filter((contradiction) => solved.includes(contradiction.id)) ?? [];
+  const score = state.authorityScoreByEpisode[scene.episodeId] ?? emptyAuthorityScore;
+  const scoreMaxima = getAuthorityScoreMaxima(scene.episodeId);
 
   return (
     <section className="scene-frame summary-scene" style={{ backgroundImage: `url(${background.path})` }}>
@@ -26,7 +36,7 @@ export default function SummarySceneView({ scene, state, dispatch }: Props) {
         <p className="eyebrow">Episode Complete</p>
         <h1>{scene.title}</h1>
         <p>{scene.body}</p>
-        <AuthorityMeter score={state.authorityScore} />
+        <AuthorityMeter score={score} maxima={scoreMaxima} />
         <section className="teacher-summary">
           <h2>Case Summary</h2>
           <p>{scene.teacherNote}</p>

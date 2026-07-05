@@ -7,19 +7,18 @@ const labels: Record<AuthorityScoreKey, string> = {
   settlementQuality: "Settlement Quality"
 };
 
-const maxByKey: Record<AuthorityScoreKey, number> = {
-  historicalClarity: 4,
-  nuance: 3,
-  sourceUse: 4,
-  settlementQuality: 4
-};
+const authorityScoreKeys = Object.keys(labels) as AuthorityScoreKey[];
 
-export default function AuthorityMeter({ score }: { score: AuthorityScore }) {
+export default function AuthorityMeter({ score, maxima }: { score?: AuthorityScore; maxima?: AuthorityScore }) {
+  const visibleKeys = authorityScoreKeys.filter((key) => (maxima?.[key] ?? 0) > 0);
+
+  if (!score || !maxima || visibleKeys.length === 0) return null;
+
   return (
     <section className="authority-meter" aria-label="Authority meter">
-      {(Object.keys(labels) as AuthorityScoreKey[]).map((key) => {
-        const max = maxByKey[key];
-        const value = Math.min(score[key], max);
+      {visibleKeys.map((key) => {
+        const max = maxima[key];
+        const value = Math.min(Math.max(0, score[key]), max);
         const pct = Math.min(100, Math.round((value / max) * 100));
         return (
           <div className="meter-row" key={key}>

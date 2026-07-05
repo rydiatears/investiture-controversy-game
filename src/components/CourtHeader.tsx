@@ -6,20 +6,30 @@ type Props = {
   episode?: Episode;
   scene?: Scene;
   sceneTitle?: string;
-  score: AuthorityScore;
+  score?: AuthorityScore;
+  scoreMaxima?: AuthorityScore;
   onTitle: () => void;
   onEpisodeSelect: () => void;
   onReset: () => void;
 };
 
-export default function CourtHeader({ episode, scene, sceneTitle, score, onTitle, onEpisodeSelect, onReset }: Props) {
+export default function CourtHeader({
+  episode,
+  scene,
+  sceneTitle,
+  score,
+  scoreMaxima,
+  onTitle,
+  onEpisodeSelect,
+  onReset
+}: Props) {
   return (
     <header className="court-header">
       <div className="case-heading">
         <p className="eyebrow">{episode ? `${episode.title}: ${episode.subtitle}` : "Court Docket"}</p>
         <h1>{sceneTitle ?? scene?.title ?? gameTitle}</h1>
       </div>
-      <AuthorityMeter score={score} />
+      <AuthorityMeter score={score} maxima={scoreMaxima} />
       <nav className="header-actions" aria-label="Game navigation">
         <button type="button" className="ghost-button" onClick={onTitle}>
           Title

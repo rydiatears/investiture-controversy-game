@@ -6,8 +6,6 @@ export const episodeOneTestimonyStatements: TestimonyStatement[] = [
     speakerId: "bishop_anselm",
     text:
       "The investiture ceremony is a sacred rite. The ring represents my marriage to the diocese. The staff marks me as shepherd of souls. That is what the ceremony means.",
-    pressFeedback:
-      "Bishop Anselm admits there were oaths and administrative details, but he treats them as formalities.",
     pressFeedbackLines: [
       {
         id: "ep1-press-ceremony-advocate-1",
@@ -35,8 +33,6 @@ export const episodeOneTestimonyStatements: TestimonyStatement[] = [
     speakerId: "bishop_anselm",
     text:
       "The lands and properties attached to my diocese exist to support the Church's work. We build churches. We feed the poor. We maintain hospitals. The land serves God's purposes.",
-    pressFeedback:
-      "Bishop Anselm claims the bishopric's obligations to the crown are personal, not institutional.",
     pressFeedbackLines: [
       {
         id: "ep1-press-lands-advocate-1",
@@ -76,8 +72,6 @@ export const episodeOneTestimonyStatements: TestimonyStatement[] = [
     speakerId: "bishop_anselm",
     text:
       "You have shown me oaths and ledgers. Very well. But none of that changes what I am. I am a bishop. My duties are to God and to the souls in my care. Everything else is secondary - a worldly distraction from the true purpose of the office.",
-    pressFeedback:
-      'Bishop Anselm concedes the secular obligations came with the office, but calls them secondary.',
     pressFeedbackLines: [
       {
         id: "ep1-press-secondary-advocate-1",
@@ -107,8 +101,6 @@ export const episodeOneContradictions: Contradiction[] = [
     id: "ep1-contradiction-ceremony-oath",
     statementId: "ep1-statement-ceremony",
     acceptedEvidenceIds: ["ep1-oath-fealty"],
-    successFeedback:
-      "Accepted. The ceremony was not merely a bestowal of sacred symbols. It also included a binding oath of fealty to the king.",
     successFeedbackLines: [
       {
         id: "ep1-success-ceremony-advocate-1",
@@ -128,16 +120,14 @@ export const episodeOneContradictions: Contradiction[] = [
           "Accepted. The ceremony was not merely a bestowal of sacred symbols. It also bound the bishop to the king through an oath of fealty - a political obligation, not a spiritual one."
       }
     ],
-    failureFeedback:
-      "That evidence does not answer the claim closely enough. Look for what happened during investiture that was not purely sacred.",
-    failureFeedbackByEvidenceId: {
-      "ep1-ring-staff":
-        "Advocate, the bishop just told you the ring and staff are sacred symbols. You are confirming his claim, not challenging it. Try again.",
-      "ep1-bishopric-lands":
-        "The map shows what the bishopric controls, but the bishop's claim is about the ceremony itself. What happened during investiture that was not purely sacred?",
-      "ep1-royal-service-ledger":
-        "The ledger shows what the bishopric owes the crown, but that is not what the bishop is describing. He is telling you about the ceremony. What part of the ceremony was not spiritual?"
-    },
+    failureFeedbackLines: [
+      {
+        id: "ep1-fail-ceremony-generic-judge-1",
+        speakerId: "judge_historia",
+        text:
+          "That evidence does not answer the claim closely enough. Look for what happened during investiture that was not purely sacred."
+      }
+    ],
     failureFeedbackLinesByEvidenceId: {
       "ep1-ring-staff": [
         {
@@ -195,8 +185,6 @@ export const episodeOneContradictions: Contradiction[] = [
     id: "ep1-contradiction-lands-service",
     statementId: "ep1-statement-lands",
     acceptedEvidenceIds: ["ep1-royal-service-ledger"],
-    successFeedback:
-      "Accepted. The bishopric's lands did not serve the Church alone. The office carried specific obligations to the crown.",
     successFeedbackLines: [
       {
         id: "ep1-success-lands-advocate-1",
@@ -216,16 +204,14 @@ export const episodeOneContradictions: Contradiction[] = [
           "Accepted. The bishopric's lands did not serve the Church alone. The office carried documented obligations to the crown - military, administrative, and political."
       }
     ],
-    failureFeedback:
-      "That evidence is not the strongest answer. Use evidence showing what the bishopric itself owed to royal power.",
-    failureFeedbackByEvidenceId: {
-      "ep1-ring-staff":
-        "The ring and staff are symbols of spiritual office. The bishop is discussing the lands. What does the evidence show about how those lands served the crown?",
-      "ep1-oath-fealty":
-        "The oath shows the bishop's pledge to the king. But Bishop Anselm is claiming the lands serve only the Church. You need evidence about what the bishopric's lands and income actually supported.",
-      "ep1-bishopric-lands":
-        "The map shows how extensive the bishopric's holdings are, but the bishop is not denying that the lands exist. You need evidence showing they also served the crown's purposes."
-    },
+    failureFeedbackLines: [
+      {
+        id: "ep1-fail-lands-generic-judge-1",
+        speakerId: "judge_historia",
+        text:
+          "That evidence is not the strongest answer. Use evidence showing what the bishopric itself owed to royal power."
+      }
+    ],
     failureFeedbackLinesByEvidenceId: {
       "ep1-ring-staff": [
         {
@@ -284,8 +270,6 @@ export const episodeOneContradictions: Contradiction[] = [
     id: "ep1-contradiction-secondary-scale",
     statementId: "ep1-statement-secondary",
     acceptedEvidenceIds: ["ep1-bishopric-lands"],
-    successFeedback:
-      "Accepted. The bishop's spiritual vocation is genuine, but the office itself includes territorial lordship and political power.",
     successFeedbackLines: [
       {
         id: "ep1-success-secondary-advocate-1",
@@ -310,16 +294,14 @@ export const episodeOneContradictions: Contradiction[] = [
           "Accepted. The bishop's spiritual vocation is genuine, but the office encompasses far more than spiritual duties. A bishopric is a territorial lordship as well as a pastoral charge."
       }
     ],
-    failureFeedback:
-      "That evidence does not show the scale of the bishop's secular responsibilities. Look for proof of the territory and rights attached to the office.",
-    failureFeedbackByEvidenceId: {
-      "ep1-ring-staff":
-        "The bishop is not discussing the ceremony. He is claiming everything beyond prayer and teaching is secondary. Show the court evidence of how substantial those secondary obligations actually are.",
-      "ep1-oath-fealty":
-        "The oath has already shown a political obligation. The bishop is now making a broader claim that secular obligations are minor. You need evidence showing the scale of what a bishop controlled.",
-      "ep1-royal-service-ledger":
-        "Close - the ledger shows obligations owed to the crown. But the bishop's claim is that everything beyond spiritual duties is secondary. You need evidence showing the full scope of what the bishop governs."
-    },
+    failureFeedbackLines: [
+      {
+        id: "ep1-fail-secondary-generic-judge-1",
+        speakerId: "judge_historia",
+        text:
+          "That evidence does not show the scale of the bishop's secular responsibilities. Look for proof of the territory and rights attached to the office."
+      }
+    ],
     failureFeedbackLinesByEvidenceId: {
       "ep1-ring-staff": [
         {

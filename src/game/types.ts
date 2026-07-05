@@ -139,7 +139,6 @@ export type TestimonyStatement = {
   id: string;
   speakerId: string;
   text: string;
-  pressFeedback: string;
   pressFeedbackLines?: FeedbackLine[];
   contradictionId?: string;
 };
@@ -148,10 +147,8 @@ export type Contradiction = {
   id: string;
   statementId: string;
   acceptedEvidenceIds: string[];
-  successFeedback: string;
   successFeedbackLines?: FeedbackLine[];
-  failureFeedback: string;
-  failureFeedbackByEvidenceId?: Record<string, string>;
+  failureFeedbackLines?: FeedbackLine[];
   failureFeedbackLinesByEvidenceId?: Record<string, FeedbackLine[]>;
   courtFinding: {
     title: string;
@@ -159,11 +156,6 @@ export type Contradiction = {
     text: string;
   };
   misconception: Misconception;
-  unlocks?: {
-    evidenceIds?: string[];
-    sceneIds?: string[];
-    sourceDocumentIds?: string[];
-  };
   scoreDelta: Partial<AuthorityScore>;
 };
 
@@ -189,7 +181,6 @@ export type InvestigationScene = {
   hotspots: InvestigationHotspot[];
   requiredEvidenceIds: string[];
   incompleteFeedback: string;
-  completeFeedback: string;
   completeFeedbackLines?: FeedbackLine[];
   exits?: InvestigationExit[];
   nextSceneId: string;
@@ -262,7 +253,7 @@ export type GameState = {
   completedEpisodeIds: string[];
   inspectedEvidenceIdsByEpisode: Record<string, string[]>;
   readSourceDocumentIdsByEpisode: Record<string, string[]>;
-  authorityScore: AuthorityScore;
+  authorityScoreByEpisode: Record<string, AuthorityScore>;
   activeTestimonyStatementId?: string;
   testimonyPhase: TestimonyPhase;
   testimonyExchangeLinePosition: number;

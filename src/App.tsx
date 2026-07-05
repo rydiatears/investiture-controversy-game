@@ -11,9 +11,17 @@ import SummarySceneView from "./components/SummarySceneView";
 import TestimonySceneView from "./components/TestimonySceneView";
 import TitleScreen from "./components/TitleScreen";
 import { getEpisode } from "./game/episodes";
+import { getAuthorityScoreMaxima } from "./game/scoring";
 import { getScene } from "./game/scenes";
 import { gameReducer, loadGameState, saveGameState } from "./game/state";
-import type { Scene } from "./game/types";
+import type { AuthorityScore, Scene } from "./game/types";
+
+const emptyAuthorityScore: AuthorityScore = {
+  historicalClarity: 0,
+  nuance: 0,
+  sourceUse: 0,
+  settlementQuality: 0
+};
 
 export default function App() {
   const [state, dispatch] = useReducer(gameReducer, undefined, loadGameState);
@@ -23,6 +31,10 @@ export default function App() {
   const courtTransitionActive =
     state.appMode === "investigationComplete" ||
     (state.appMode === "evidenceInventory" && state.inventoryReturnMode === "court");
+  const currentAuthorityScore = state.currentEpisodeId
+    ? state.authorityScoreByEpisode[state.currentEpisodeId] ?? emptyAuthorityScore
+    : undefined;
+  const currentAuthorityScoreMaxima = getAuthorityScoreMaxima(state.currentEpisodeId);
 
   useEffect(() => {
     saveGameState(state);
@@ -47,7 +59,8 @@ export default function App() {
         episode={currentEpisode}
         scene={currentScene}
         sceneTitle={courtTransitionActive ? "Court Transition" : undefined}
-        score={state.authorityScore}
+        score={currentAuthorityScore}
+        scoreMaxima={currentAuthorityScoreMaxima}
         onTitle={() => dispatch({ type: "GO_TO_TITLE" })}
         onEpisodeSelect={() => dispatch({ type: "GO_TO_EPISODE_SELECT" })}
         onReset={() => dispatch({ type: "RESET_SAVE" })}

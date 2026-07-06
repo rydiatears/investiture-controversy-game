@@ -156,7 +156,12 @@ const sharedFrames = (width = 512, height = 512): Record<CharacterFrameId, Sprit
   shaken: frame(0, 1, width, height, "Shaken courtroom portrait."),
   composed: frame(2, 1, width, height, "Composed courtroom portrait."),
   angry: frame(0, 1, width, height, "Angry courtroom portrait."),
-  dry: frame(1, 0, width, height, "Dry courtroom portrait.")
+  dry: frame(1, 0, width, height, "Dry courtroom portrait."),
+  quiet: frame(1, 1, width, height, "Quiet courtroom portrait."),
+  calm: frame(0, 0, width, height, "Calm courtroom portrait."),
+  warm: frame(1, 0, width, height, "Warm courtroom portrait."),
+  gentle: frame(1, 1, width, height, "Gentle courtroom portrait."),
+  firm: frame(2, 0, width, height, "Firm courtroom portrait.")
 });
 
 const spriteAsset = (

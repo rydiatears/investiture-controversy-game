@@ -1,5 +1,6 @@
 import { episodeOneContradictions, episodeOneTestimonyStatements } from "./testimony";
 import { episodeTwoScenes } from "./scenes2";
+import { episodeThreeScenes } from "./scenes3";
 import type { FeedbackLine, Scene } from "./types";
 
 const episodeOneRequiredEvidenceIds = [
@@ -368,7 +369,7 @@ const episodeOneScenes: Scene[] = [
   }
 ];
 
-export const scenes: Scene[] = [...episodeOneScenes, ...episodeTwoScenes];
+export const scenes: Scene[] = [...episodeOneScenes, ...episodeTwoScenes, ...episodeThreeScenes];
 
 export function getScene(sceneId: string | undefined): Scene | undefined {
   return scenes.find((scene) => scene.id === sceneId);

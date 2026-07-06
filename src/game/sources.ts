@@ -315,6 +315,236 @@ export const sourceDocuments: SourceDocument[] = [
       witness: "As used here: the signers vouching for themselves; the document's only source is its own authors."
     }
   }
+,
+  {
+    id: "ep3-src-resolution",
+    episodeId: "episode-3",
+    title: "Resolution of the Princes at Tribur",
+    artifactType: "scroll",
+    historicalDate: "Tribur, October 1076",
+    sourceNote:
+      "Prepared from the resolution of the German princes at Tribur, October 1076, after the king's excommunication. The court's copyists attest the excerpts faithful.",
+    citation: "Prepared by the court's archivists from the resolution of the princes at Tribur.",
+    evidenceId: "ep3-ev-resolution",
+    keyIdea: "The princes set a tribunal, a judge, and a deadline on the crown.",
+    excerpt: [
+      {
+        id: "ep3-resolution-1",
+        isKey: true,
+        glossaryTerms: ["the Purification"],
+        text:
+          "That the king shall present himself at Augsburg at the feast of the Purification, there to answer the charges of the princes, the lord pope being invited to preside in judgment."
+      },
+      {
+        id: "ep3-resolution-2",
+        isKey: true,
+        glossaryTerms: ["anathema"],
+        text:
+          "That if he remain bound by anathema a year and a day from its pronouncement, his royal dignity shall be held forfeit, and the princes freed to choose another."
+      }
+    ],
+    glossary: {
+      "the Purification": "The feast of February 2, called Candlemas.",
+      anathema: "The formal bond of excommunication."
+    }
+  },
+  {
+    id: "ep3-src-excommunication",
+    episodeId: "episode-3",
+    title: "Sentence of the Lenten Synod",
+    artifactType: "scroll",
+    historicalDate: "Rome, Lent 1076",
+    sourceNote:
+      "Prepared from the sentence pronounced by Pope Gregory at the Lenten synod of Rome, February 1076, in answer to the king's letter from Worms.",
+    citation: "Prepared by the court's archivists from the sentence of the Lenten synod.",
+    evidenceId: "ep3-ev-excommunication",
+    keyIdea: "The bond: kingdom withdrawn, oaths dissolved.",
+    excerpt: [
+      {
+        id: "ep3-excomm-1",
+        glossaryTerms: ["synod"],
+        text:
+          "I deprive King Henry, son of the emperor Henry, who has risen against the Church with unheard-of arrogance, of the government of the whole kingdom of the Germans and of Italy."
+      },
+      {
+        id: "ep3-excomm-2",
+        isKey: true,
+        glossaryTerms: ["absolve"],
+        text: "And I absolve all Christians from the bond of the oath which they have made or shall make to him."
+      }
+    ],
+    glossary: {
+      absolve: "As used here: to release from a sworn obligation.",
+      synod: "A formal council of churchmen."
+    }
+  },
+  {
+    id: "ep3-src-oath",
+    episodeId: "episode-3",
+    title: "The Undertaking Sworn at Canossa",
+    artifactType: "scroll",
+    historicalDate: "Canossa, January 1077",
+    sourceNote:
+      "Prepared from the register of Pope Gregory: the undertaking sworn by the king before the gate was opened, with the names of the sureties who guaranteed it.",
+    citation: "Prepared from the register of Pope Gregory the Seventh, with the sureties' subscriptions.",
+    evidenceId: "ep3-ev-oath",
+    keyIdea: "Sworn terms preceded the absolution — and third parties guaranteed them.",
+    excerpt: [
+      {
+        id: "ep3-oath-1",
+        isKey: true,
+        text:
+          "I, Henry, king: within the term the lord pope shall set, I will either do justice according to his judgment, concerning the complaint of the archbishops, bishops, dukes, and princes of the German kingdom — or I will make peace according to his counsel."
+      },
+      {
+        id: "ep3-oath-2",
+        isKey: true,
+        glossaryTerms: ["surety"],
+        text:
+          "And for the fulfillment of this, the lady countess Matilda and the lord abbot Hugh of Cluny stand as sureties, with others whose names are subscribed."
+      }
+    ],
+    glossary: {
+      surety: "One who guarantees another's promise with their own standing."
+    }
+  },
+  {
+    id: "ep3-src-gregory-letter",
+    episodeId: "episode-3",
+    title: "The Pope's Letter to the German Princes",
+    artifactType: "letter",
+    historicalDate: "Canossa, January 1077",
+    sourceNote:
+      "Prepared from the letter of Pope Gregory to the princes of the German kingdom, written within days of the events at Canossa, giving his own account of them.",
+    citation: "Prepared by the court's archivists from the letter of Pope Gregory to the German princes.",
+    evidenceId: "ep3-ev-gregory-letter",
+    keyIdea: "His own pen: the tears, the accusations of cruelty, and the kingdom question reserved.",
+    excerpt: [
+      {
+        id: "ep3-gletter-1",
+        glossaryTerms: ["apostolic"],
+        text:
+          "For three days, before the gate of the castle, having laid aside all royal apparel, barefoot and clad in wool, he ceased not with many tears to beseech the apostolic help and comfort."
+      },
+      {
+        id: "ep3-gletter-2",
+        isKey: true,
+        text:
+          "All who were present were moved to such pity that they interceded for him with prayers and tears, wondering at the unaccustomed hardness of our heart. Some even cried out that we showed not the gravity of a pontiff but the cruelty of a tyrant."
+      },
+      {
+        id: "ep3-gletter-3",
+        isKey: true,
+        glossaryTerms: ["communion"],
+        text:
+          "At length, overcome by his persistence and by the entreaties of all present, we loosed the bond of anathema and received him again into the grace of communion. But concerning the affair of the kingdom, we have deferred judgment, until a fuller hearing may be had."
+      }
+    ],
+    glossary: {
+      apostolic: "Belonging to the office of the pope, successor of the apostle Peter.",
+      communion: "Full membership in the Church's sacramental life."
+    }
+  },
+  {
+    id: "ep3-src-hugh",
+    episodeId: "episode-3",
+    title: "Deposition of Abbot Hugh of Cluny",
+    artifactType: "scroll",
+    historicalDate: "Sworn this term",
+    sourceNote:
+      "The sworn deposition of Hugh, abbot of Cluny, reduced to writing and entered as an exhibit. The court reminds the reader: the deponent is godfather to one party and friend of forty years to the other. He says so himself, in his first line.",
+    citation: "The deposition of Hugh, abbot of Cluny, sworn before the court and entered as an exhibit.",
+    evidenceId: "ep3-ev-hugh",
+    keyIdea: "An eyewitness who declares his love first, and attests only what he saw.",
+    excerpt: [
+      {
+        id: "ep3-hugh-1",
+        text: "I attest first that I love both men in this cause, and the reader shall weigh all that follows accordingly."
+      },
+      {
+        id: "ep3-hugh-2",
+        glossaryTerms: ["deposition"],
+        text:
+          "I attest that I saw the king barefoot and in wool before the gate through three days of January, and that his weeping was, in my judgment, true weeping — and I have heard confessions for forty years."
+      },
+      {
+        id: "ep3-hugh-3",
+        isKey: true,
+        glossaryTerms: ["counsel"],
+        text:
+          "I attest that within the walls, counsel was taken and taken again; that words passed between hall and gate; and that the lord pope decided neither quickly, nor easily, nor alone."
+      },
+      {
+        id: "ep3-hugh-4",
+        isKey: true,
+        text: "Of what moved either heart, I attest nothing. I attest what I saw."
+      }
+    ],
+    glossary: {
+      deposition: "Sworn testimony reduced to writing.",
+      counsel: "Formal advice and deliberation."
+    }
+  },
+  {
+    id: "ep3-src-rudolf",
+    episodeId: "episode-3",
+    title: "Dispatch from the Assembly at Forchheim",
+    artifactType: "scroll",
+    historicalDate: "Forchheim, March 1077",
+    sourceNote:
+      "Prepared from reports of the assembly of the German princes at Forchheim, March 1077 — nine weeks after the events at Canossa.",
+    citation: "Prepared from reports of the assembly of the princes at Forchheim.",
+    evidenceId: "ep3-ev-rudolf",
+    keyIdea: "Nine weeks later: a rival king, and Rome saying neither yes nor no.",
+    excerpt: [
+      {
+        id: "ep3-rudolf-1",
+        glossaryTerms: ["anti-king"],
+        text:
+          "The princes of the German kingdom, assembled at Forchheim, have elected Rudolf, duke of Swabia, to be king of the Germans, and he has been raised according to custom."
+      },
+      {
+        id: "ep3-rudolf-2",
+        isKey: true,
+        glossaryTerms: ["legate"],
+        text:
+          "The legates of the lord pope were present at the assembly. The lord pope has neither confirmed nor condemned the election, reserving judgment between the two kings."
+      }
+    ],
+    glossary: {
+      legate: "An official representative of the pope.",
+      "anti-king": "A rival king raised against a reigning one."
+    }
+  },
+  {
+    id: "ep3-src-chronicle",
+    episodeId: "episode-3",
+    title: "A Chronicler's Account of Canossa",
+    artifactType: "scroll",
+    historicalDate: "Written far away, and later",
+    sourceNote:
+      "The account attached to the papal party's petition, by a chronicler writing at a great distance from the events. Entered so that the reader may compare what a story becomes when it travels.",
+    citation: "Attached to the papal party's petition. Entered for comparison, not for proof.",
+    evidenceId: "ep3-ev-chronicle",
+    keyIdea: "The story as it traveled: grander, simpler, and further from the snow.",
+    excerpt: [
+      {
+        id: "ep3-chronicle-1",
+        text:
+          "Barefoot upon the ice stood the king, fasting from all food, three days and three nights, until the very snow was melted by his tears."
+      },
+      {
+        id: "ep3-chronicle-2",
+        isKey: true,
+        glossaryTerms: ["chronicler"],
+        text:
+          "And the lord pope, moved by mercy alone, with no thought of earthly things, raised him up — and all Christendom knew the triumph of Peter over the pride of kings."
+      }
+    ],
+    glossary: {
+      chronicler: "A writer of historical accounts, often compiling reports at second or third hand."
+    }
+  }
 ];
 
 export function getSourceDocument(sourceDocumentId: string): SourceDocument | undefined {

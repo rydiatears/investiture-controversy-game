@@ -30,9 +30,10 @@ export const episodes: Episode[] = [
     title: "Episode 3",
     subtitle: "Snow at Canossa",
     sequence: 3,
-    status: "planned",
-    description: "Future case about repentance, politics, and the crisis after excommunication.",
-    learningGoal: "Explain why Canossa was both religious and political.",
+    status: "available",
+    description: "Rival petitions ask the court to seal two accounts of the three days at Canossa — and it cannot seal both.",
+    learningGoal: "Explain how Canossa was both genuinely religious and genuinely political, and why it ended nothing.",
+    startSceneId: "ep3-opening-court",
     thumbnailBackgroundId: "canossaCourtyard"
   },
   {

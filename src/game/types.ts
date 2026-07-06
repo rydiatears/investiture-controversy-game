@@ -37,7 +37,12 @@ export type CharacterFrameId =
   | "shaken"
   | "composed"
   | "angry"
-  | "dry";
+  | "dry"
+  | "quiet"
+  | "calm"
+  | "warm"
+  | "gentle"
+  | "firm";
 
 export type Character = {
   id: string;
@@ -134,7 +139,12 @@ export type Misconception =
   | "source_not_connected"
   | "worms_bishops_neutral"
   | "gregory_case_ad_hoc"
-  | "gregory_no_institutional_argument";
+  | "gregory_no_institutional_argument"
+  | "henry_crossing_purely_penitential"
+  | "canossa_closed_the_matter"
+  | "gregory_above_politics"
+  | "gregory_cold_calculator"
+  | "canossa_ends_the_story";
 
 export type FeedbackRecord = {
   id: string;

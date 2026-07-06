@@ -24,6 +24,7 @@ rationale lives in `docs/episode1_revision_spec.md`; GUI diagnosis history in
 | `6ed2939` | Episode 2 engine batch: NPC dialogue hotspots, dialogue evidence grants, partial-credit tier, missPenalty, frame aliases + per-frame sheet override, press-only fix, SAVE_VERSION 3 |
 | `4b4a143` | Episode 2 art: three room backgrounds, three pickups, Henry expressive sheet |
 | `00e7085` | Episode 2 content: full episode implemented from docs/episode2_content_spec.md — testimony2.ts, scenes2.ts, six evidence items, six sources, annex/archive/hall rooms, Canon interview, Henry expressive frame wiring, visible NPC sprites in investigation rooms (InvestigationHotspot.characterId). Also carries the redesigned young-Henry sprite sheets (landed mid-commit from the parallel art session) |
+| `aa795b8`…`9d10397` + lineup | Family playtest polish: Otto's cold open de-narrated; Canon un-flattened, bottom-anchored, and rescaled (NPC rect invariant); codex reader text confined to the left page; misconception tags removed from teacher-note prose; title-screen batch-2 lineup regenerated with young Henry |
 
 ## Current rules and invariants (do not regress these)
 

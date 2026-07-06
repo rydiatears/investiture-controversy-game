@@ -31,7 +31,7 @@ export default function CharacterSprite({ characterId, frameId, position = "cent
       role="img"
       aria-label={`${character.displayName}: ${frame.alt}`}
       style={{
-        backgroundImage: `url(${sprite.path})`,
+        backgroundImage: `url(${frame.path ?? sprite.path})`,
         backgroundSize: `${sprite.columns * 100}% ${sprite.rows * 100}%`,
         backgroundPosition: `${x} ${y}`
       }}

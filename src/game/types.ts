@@ -30,7 +30,14 @@ export type CharacterFrameId =
   | "startled"
   | "defensive"
   | "humbled"
-  | "formal";
+  | "formal"
+  | "proud"
+  | "dismissive"
+  | "amused"
+  | "shaken"
+  | "composed"
+  | "angry"
+  | "dry";
 
 export type Character = {
   id: string;
@@ -46,6 +53,7 @@ export type DialogueLine = {
   speakerId: string;
   text: string;
   frameId?: CharacterFrameId;
+  grantsEvidenceId?: string;
 };
 
 export type FeedbackLine = DialogueLine;
@@ -67,6 +75,7 @@ export type InvestigationHotspot = {
   };
   evidenceId?: string;
   sourceDocumentId?: string;
+  dialogueSceneId?: string;
   description: string;
   collectFeedback: string;
 };
@@ -126,7 +135,7 @@ export type Misconception =
 export type FeedbackRecord = {
   id: string;
   episodeId: string;
-  kind: "success" | "misconception" | "hint";
+  kind: "success" | "misconception" | "hint" | "partial";
   misconception?: Misconception;
   evidenceUsed?: string[];
   message: string;
@@ -146,7 +155,9 @@ export type Contradiction = {
   id: string;
   statementId: string;
   acceptedEvidenceIds: string[];
+  partialEvidenceIds?: string[];
   successFeedbackLines?: FeedbackLine[];
+  partialSuccessLinesByEvidenceId?: Record<string, FeedbackLine[]>;
   failureFeedbackLines?: FeedbackLine[];
   failureFeedbackLinesByEvidenceId?: Record<string, FeedbackLine[]>;
   courtFinding: {
@@ -156,6 +167,8 @@ export type Contradiction = {
   };
   misconception: Misconception;
   scoreDelta: Partial<AuthorityScore>;
+  partialScoreDelta?: Partial<AuthorityScore>;
+  missPenalty?: Partial<AuthorityScore>;
 };
 
 export type DialogueScene = {
@@ -250,6 +263,7 @@ export type GameState = {
   unlockedEvidenceIdsByEpisode: Record<string, string[]>;
   selectedEvidenceId?: string;
   solvedContradictionIdsByEpisode: Record<string, string[]>;
+  contradictionResolutionsByEpisode: Record<string, Record<string, "full" | "partial">>;
   completedEpisodeIds: string[];
   inspectedEvidenceIdsByEpisode: Record<string, string[]>;
   readSourceDocumentIdsByEpisode: Record<string, string[]>;
@@ -267,6 +281,7 @@ export type GameState = {
 };
 
 export type SpriteFrame = {
+  path?: string;
   x: number;
   y: number;
   width: number;

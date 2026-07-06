@@ -17,7 +17,7 @@ import type {
   TestimonyScene
 } from "./types";
 
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 export const SAVE_KEY = "ring-staff-crown-save-v1";
 
 export type GameAction =
@@ -63,6 +63,7 @@ export function createInitialState(appMode: AppMode = "title"): GameState {
     currentDialoguePosition: 0,
     unlockedEvidenceIdsByEpisode: {},
     solvedContradictionIdsByEpisode: {},
+    contradictionResolutionsByEpisode: {},
     completedEpisodeIds: [],
     inspectedEvidenceIdsByEpisode: {},
     readSourceDocumentIdsByEpisode: {},
@@ -139,12 +140,26 @@ function sceneMode(scene: Scene | undefined): AppMode {
   return scene?.type ?? "episodeSelect";
 }
 
+function grantDialogueLineEvidence(state: GameState, scene: Scene, line: FeedbackLine | undefined): GameState {
+  if (scene.type !== "dialogue" || !line?.grantsEvidenceId) return state;
+  const unlocked = state.unlockedEvidenceIdsByEpisode[scene.episodeId] ?? [];
+
+  return {
+    ...state,
+    unlockedEvidenceIdsByEpisode: {
+      ...state.unlockedEvidenceIdsByEpisode,
+      [scene.episodeId]: uniquePush(unlocked, line.grantsEvidenceId)
+    },
+    selectedEvidenceId: line.grantsEvidenceId
+  };
+}
+
 function enterScene(state: GameState, sceneId: string, feedback?: string, feedbackLines?: FeedbackLine[]): GameState {
   const scene = getScene(sceneId);
   if (!scene) return { ...state, appMode: "episodeSelect", lastFeedback: feedback, lastFeedbackLines: feedbackLines };
   const isTestimony = scene.type === "testimony";
 
-  return {
+  const enteredState: GameState = {
     ...state,
     appMode: sceneMode(scene),
     currentEpisodeId: scene.episodeId,
@@ -161,6 +176,8 @@ function enterScene(state: GameState, sceneId: string, feedback?: string, feedba
     lastFeedback: feedback,
     lastFeedbackLines: feedbackLines
   };
+
+  return grantDialogueLineEvidence(enteredState, scene, scene.type === "dialogue" ? scene.lines[0] : undefined);
 }
 
 function addFeedback(state: GameState, record: FeedbackRecord): FeedbackRecord[] {
@@ -211,6 +228,9 @@ function testimonyLinesForState(scene: TestimonyScene, state: GameState): Feedba
 
   if (state.testimonyPhase === "ruling" && contradiction) {
     if (state.testimonyRuling === "success") {
+      if (isPartialResolution(state, scene, contradiction) && state.presentedEvidenceId) {
+        return contradiction.partialSuccessLinesByEvidenceId?.[state.presentedEvidenceId] ?? [];
+      }
       return contradiction.successFeedbackLines ?? [];
     }
 
@@ -220,6 +240,10 @@ function testimonyLinesForState(scene: TestimonyScene, state: GameState): Feedba
   }
 
   return [];
+}
+
+function isPartialResolution(state: GameState, scene: TestimonyScene, contradiction: Contradiction): boolean {
+  return state.contradictionResolutionsByEpisode[scene.episodeId]?.[contradiction.id] === "partial";
 }
 
 function enterInvestigationComplete(state: GameState, scene: InvestigationScene): GameState {
@@ -301,6 +325,10 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
             ...state.solvedContradictionIdsByEpisode,
             [action.episodeId]: state.solvedContradictionIdsByEpisode[action.episodeId] ?? []
           },
+          contradictionResolutionsByEpisode: {
+            ...state.contradictionResolutionsByEpisode,
+            [action.episodeId]: state.contradictionResolutionsByEpisode[action.episodeId] ?? {}
+          },
           inspectedEvidenceIdsByEpisode: {
             ...state.inspectedEvidenceIdsByEpisode,
             [action.episodeId]: state.inspectedEvidenceIdsByEpisode[action.episodeId] ?? []
@@ -322,12 +350,14 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       const scene = getCurrentScene(state);
       if (scene?.type !== "dialogue") return state;
       if (state.currentDialoguePosition < scene.lines.length - 1) {
-        return {
+        const nextPosition = state.currentDialoguePosition + 1;
+        const advancedState: GameState = {
           ...state,
-          currentDialoguePosition: state.currentDialoguePosition + 1,
+          currentDialoguePosition: nextPosition,
           lastFeedback: undefined,
           lastFeedbackLines: undefined
         };
+        return grantDialogueLineEvidence(advancedState, scene, scene.lines[nextPosition]);
       }
       return enterScene(state, scene.nextSceneId);
     }
@@ -339,6 +369,9 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       const scene = getCurrentScene(state);
       if (scene?.type !== "investigation") return state;
       const hotspot = scene.hotspots.find((item) => item.id === action.hotspotId);
+      if (hotspot?.dialogueSceneId) {
+        return enterScene(state, hotspot.dialogueSceneId);
+      }
       if (!hotspot?.evidenceId) {
         return { ...state, lastFeedback: hotspot?.description, lastFeedbackLines: undefined };
       }
@@ -529,6 +562,16 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       }
 
       if (state.testimonyPhase === "press") {
+        const activeStatement = getActiveStatement(scene, state);
+        if (!activeStatement?.contradictionId) {
+          return {
+            ...state,
+            testimonyPhase: "statement",
+            testimonyExchangeLinePosition: 0,
+            lastFeedback: undefined,
+            lastFeedbackLines: undefined
+          };
+        }
         return {
           ...state,
           testimonyPhase: "challenge",
@@ -583,6 +626,13 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
             ...state.solvedContradictionIdsByEpisode,
             [scene.episodeId]: newSolved
           },
+          contradictionResolutionsByEpisode: {
+            ...state.contradictionResolutionsByEpisode,
+            [scene.episodeId]: {
+              ...(state.contradictionResolutionsByEpisode[scene.episodeId] ?? {}),
+              [activeContradiction.id]: "full"
+            }
+          },
           authorityScoreByEpisode: {
             ...state.authorityScoreByEpisode,
             [scene.episodeId]: scoreWithDelta(currentScore, activeContradiction.scoreDelta, scene.episodeId)
@@ -607,10 +657,57 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         };
       }
 
+      if (activeContradiction.partialEvidenceIds?.includes(selectedEvidence)) {
+        const newSolved = [...solved, activeContradiction.id];
+        const currentScore = scoreForEpisode(state, scene.episodeId);
+        const partialLines = activeContradiction.partialSuccessLinesByEvidenceId?.[selectedEvidence];
+
+        return {
+          ...state,
+          solvedContradictionIdsByEpisode: {
+            ...state.solvedContradictionIdsByEpisode,
+            [scene.episodeId]: newSolved
+          },
+          contradictionResolutionsByEpisode: {
+            ...state.contradictionResolutionsByEpisode,
+            [scene.episodeId]: {
+              ...(state.contradictionResolutionsByEpisode[scene.episodeId] ?? {}),
+              [activeContradiction.id]: "partial"
+            }
+          },
+          authorityScoreByEpisode: {
+            ...state.authorityScoreByEpisode,
+            [scene.episodeId]: scoreWithDelta(currentScore, activeContradiction.partialScoreDelta, scene.episodeId)
+          },
+          selectedEvidenceId: undefined,
+          testimonyPhase: "ruling",
+          testimonyExchangeLinePosition: 0,
+          testimonyRuling: "success",
+          presentedEvidenceId: selectedEvidence,
+          feedbackRecords: addFeedback(
+            state,
+            makeFeedbackRecord(
+              scene.episodeId,
+              flattenFeedbackLines(partialLines) ?? "",
+              "partial",
+              undefined,
+              [selectedEvidence]
+            )
+          ),
+          lastFeedback: undefined,
+          lastFeedbackLines: undefined
+        };
+      }
+
       const failure = failureFeedbackFor(activeContradiction, selectedEvidence);
+      const currentScore = scoreForEpisode(state, scene.episodeId);
 
       return {
         ...state,
+        authorityScoreByEpisode: {
+          ...state.authorityScoreByEpisode,
+          [scene.episodeId]: scoreWithDelta(currentScore, activeContradiction.missPenalty, scene.episodeId)
+        },
         testimonyPhase: "ruling",
         testimonyExchangeLinePosition: 0,
         testimonyRuling: "failure",

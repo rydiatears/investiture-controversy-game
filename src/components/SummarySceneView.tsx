@@ -44,9 +44,14 @@ export default function SummarySceneView({ scene, state, dispatch }: Props) {
             <ol className="court-findings">
               {courtFindings.map((contradiction) => {
                 const evidence = getEvidence(contradiction.courtFinding.evidenceId);
+                const resolution = state.contradictionResolutionsByEpisode[scene.episodeId]?.[contradiction.id];
+                const strongerEvidence = getEvidence(contradiction.acceptedEvidenceIds[0]);
                 return (
-                  <li key={contradiction.id}>
+                  <li key={contradiction.id} className={resolution === "partial" ? "partial-finding" : undefined}>
                     <strong>{contradiction.courtFinding.title}</strong>
+                    {resolution === "partial" && strongerEvidence ? (
+                      <small>entered in a smaller hand; stronger exhibit: {strongerEvidence.title}</small>
+                    ) : null}
                     <span>{contradiction.courtFinding.text}</span>
                     {evidence ? <em>Evidence: {evidence.title}</em> : null}
                   </li>

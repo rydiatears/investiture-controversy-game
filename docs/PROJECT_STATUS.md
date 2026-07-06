@@ -54,10 +54,12 @@ rationale lives in `docs/episode1_revision_spec.md`; GUI diagnosis history in
    (z-index 4) with `pointer-events: none` on the layer and `auto` on
    hotspots. Hotspot rects must not overlap the Call Court button or exits —
    check with hit-testing when adding rects near the top or edges.
-9. **NPC hotspot rects must be scene-square:** `heightPct = widthPct × 16/9`
-   (scene frames are 16:9, and the character sprite fills the rect, so any
-   other shape distorts the sprite). Learned from Canon rendering flattened
-   in the archive.
+9. **NPC hotspot rects must be scene-square AND bottom-anchored:**
+   `heightPct = widthPct × 16/9` (scene frames are 16:9 and the sprite fills
+   the rect, so any other shape distorts it) and `yPct = 100 − heightPct`
+   (waist-up busts must stand at the frame bottom so their cut edge hides
+   below the frame, as in dialogue scenes). Learned from Canon rendering
+   flattened, then floating, in the archive.
 10. **Reader frames:** all three source-reader frame images are 1672×941; the
    frame element is locked to that aspect ratio with edge-to-edge background.
    `textSafeArea` percentages map 1:1 onto the artwork. If a new frame image

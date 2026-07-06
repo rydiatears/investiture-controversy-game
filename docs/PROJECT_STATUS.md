@@ -92,8 +92,12 @@ rationale lives in `docs/episode1_revision_spec.md`; GUI diagnosis history in
 - **Replay edge case:** `feedbackRecords` are not cleared when a completed
   episode is replayed, so old misses could affect the closing variant on a
   second run. Fix when replay flow matters.
-- Episode 2 is implemented and self-verified; awaiting family playtest.
-  Henry's redesigned (younger) sheets are in and verified (cell order,
-  transparency, likeness).
+- Episode 2 is implemented and playtested by the family.
+- Episode 3 (Snow at Canossa) is implemented and self-verified: chained
+  testimony (Henry then Gregory), dual petitions, two NPC interviews,
+  the Forchheim dispatch accepted twice, partial tiers on all five
+  contradictions. Summary aggregation across multiple testimony scenes
+  fixed in SummarySceneView (it previously read only the first).
+  Awaiting family playtest.
 - Episodes 3–4 are content-only additions (plus one new scene type for the
   Episode 4 settlement builder).

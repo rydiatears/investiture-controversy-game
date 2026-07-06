@@ -21,12 +21,14 @@ type Props = {
 
 export default function SummarySceneView({ scene, state, dispatch }: Props) {
   const background = getBackgroundAsset("wormsSettlement");
-  const testimonyScene = getEpisodeScenes(scene.episodeId).find(
+  // An episode may chain multiple testimony scenes; aggregate all of them.
+  const testimonyScenes = getEpisodeScenes(scene.episodeId).filter(
     (item): item is TestimonyScene => item.type === "testimony"
   );
   const solved = state.solvedContradictionIdsByEpisode[scene.episodeId] ?? [];
-  const courtFindings =
-    testimonyScene?.contradictions.filter((contradiction) => solved.includes(contradiction.id)) ?? [];
+  const courtFindings = testimonyScenes
+    .flatMap((item) => item.contradictions)
+    .filter((contradiction) => solved.includes(contradiction.id));
   const score = state.authorityScoreByEpisode[scene.episodeId] ?? emptyAuthorityScore;
   const scoreMaxima = getAuthorityScoreMaxima(scene.episodeId);
 

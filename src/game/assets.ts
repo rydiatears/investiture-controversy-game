@@ -6,6 +6,8 @@ import wormsSettlement from "../assets/backgrounds/worms-settlement-chamber.png"
 import archiveLibrary from "../assets/backgrounds/archive-library-investigation.png";
 import royalChanceryAntechamber from "../assets/backgrounds/royal-chancery-antechamber.png";
 import recordsAnnex from "../assets/backgrounds/court-records-annex.png";
+import canossaGatehouse from "../assets/backgrounds/canossa-gatehouse.png";
+import canossaGreatHall from "../assets/backgrounds/canossa-great-hall.png";
 
 import juniorAdvocateSprite from "../assets/characters/junior_advocate/sprites/junior-advocate-sprite-sheet.png";
 import judgeHistoriaSprite from "../assets/characters/judge_historia/sprites/judge-historia-sprite-sheet.png";
@@ -34,6 +36,10 @@ import concordatPickup from "../assets/evidence/pickups/concordat-draft-scroll.p
 import wormsRollPickup from "../assets/evidence/pickups/worms-subscription-roll.png";
 import attestationPickup from "../assets/evidence/pickups/attestation-of-the-reform-synods.png";
 import proclamationPickup from "../assets/evidence/pickups/proclamation-of-the-assemblys-righteousness.png";
+import canossaOathPickup from "../assets/evidence/pickups/canossa-oath.png";
+import gregoryLetterPickup from "../assets/evidence/pickups/gregory-letter.png";
+import hughDepositionPickup from "../assets/evidence/pickups/hugh-deposition.png";
+import chronicleLeafPickup from "../assets/evidence/pickups/chronicle-leaf.png";
 
 import evidenceCardNeutral from "../assets/evidence/cards/evidence-card-neutral.png";
 import evidenceCardSelected from "../assets/evidence/cards/evidence-card-selected.png";
@@ -112,8 +118,20 @@ export const backgroundAssets: Record<string, BackgroundAsset> = {
   canossaCourtyard: {
     id: "canossaCourtyard",
     path: canossaCourtyard,
-    sceneUse: ["futureEpisode"],
-    alt: "A snowy courtyard at Canossa."
+    sceneUse: ["investigation", "dialogue", "episode-3"],
+    alt: "The snowy inner courtyard at Canossa: a small cross-marked chapel door, a swept patch of ground, a packed traveling altar, a patient mule, and a writing desk under a lean-to."
+  },
+  canossaGatehouse: {
+    id: "canossaGatehouse",
+    path: canossaGatehouse,
+    sceneUse: ["investigation", "episode-3"],
+    alt: "The great gate of Canossa from outside: snow drifted against iron-studded doors, arrow loops in the wall, a cold brazier, a courier's satchel, and a fine document case on a stone bench."
+  },
+  canossaGreatHall: {
+    id: "canossaGreatHall",
+    path: canossaGreatHall,
+    sceneUse: ["investigation", "dialogue", "episode-3"],
+    alt: "The great hall of Countess Matilda: a blazing hearth, a map-covered table, a letter-slot cabinet, sorted correspondence bundles, and a seal-and-wax writing station."
   },
   wormsSettlement: {
     id: "wormsSettlement",
@@ -223,6 +241,34 @@ export const characterSpriteAssets: Record<string, CharacterSpriteAsset> = {
 };
 
 export const evidenceAssets: Record<string, EvidenceAsset> = {
+  canossaOath: {
+    id: "canossaOath",
+    pickupPath: canossaOathPickup,
+    inspectPath: canossaOathPickup,
+    iconPath: canossaOathPickup,
+    alt: "A formal sworn undertaking bearing two large sureties' seals and a smaller third."
+  },
+  gregoryLetter: {
+    id: "gregoryLetter",
+    pickupPath: gregoryLetterPickup,
+    inspectPath: gregoryLetterPickup,
+    iconPath: gregoryLetterPickup,
+    alt: "A sober papal letter with a hanging seal on plaited cords."
+  },
+  hughDeposition: {
+    id: "hughDeposition",
+    pickupPath: hughDepositionPickup,
+    inspectPath: hughDepositionPickup,
+    iconPath: hughDepositionPickup,
+    alt: "A plain monkish scroll with a single seal and a worn leather tie."
+  },
+  chronicleLeaf: {
+    id: "chronicleLeaf",
+    pickupPath: chronicleLeafPickup,
+    inspectPath: chronicleLeafPickup,
+    iconPath: chronicleLeafPickup,
+    alt: "An ornate illuminated manuscript leaf, gold-touched, with a miniature of a kneeling king."
+  },
   wormsRoll: {
     id: "wormsRoll",
     pickupPath: wormsRollPickup,

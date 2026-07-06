@@ -199,9 +199,10 @@ export const episodeTwoScenes: Scene[] = [
       {
         id: "ep2-hotspot-canon",
         label: "Magister Canon",
-        // NPC rects must be scene-square (heightPct = widthPct * 16/9):
-        // the sprite fills the rect, so a non-square rect distorts it.
-        rect: { xPct: 12, yPct: 55, widthPct: 18, heightPct: 32 },
+        // NPC rects must be scene-square (heightPct = widthPct * 16/9) so the
+        // sprite keeps its proportions, and bottom-anchored (yPct = 100 -
+        // heightPct) so the waist-up bust's cut edge hides below the frame.
+        rect: { xPct: 30, yPct: 68, widthPct: 18, heightPct: 32 },
         characterId: "magister_canon",
         dialogueSceneId: "ep2-canon-interview",
         description: "The court's papal-law scholar, at work among his shelves.",

@@ -21,6 +21,9 @@ rationale lives in `docs/episode1_revision_spec.md`; GUI diagnosis history in
 | `c7a1f1f` | All three `textSafeArea` values retuned by drawing the boxes onto the actual frame art (codex 26/19/48/46, letter 24/27/52/40, scroll 23/17/54/56) |
 | `8f9e2b6` | Testimony statements unlock sequentially ("Locked" tabs + `SET_ACTIVE_STATEMENT` reducer guard) — statement 3 references earlier answers and the arc is written in order |
 | (current) | Historia context line added to the cold open (now 8 lines): defines the Investiture Controversy for players without prior background |
+| `6ed2939` | Episode 2 engine batch: NPC dialogue hotspots, dialogue evidence grants, partial-credit tier, missPenalty, frame aliases + per-frame sheet override, press-only fix, SAVE_VERSION 3 |
+| `4b4a143` | Episode 2 art: three room backgrounds, three pickups, Henry expressive sheet |
+| (current) | Episode 2 content: full episode implemented from docs/episode2_content_spec.md — testimony2.ts, scenes2.ts, six evidence items, six sources, annex/archive/hall rooms, Canon interview, Henry expressive frame wiring, visible NPC sprites in investigation rooms (InvestigationHotspot.characterId) |
 
 ## Current rules and invariants (do not regress these)
 
@@ -82,5 +85,8 @@ rationale lives in `docs/episode1_revision_spec.md`; GUI diagnosis history in
 - **Replay edge case:** `feedbackRecords` are not cleared when a completed
   episode is replayed, so old misses could affect the closing variant on a
   second run. Fix when replay flow matters.
-- Episodes 2–4 are content-only additions (plus one new scene type for the
+- Episode 2 is implemented and self-verified; awaiting family playtest.
+  Henry's redesigned (younger) sprite sheets drop in with no code change
+  when the art lands.
+- Episodes 3–4 are content-only additions (plus one new scene type for the
   Episode 4 settlement builder).

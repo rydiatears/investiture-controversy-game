@@ -18,9 +18,11 @@ export const episodes: Episode[] = [
     title: "Episode 2",
     subtitle: "False Monk, False King",
     sequence: 2,
-    status: "planned",
-    description: "Future case about Henry IV, Gregory VII, and competing claims of sacred authority.",
-    learningGoal: "Compare royal and papal authority claims in 1076.",
+    status: "available",
+    description: "Henry IV petitions the court to seal the verdict of Worms as the official record.",
+    learningGoal:
+      "Show that in 1076 both king and pope claimed real authority from real institutions — neither side invented its case.",
+    startSceneId: "ep2-opening-court",
     thumbnailBackgroundId: "wormsAssembly"
   },
   {

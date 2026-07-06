@@ -22,7 +22,13 @@ export const misconceptionNotes: Record<Misconception, string> = {
   single_side_simple_answer:
     "The controversy was not just religion against politics. Bishops stood in both worlds at once.",
   source_not_connected:
-    "Evidence works best when it directly answers the claim being challenged."
+    "Evidence works best when it directly answers the claim being challenged.",
+  worms_bishops_neutral:
+    "The bishops at Worms were churchmen with stakes of their own: their offices came from royal investiture, the very practice under dispute.",
+  gregory_case_ad_hoc:
+    "Gregory's case was not invented against Henry personally; the reform decrees accumulated for decades before 1076.",
+  gregory_no_institutional_argument:
+    "Gregory's claims were institutional and written — numbered in his own registry — even though turning them against a crowned king was new."
 };
 
 export function makeFeedbackRecord(

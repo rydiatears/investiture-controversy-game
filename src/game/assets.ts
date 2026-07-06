@@ -5,6 +5,7 @@ import canossaCourtyard from "../assets/backgrounds/canossa-snowy-courtyard.png"
 import wormsSettlement from "../assets/backgrounds/worms-settlement-chamber.png";
 import archiveLibrary from "../assets/backgrounds/archive-library-investigation.png";
 import royalChanceryAntechamber from "../assets/backgrounds/royal-chancery-antechamber.png";
+import recordsAnnex from "../assets/backgrounds/court-records-annex.png";
 
 import juniorAdvocateSprite from "../assets/characters/junior_advocate/sprites/junior-advocate-sprite-sheet.png";
 import judgeHistoriaSprite from "../assets/characters/judge_historia/sprites/judge-historia-sprite-sheet.png";
@@ -12,6 +13,7 @@ import bishopAnselmSprite from "../assets/characters/bishop_anselm/sprites/bisho
 import chancellorOttoSprite from "../assets/characters/chancellor_otto/sprites/chancellor-otto-sprite-sheet.png";
 import magisterCanonSprite from "../assets/characters/magister_canon/sprites/magister-canon-sprite-sheet.png";
 import henrySprite from "../assets/characters/henry_iv/sprites/henry-iv-sprite-sheet.png";
+import henryExpressiveSprite from "../assets/characters/henry_iv/sprites/henry-iv-expressive-sprite-sheet.png";
 import gregorySprite from "../assets/characters/gregory_vii/sprites/gregory-vii-sprite-sheet.png";
 import matildaSprite from "../assets/characters/countess_matilda/sprites/countess-matilda-sprite-sheet.png";
 import abbotHughSprite from "../assets/characters/abbot_hugh/sprites/abbot-hugh-sprite-sheet.png";
@@ -29,6 +31,9 @@ import excommunicationPickup from "../assets/evidence/pickups/excommunication-de
 import augsburgPickup from "../assets/evidence/pickups/augsburg-assembly-notice.png";
 import rudolfPickup from "../assets/evidence/pickups/rudolf-anti-king-notice.png";
 import concordatPickup from "../assets/evidence/pickups/concordat-draft-scroll.png";
+import wormsRollPickup from "../assets/evidence/pickups/worms-subscription-roll.png";
+import attestationPickup from "../assets/evidence/pickups/attestation-of-the-reform-synods.png";
+import proclamationPickup from "../assets/evidence/pickups/proclamation-of-the-assemblys-righteousness.png";
 
 import evidenceCardNeutral from "../assets/evidence/cards/evidence-card-neutral.png";
 import evidenceCardSelected from "../assets/evidence/cards/evidence-card-selected.png";
@@ -89,14 +94,20 @@ export const backgroundAssets: Record<string, BackgroundAsset> = {
   wormsAssembly: {
     id: "wormsAssembly",
     path: wormsAssembly,
-    sceneUse: ["futureEpisode"],
-    alt: "A formal imperial assembly hall at Worms."
+    sceneUse: ["investigation", "episode-2"],
+    alt: "The imperial assembly hall at Worms, with the subscription roll on a long table and a dispatch chest beside it."
   },
   archiveLibrary: {
     id: "archiveLibrary",
     path: archiveLibrary,
-    sceneUse: ["futureEpisode", "sourceReader"],
-    alt: "A medieval archive library with shelves and manuscript tables."
+    sceneUse: ["investigation", "dialogue", "episode-2"],
+    alt: "A medieval archive library with a clasped codex on a reading stand, chained shelves, and a scholar's worktable."
+  },
+  recordsAnnex: {
+    id: "recordsAnnex",
+    path: recordsAnnex,
+    sceneUse: ["investigation", "episode-2"],
+    alt: "The court's records office: a petition ledger, a seal press, shelved verdicts, and a splendidly sealed proclamation on display."
   },
   canossaCourtyard: {
     id: "canossaCourtyard",
@@ -171,19 +182,63 @@ const spriteAsset = (
   };
 };
 
+// Henry's six Episode 2 expressions live on a second sheet; each frame
+// carries a path override so the base sheet keeps the canonical poses.
+const henryExpressiveFrame = (column: number, row: number, alt: string): SpriteFrame => ({
+  ...frame(column, row, 512, 512, alt),
+  path: henryExpressiveSprite
+});
+
+const henrySpriteAsset: CharacterSpriteAsset = (() => {
+  const base = spriteAsset("henry-iv-sheet", "henry_iv", henrySprite);
+  return {
+    ...base,
+    frames: {
+      ...base.frames,
+      proud: henryExpressiveFrame(0, 0, "Proud courtroom portrait."),
+      dismissive: henryExpressiveFrame(1, 0, "Dismissive courtroom portrait."),
+      amused: henryExpressiveFrame(2, 0, "Amused courtroom portrait."),
+      shaken: henryExpressiveFrame(0, 1, "Shaken courtroom portrait."),
+      composed: henryExpressiveFrame(1, 1, "Composed courtroom portrait."),
+      angry: henryExpressiveFrame(2, 1, "Angry courtroom portrait.")
+    }
+  };
+})();
+
 export const characterSpriteAssets: Record<string, CharacterSpriteAsset> = {
   junior_advocate: spriteAsset("junior-advocate-sheet", "junior_advocate", juniorAdvocateSprite),
   judge_historia: spriteAsset("judge-historia-sheet", "judge_historia", judgeHistoriaSprite),
   bishop_anselm: spriteAsset("bishop-anselm-sheet", "bishop_anselm", bishopAnselmSprite, 1402, 1024),
   chancellor_otto: spriteAsset("chancellor-otto-sheet", "chancellor_otto", chancellorOttoSprite),
   magister_canon: spriteAsset("magister-canon-sheet", "magister_canon", magisterCanonSprite),
-  henry_iv: spriteAsset("henry-iv-sheet", "henry_iv", henrySprite),
+  henry_iv: henrySpriteAsset,
   gregory_vii: spriteAsset("gregory-vii-sheet", "gregory_vii", gregorySprite),
   countess_matilda: spriteAsset("countess-matilda-sheet", "countess_matilda", matildaSprite),
   abbot_hugh: spriteAsset("abbot-hugh-sheet", "abbot_hugh", abbotHughSprite)
 };
 
 export const evidenceAssets: Record<string, EvidenceAsset> = {
+  wormsRoll: {
+    id: "wormsRoll",
+    pickupPath: wormsRollPickup,
+    inspectPath: wormsRollPickup,
+    iconPath: wormsRollPickup,
+    alt: "A wide parchment roll dense with signatures, sealed many times along its lower edge."
+  },
+  attestation: {
+    id: "attestation",
+    pickupPath: attestationPickup,
+    inspectPath: attestationPickup,
+    iconPath: attestationPickup,
+    alt: "A neat scholar's scroll with dated margin notations and a single modest seal."
+  },
+  proclamation: {
+    id: "proclamation",
+    pickupPath: proclamationPickup,
+    inspectPath: proclamationPickup,
+    iconPath: proclamationPickup,
+    alt: "An ornate proclamation with a great red wax seal and gilded border flourishes."
+  },
   ringStaff: {
     id: "ringStaff",
     pickupPath: ringStaffPickup,

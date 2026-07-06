@@ -1,3 +1,4 @@
+import CharacterSprite from "./CharacterSprite";
 import FeedbackExchange from "./FeedbackExchange";
 import { getBackgroundAsset } from "../game/assets";
 import { getEvidence } from "../game/evidence";
@@ -28,6 +29,24 @@ export default function InvestigationSceneView({ scene, state, dispatch }: Props
           {allCollected ? "Enter Testimony" : "Call Court"}
         </button>
       </div>
+
+      {scene.hotspots
+        .filter((hotspot) => hotspot.characterId)
+        .map((hotspot) => (
+          <div
+            key={`npc-${hotspot.id}`}
+            className="investigation-npc"
+            aria-hidden="true"
+            style={{
+              left: `${hotspot.rect.xPct}%`,
+              top: `${hotspot.rect.yPct}%`,
+              width: `${hotspot.rect.widthPct}%`,
+              height: `${hotspot.rect.heightPct}%`
+            }}
+          >
+            <CharacterSprite characterId={hotspot.characterId as string} />
+          </div>
+        ))}
 
       <div className="hotspot-layer">
         {scene.hotspots.map((hotspot) => {

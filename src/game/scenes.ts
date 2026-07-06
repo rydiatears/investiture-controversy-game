@@ -1,4 +1,5 @@
 import { episodeOneContradictions, episodeOneTestimonyStatements } from "./testimony";
+import { episodeTwoScenes } from "./scenes2";
 import type { FeedbackLine, Scene } from "./types";
 
 const episodeOneRequiredEvidenceIds = [
@@ -23,7 +24,7 @@ const episodeOneInvestigationCompleteFeedbackLines: FeedbackLine[] = [
   }
 ];
 
-export const scenes: Scene[] = [
+const episodeOneScenes: Scene[] = [
   {
     id: "ep1-opening-court",
     episodeId: "episode-1",
@@ -366,6 +367,8 @@ export const scenes: Scene[] = [
       "Episode 1 checks the core misconception that investiture was only symbolic or only religious. The completed case supports the idea that bishoprics sat at the overlap of spiritual office and secular authority."
   }
 ];
+
+export const scenes: Scene[] = [...episodeOneScenes, ...episodeTwoScenes];
 
 export function getScene(sceneId: string | undefined): Scene | undefined {
   return scenes.find((scene) => scene.id === sceneId);

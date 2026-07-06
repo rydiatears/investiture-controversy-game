@@ -76,6 +76,7 @@ export type InvestigationHotspot = {
   evidenceId?: string;
   sourceDocumentId?: string;
   dialogueSceneId?: string;
+  characterId?: string;
   description: string;
   collectFeedback: string;
 };
@@ -130,7 +131,10 @@ export type Misconception =
   | "investiture_only_symbolic"
   | "bishoprics_not_political"
   | "single_side_simple_answer"
-  | "source_not_connected";
+  | "source_not_connected"
+  | "worms_bishops_neutral"
+  | "gregory_case_ad_hoc"
+  | "gregory_no_institutional_argument";
 
 export type FeedbackRecord = {
   id: string;

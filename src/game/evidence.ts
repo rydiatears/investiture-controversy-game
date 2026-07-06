@@ -72,6 +72,95 @@ export const evidence: Evidence[] = [
       hospitality: "Food, lodging, and support owed when a ruler or officials traveled.",
       administration: "Work that helped a ruler govern, record decisions, and manage local affairs."
     }
+  },
+  {
+    id: "ep2-ev-roll",
+    episodeId: "episode-2",
+    title: "The Worms Subscription Roll",
+    shortDescription: "The signed renunciation from the assembly, with the clerk's annotations.",
+    inspectText:
+      "Twenty-six names, twenty-six sees, and a clerk's small hand beneath each noting how the see was filled. The names renounce the pope. The annotations complicate the names.",
+    teachingPoint:
+      "The judges of Worms were interested parties: their offices came from the practice under dispute.",
+    assetId: "wormsRoll",
+    sourceDocumentId: "ep2-src-roll",
+    sourceNote: "Preserved subscription roll with the court clerk's annotations.",
+    affiliation: "imperial",
+    tags: ["worms", "bishops", "signatures"]
+  },
+  {
+    id: "ep2-ev-oath",
+    episodeId: "episode-2",
+    title: "Oath of Fealty",
+    shortDescription: "The sworn bond between bishop and king, entered last case.",
+    inspectText:
+      "The same oath entered last case: counsel and aid, sworn for the lands of the office. It bound Bishop Anselm. It bound the men of Worms no less.",
+    teachingPoint:
+      "Continuity item — the general bond it proves is real but less specific than the roll.",
+    assetId: "oathFealty",
+    sourceDocumentId: "ep2-src-oath",
+    sourceNote: "Court reconstruction based on feudal oath language.",
+    affiliation: "imperial",
+    tags: ["fealty", "loyalty", "service"]
+  },
+  {
+    id: "ep2-ev-attestation",
+    episodeId: "episode-2",
+    title: "Attestation of the Reform Synods",
+    shortDescription: "Magister Canon's sworn deposition on the reform's paper trail.",
+    inspectText:
+      "A scholar's deposition, sworn and sealed. Canon lists synods and decrees the way other men list debts — precisely, and expecting to be checked.",
+    teachingPoint:
+      "The case against lay investiture predates the quarrel by decades; a partisan source can still establish dated facts.",
+    assetId: "attestation",
+    sourceDocumentId: "ep2-src-attestation",
+    sourceNote: "Sworn deposition, entered as a court exhibit.",
+    affiliation: "papal",
+    tags: ["reform", "synods", "deposition"]
+  },
+  {
+    id: "ep2-ev-codex",
+    episodeId: "episode-2",
+    title: "Codex from the Lateran Registry",
+    shortDescription: "Numbered claims copied from the pope's own registry, dated 1075.",
+    inspectText:
+      "Numbered claims in a court hand, copied from the registry at the Lateran. They read less like theology and more like statutes.",
+    teachingPoint:
+      "Gregory's claims were institutional, written, and numbered — including claims that touch crowns.",
+    assetId: "dictatusPapae",
+    sourceDocumentId: "ep2-src-dictatus",
+    sourceNote: "Court copy from the papal registry, 1075.",
+    affiliation: "papal",
+    tags: ["registry", "claims", "papacy"]
+  },
+  {
+    id: "ep2-ev-letter",
+    episodeId: "episode-2",
+    title: "The King's Letter",
+    shortDescription: "Henry's letter to Gregory, written at Worms, January 1076.",
+    inspectText:
+      "The king's letter to the pope — or to the false monk, as the salutation insists. The fury is articulate. Every line is dated January 1076: after Worms, after everything.",
+    teachingPoint:
+      "Required reading; as presented evidence it teaches chronology and the difference between a party's words and proof.",
+    assetId: "henryLetter",
+    sourceDocumentId: "ep2-src-letter",
+    sourceNote: "Court excerpts from the king's letter of January 1076.",
+    affiliation: "imperial",
+    tags: ["henry", "letter", "1076"]
+  },
+  {
+    id: "ep2-ev-proclamation",
+    episodeId: "episode-2",
+    title: "Proclamation of the Assembly's Righteousness",
+    shortDescription: "The assembly's public declaration of its own good faith.",
+    inspectText:
+      "Red wax, fine parchment, and a great many words for one idea: that the assembly judged rightly, on the assembly's own word.",
+    teachingPoint: "A claim is not evidence for the claim — not even sealed in red wax.",
+    assetId: "proclamation",
+    sourceDocumentId: "ep2-src-proclamation",
+    sourceNote: "Issued by the assembly of Worms, concerning itself.",
+    affiliation: "imperial",
+    tags: ["worms", "proclamation", "assertion"]
   }
 ];
 

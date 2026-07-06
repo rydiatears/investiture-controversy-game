@@ -24,8 +24,12 @@ export function getAuthorityScoreMaxima(episodeId: string | undefined): Authorit
   const maxima = emptyScore();
 
   getEpisodeScenes(episodeId).forEach((scene) => {
-    if (scene.type !== "testimony") return;
+    if (scene.type === "settlement") {
+      maxima.settlementQuality += scene.issues.length * 3;
+      return;
+    }
 
+    if (scene.type !== "testimony") return;
     scene.contradictions.forEach((contradiction) => {
       authorityScoreKeys.forEach((key) => {
         maxima[key] += contradiction.scoreDelta[key] ?? 0;

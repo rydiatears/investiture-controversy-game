@@ -545,6 +545,173 @@ export const sourceDocuments: SourceDocument[] = [
       chronicler: "A writer of historical accounts, often compiling reports at second or third hand."
     }
   }
+,
+  {
+    id: "ep4-src-extorted",
+    episodeId: "episode-4",
+    title: "The Privilege of 1111",
+    artifactType: "scroll",
+    historicalDate: "Ponte Mammolo, April 1111",
+    sourceNote:
+      "Prepared from the privilege granted at Ponte Mammolo, April 1111, while Pope Paschal was held under the king's guard. The court enters the circumstance beside the text, because the circumstance is the text's undoing.",
+    citation: "Prepared by the court's archivists from the privilege extorted at Ponte Mammolo.",
+    evidenceId: "ep4-ev-extorted",
+    keyIdea: "The imperial-maximal settlement — flawless parchment, coerced signature, repudiated within the year.",
+    excerpt: [
+      {
+        id: "ep4-extorted-1",
+        isKey: true,
+        glossaryTerms: ["privilege"],
+        text:
+          "That the king shall invest the bishops and abbots of his kingdom with ring and staff, freely elected though they be, and that none shall be consecrated until so invested."
+      },
+      {
+        id: "ep4-extorted-2",
+        glossaryTerms: ["Ponte Mammolo"],
+        text: "Court's annotation: granted by the lord pope of his own free will — the guard at the door notwithstanding."
+      }
+    ],
+    glossary: {
+      privilege: "A formal grant of rights; here, one made under duress.",
+      "Ponte Mammolo": "The bridge outside Rome where the captive pope's grant was sworn."
+    }
+  },
+  {
+    id: "ep4-src-exchange",
+    episodeId: "episode-4",
+    title: "The Proposal of the Exchange, February 1111",
+    artifactType: "scroll",
+    historicalDate: "Rome, February 1111",
+    sourceNote:
+      "Prepared from the proposal of Pope Paschal, offered before the coronation of 1111: the Church to surrender the regalia entire, the crown to surrender investiture. Read aloud once. The reading is the story.",
+    citation: "Prepared by the court's archivists from the proposal of Pope Paschal the Second.",
+    evidenceId: "ep4-ev-exchange",
+    keyIdea: "The papal-maximal settlement — read aloud at a coronation, dead before sunset.",
+    excerpt: [
+      {
+        id: "ep4-exchange-1",
+        isKey: true,
+        glossaryTerms: ["regalia"],
+        text:
+          "Let the churches restore to the crown the cities, duchies, tolls, courts, and all regalia whatsoever held of the kingdom; and let the bishops live as the Church first lived, upon tithes and offerings."
+      },
+      {
+        id: "ep4-exchange-2",
+        glossaryTerms: ["tithes"],
+        text: "And let the king renounce forever the investiture of bishops, that the Church may be free."
+      },
+      {
+        id: "ep4-exchange-3",
+        isKey: true,
+        text:
+          "Court's annotation: read aloud at the coronation, the assembled bishops and princes rose in tumult; the proposal was withdrawn the same day, and the negotiation collapsed into the captivity from which the Privilege was afterward extorted."
+      }
+    ],
+    glossary: {
+      regalia: "The lands, revenues, courts, and secular rights attached to a bishopric, held of the crown.",
+      tithes: "The tenth part of produce or income owed to the church."
+    }
+  },
+  {
+    id: "ep4-src-record",
+    episodeId: "episode-4",
+    title: "The Sealed Findings of the Court of Historical Memory",
+    artifactType: "codex",
+    historicalDate: "Entered across three cases",
+    sourceNote:
+      "The court's own register: the operative findings of the three cases previously heard, compiled for the drafter's use. These lines are already sealed. They are not evidence to be weighed. They are ground to be built on.",
+    citation: "The register of the Court of Historical Memory, compiled by its own clerks.",
+    evidenceId: "ep4-ev-record",
+    keyIdea: "Three sealed findings: the ground the draft must be built on.",
+    excerpt: [
+      {
+        id: "ep4-record-1",
+        isKey: true,
+        glossaryTerms: ["operative finding"],
+        text:
+          "First case: the rite that made a man a shepherd of souls made him, in the same hour, a sworn man of the king. Two promises, one ceremony."
+      },
+      {
+        id: "ep4-record-2",
+        isKey: true,
+        text:
+          "Second case: the doctrine was old; its use was new. Crown and altar each claimed the office with real authority, from real institutions."
+      },
+      {
+        id: "ep4-record-3",
+        isKey: true,
+        text:
+          "Third case: a true absolution, sought under a deadline, granted on terms, followed by a war. Neither side could simply win, and neither side's story truly ended."
+      }
+    ],
+    glossary: {
+      "operative finding": "The part of a ruling that binds what comes after."
+    }
+  },
+  {
+    id: "ep4-src-imperial-lines",
+    episodeId: "episode-4",
+    title: "Memorandum of the Imperial Counsel",
+    artifactType: "letter",
+    historicalDate: "Sworn this term",
+    sourceNote:
+      "The sworn memorandum of Chancellor Otto, counsel to the imperial envoy, stating the crown's interests for the drafter's use. Sworn to the court; not to be quoted to his own side.",
+    citation: "The memorandum of Chancellor Otto, sworn before the court and entered as an exhibit.",
+    evidenceId: "ep4-ev-imperial-lines",
+    keyIdea: "The crown's treasure is the bond, not the ceremony.",
+    excerpt: [
+      {
+        id: "ep4-imperial-1",
+        isKey: true,
+        glossaryTerms: ["consecration"],
+        text:
+          "The crown must keep: the sworn bond of the men who hold imperial lands; the counsel and service of the bishops; and certain knowledge, before consecration where the kingdom's need is greatest, of who holds what of the empire."
+      },
+      {
+        id: "ep4-imperial-2",
+        isKey: true,
+        glossaryTerms: ["memorandum"],
+        text:
+          "The crown can grieve and survive: the ring, the staff, and every ceremony that touches the soul and not the soil. The symbols were never the treasure."
+      }
+    ],
+    glossary: {
+      memorandum: "A formal written statement of position.",
+      consecration: "The sacramental act that makes a man a bishop."
+    }
+  },
+  {
+    id: "ep4-src-papal-lines",
+    episodeId: "episode-4",
+    title: "Memorandum of the Papal Counsel",
+    artifactType: "letter",
+    historicalDate: "Sworn this term",
+    sourceNote:
+      "The sworn memorandum of Magister Canon, counsel to the papal envoy, stating the Church's interests for the drafter's use. Sworn to the court; not to be quoted to his own side.",
+    citation: "The memorandum of Magister Canon, sworn before the court and entered as an exhibit.",
+    evidenceId: "ep4-ev-papal-lines",
+    keyIdea: "The reform's treasure is election, consecration, and the signs; the lands were never the sacrament.",
+    excerpt: [
+      {
+        id: "ep4-papal-1",
+        isKey: true,
+        glossaryTerms: ["canonical election"],
+        text:
+          "The Church must keep: free canonical election; free consecration; and the ring and staff in spiritual hands alone, forever. These three are the reform. They are not for sale, for trade, or for softening."
+      },
+      {
+        id: "ep4-papal-2",
+        isKey: true,
+        glossaryTerms: ["scepter"],
+        text:
+          "The Church can concede with honor: the king's presence at elections, for presence is not appointment; and the regalia from the king's hand by some sign that is not the ring — for the lands were never the sacrament."
+      }
+    ],
+    glossary: {
+      "canonical election": "The choosing of a bishop by the clergy of his church, according to church law.",
+      scepter: "The royal staff of secular authority; a sign by which lands may pass without touching the spiritual signs."
+    }
+  }
 ];
 
 export function getSourceDocument(sourceDocumentId: string): SourceDocument | undefined {

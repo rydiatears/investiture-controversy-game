@@ -6,6 +6,7 @@ export type AppMode =
   | "investigationComplete"
   | "evidenceInventory"
   | "testimony"
+  | "settlement"
   | "reflection"
   | "summary";
 
@@ -144,7 +145,15 @@ export type Misconception =
   | "canossa_closed_the_matter"
   | "gregory_above_politics"
   | "gregory_cold_calculator"
-  | "canossa_ends_the_story";
+  | "canossa_ends_the_story"
+  | "custom_equals_right"
+  | "reform_as_roman_absolutism"
+  | "unstated_veto"
+  | "election_abolished_by_its_defenders"
+  | "investiture_in_gloves"
+  | "purity_at_any_cost"
+  | "one_rule_fits_all"
+  | "crown_without_stake";
 
 export type FeedbackRecord = {
   id: string;
@@ -227,6 +236,47 @@ export type TestimonyScene = {
   nextSceneId: string;
 };
 
+export type SettlementClauseKind = "sound" | "partial" | "wrong";
+export type SettlementDirection = "imperial" | "papal";
+
+export type SettlementClauseCard = {
+  id: string;
+  text: string;
+  kind: SettlementClauseKind;
+  direction?: SettlementDirection;
+  reactionLines: FeedbackLine[];
+  refusalLines?: FeedbackLine[];
+  misconception?: Misconception;
+};
+
+export type SettlementIssue = {
+  id: string;
+  prompt: string;
+  clauses: SettlementClauseCard[];
+};
+
+export type SettlementScene = {
+  id: string;
+  episodeId: string;
+  type: "settlement";
+  title: string;
+  backgroundId: string;
+  issues: SettlementIssue[];
+  unlockSourceIds: string[];
+  lockedPrompt: string;
+  refusalPreambleLines: FeedbackLine[];
+  reopeningLines: FeedbackLine[];
+  endingMap: {
+    concordatStrong: string;
+    concordatStrongPartial: string;
+    concordatWeak: string;
+    partial: string;
+    imperial: string;
+    papal: string;
+    chaos: string;
+  };
+};
+
 export type ReflectionScene = {
   id: string;
   episodeId: string;
@@ -246,7 +296,7 @@ export type SummaryScene = {
   teacherNote: string;
 };
 
-export type Scene = DialogueScene | InvestigationScene | TestimonyScene | ReflectionScene | SummaryScene;
+export type Scene = DialogueScene | InvestigationScene | TestimonyScene | SettlementScene | ReflectionScene | SummaryScene;
 
 export type Episode = {
   id: string;
@@ -258,14 +308,6 @@ export type Episode = {
   learningGoal: string;
   startSceneId?: string;
   thumbnailBackgroundId: string;
-};
-
-export type SettlementClause = {
-  id: string;
-  text: string;
-  historicallyCorrect: boolean;
-  category: "spiritual" | "secular" | "overreach" | "chaos";
-  explanation: string;
 };
 
 export type GameState = {
@@ -287,6 +329,12 @@ export type GameState = {
   testimonyExchangeLinePosition: number;
   testimonyRuling?: "success" | "failure";
   presentedEvidenceId?: string;
+  settlementByEpisode: Record<
+    string,
+    { draft: Record<string, string>; submissions: number; refused: boolean; sealed?: Record<string, string> }
+  >;
+  settlementRefusalLines?: FeedbackLine[];
+  settlementRefusalPosition: number;
   currentTransitionLinePosition: number;
   inventoryReturnMode?: "scene" | "court";
   feedbackRecords: FeedbackRecord[];

@@ -99,5 +99,16 @@ rationale lives in `docs/episode1_revision_spec.md`; GUI diagnosis history in
   contradictions. Summary aggregation across multiple testimony scenes
   fixed in SummarySceneView (it previously read only the first).
   Awaiting family playtest.
-- Episodes 3–4 are content-only additions (plus one new scene type for the
-  Episode 4 settlement builder).
+- Episode 4 (The Concordat Clause) is implemented and self-verified: the
+  settlement builder (new scene type), press-only hearings with the
+  Conclude button (TestimonySceneView), unlock gate, reaction pairs,
+  fail-forward refusal, ending mapping, settlementQuality live at 12.
+  SceneRouter hoisted out of App (was remounting scene views every
+  render, wiping component-local state). Awaiting: antechamber
+  background + Henry V / Calixtus II sprites + five pickups from the
+  art session (placeholders render meanwhile), antechamber rect tune,
+  and family playtest. ALL FOUR EPISODES ARE NOW PLAYABLE.
+- Known texture note: evidence granted by an NPC interview does not
+  auto-trigger the court transition (room hotspot collection does); the
+  player uses the Enter Testimony / Call Court button instead. Works,
+  reads fine in fiction; polish later if playtest complains.

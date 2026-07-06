@@ -7,6 +7,7 @@ import EvidenceInventory from "./components/EvidenceInventory";
 import InvestigationCompleteSceneView from "./components/InvestigationCompleteSceneView";
 import InvestigationSceneView from "./components/InvestigationSceneView";
 import ReflectionSceneView from "./components/ReflectionSceneView";
+import SettlementSceneView from "./components/SettlementSceneView";
 import SummarySceneView from "./components/SummarySceneView";
 import TestimonySceneView from "./components/TestimonySceneView";
 import TitleScreen from "./components/TitleScreen";
@@ -14,7 +15,8 @@ import { getEpisode } from "./game/episodes";
 import { getAuthorityScoreMaxima } from "./game/scoring";
 import { getScene } from "./game/scenes";
 import { gameReducer, loadGameState, saveGameState } from "./game/state";
-import type { AuthorityScore, Scene } from "./game/types";
+import type { GameAction } from "./game/state";
+import type { AuthorityScore, GameState, Scene } from "./game/types";
 
 const emptyAuthorityScore: AuthorityScore = {
   historicalClarity: 0,
@@ -22,6 +24,47 @@ const emptyAuthorityScore: AuthorityScore = {
   sourceUse: 0,
   settlementQuality: 0
 };
+
+// Top-level component (NOT nested in App): nesting it gave it a new
+// identity every render, remounting the scene views and wiping their
+// local state on every dispatch.
+function SceneRouter({
+  scene,
+  state,
+  dispatch
+}: {
+  scene: Scene | undefined;
+  state: GameState;
+  dispatch: React.Dispatch<GameAction>;
+}) {
+  if (!scene) {
+    return (
+      <section className="empty-stage">
+        <h1>Case file unavailable</h1>
+        <button type="button" onClick={() => dispatch({ type: "GO_TO_EPISODE_SELECT" })}>
+          Return to Episode Select
+        </button>
+      </section>
+    );
+  }
+
+  switch (scene.type) {
+    case "dialogue":
+      return <DialogueSceneView scene={scene} state={state} dispatch={dispatch} />;
+    case "investigation":
+      return <InvestigationSceneView scene={scene} state={state} dispatch={dispatch} />;
+    case "testimony":
+      return <TestimonySceneView scene={scene} state={state} dispatch={dispatch} />;
+    case "settlement":
+      return <SettlementSceneView scene={scene} state={state} dispatch={dispatch} />;
+    case "reflection":
+      return <ReflectionSceneView scene={scene} dispatch={dispatch} />;
+    case "summary":
+      return <SummarySceneView scene={scene} state={state} dispatch={dispatch} />;
+    default:
+      return null;
+  }
+}
 
 export default function App() {
   const [state, dispatch] = useReducer(gameReducer, undefined, loadGameState);
@@ -73,38 +116,10 @@ export default function App() {
           ) : state.appMode === "investigationComplete" && currentScene?.type === "investigation" ? (
             <InvestigationCompleteSceneView scene={currentScene} state={state} dispatch={dispatch} />
           ) : (
-            <SceneRouter scene={currentScene} />
+            <SceneRouter scene={currentScene} state={state} dispatch={dispatch} />
           )}
         </section>
       </div>
     </main>
   );
-
-  function SceneRouter({ scene }: { scene: Scene | undefined }) {
-    if (!scene) {
-      return (
-        <section className="empty-stage">
-          <h1>Case file unavailable</h1>
-          <button type="button" onClick={() => dispatch({ type: "GO_TO_EPISODE_SELECT" })}>
-            Return to Episode Select
-          </button>
-        </section>
-      );
-    }
-
-    switch (scene.type) {
-      case "dialogue":
-        return <DialogueSceneView scene={scene} state={state} dispatch={dispatch} />;
-      case "investigation":
-        return <InvestigationSceneView scene={scene} state={state} dispatch={dispatch} />;
-      case "testimony":
-        return <TestimonySceneView scene={scene} state={state} dispatch={dispatch} />;
-      case "reflection":
-        return <ReflectionSceneView scene={scene} dispatch={dispatch} />;
-      case "summary":
-        return <SummarySceneView scene={scene} state={state} dispatch={dispatch} />;
-      default:
-        return null;
-    }
-  }
 }

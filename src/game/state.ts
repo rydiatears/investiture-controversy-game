@@ -13,11 +13,13 @@ import type {
   GameState,
   InvestigationScene,
   Scene,
+  SettlementClauseCard,
+  SettlementScene,
   TestimonyPhase,
   TestimonyScene
 } from "./types";
 
-export const SAVE_VERSION = 3;
+export const SAVE_VERSION = 4;
 export const SAVE_KEY = "ring-staff-crown-save-v1";
 
 export type GameAction =
@@ -46,6 +48,9 @@ export type GameAction =
   | { type: "TRY_TESTIMONY_AGAIN" }
   | { type: "NEXT_TESTIMONY_STATEMENT" }
   | { type: "COMPLETE_TESTIMONY" }
+  | { type: "SELECT_CLAUSE"; issueId: string; clauseId: string }
+  | { type: "SUBMIT_SETTLEMENT" }
+  | { type: "ADVANCE_SETTLEMENT_REFUSAL" }
   | { type: "CONTINUE_REFLECTION" }
   | { type: "COMPLETE_EPISODE" };
 
@@ -70,6 +75,8 @@ export function createInitialState(appMode: AppMode = "title"): GameState {
     authorityScoreByEpisode: {},
     testimonyPhase: "statement",
     testimonyExchangeLinePosition: 0,
+    settlementByEpisode: {},
+    settlementRefusalPosition: 0,
     currentTransitionLinePosition: 0,
     feedbackRecords: []
   };
@@ -173,6 +180,8 @@ function enterScene(state: GameState, sceneId: string, feedback?: string, feedba
     testimonyExchangeLinePosition: 0,
     testimonyRuling: undefined,
     presentedEvidenceId: undefined,
+    settlementRefusalLines: undefined,
+    settlementRefusalPosition: 0,
     lastFeedback: feedback,
     lastFeedbackLines: feedbackLines
   };
@@ -182,6 +191,47 @@ function enterScene(state: GameState, sceneId: string, feedback?: string, feedba
 
 function addFeedback(state: GameState, record: FeedbackRecord): FeedbackRecord[] {
   return [record, ...state.feedbackRecords].slice(0, 24);
+}
+
+function settlementStateFor(state: GameState, episodeId: string) {
+  return state.settlementByEpisode[episodeId] ?? { draft: {}, submissions: 0, refused: false };
+}
+
+function findSettlementClause(
+  scene: SettlementScene,
+  issueId: string,
+  clauseId: string
+): SettlementClauseCard | undefined {
+  return scene.issues.find((issue) => issue.id === issueId)?.clauses.find((clause) => clause.id === clauseId);
+}
+
+function draftedSettlementClauses(scene: SettlementScene, draft: Record<string, string>): SettlementClauseCard[] {
+  return scene.issues
+    .map((issue) => findSettlementClause(scene, issue.id, draft[issue.id]))
+    .filter((clause): clause is SettlementClauseCard => Boolean(clause));
+}
+
+function settlementEndingSceneId(
+  scene: SettlementScene,
+  clauses: SettlementClauseCard[],
+  refused: boolean
+): string {
+  const wrongClauses = clauses.filter((clause) => clause.kind === "wrong");
+  const partialCount = clauses.filter((clause) => clause.kind === "partial").length;
+
+  if (wrongClauses.length === 0) {
+    if (!refused && partialCount <= 1) {
+      return partialCount === 1 ? scene.endingMap.concordatStrongPartial : scene.endingMap.concordatStrong;
+    }
+    return scene.endingMap.concordatWeak;
+  }
+
+  if (wrongClauses.length === 1) return scene.endingMap.partial;
+
+  const directions = wrongClauses.map((clause) => clause.direction);
+  if (directions.every((direction) => direction === "imperial")) return scene.endingMap.imperial;
+  if (directions.every((direction) => direction === "papal")) return scene.endingMap.papal;
+  return scene.endingMap.chaos;
 }
 
 function solvedContradictionsFor(state: GameState, episodeId: string): string[] {
@@ -340,6 +390,14 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
           authorityScoreByEpisode: {
             ...state.authorityScoreByEpisode,
             [action.episodeId]: state.authorityScoreByEpisode[action.episodeId] ?? initialScore
+          },
+          settlementByEpisode: {
+            ...state.settlementByEpisode,
+            [action.episodeId]: state.settlementByEpisode[action.episodeId] ?? {
+              draft: {},
+              submissions: 0,
+              refused: false
+            }
           }
         },
         episode.startSceneId
@@ -778,6 +836,135 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         return enterScene(state, nextSceneId, scene.completeFeedback);
       }
       return enterScene(state, scene.nextSceneId, scene.completeFeedback);
+    }
+
+    case "SELECT_CLAUSE": {
+      const scene = getCurrentScene(state);
+      if (scene?.type !== "settlement" || !findSettlementClause(scene, action.issueId, action.clauseId)) return state;
+      const current = settlementStateFor(state, scene.episodeId);
+      return {
+        ...state,
+        settlementByEpisode: {
+          ...state.settlementByEpisode,
+          [scene.episodeId]: {
+            ...current,
+            draft: {
+              ...current.draft,
+              [action.issueId]: action.clauseId
+            }
+          }
+        },
+        lastFeedback: undefined,
+        lastFeedbackLines: undefined
+      };
+    }
+
+    case "SUBMIT_SETTLEMENT": {
+      const scene = getCurrentScene(state);
+      if (scene?.type !== "settlement") return state;
+      const current = settlementStateFor(state, scene.episodeId);
+      const allIssuesFilled = scene.issues.every((issue) => Boolean(current.draft[issue.id]));
+      if (!allIssuesFilled) {
+        return { ...state, lastFeedback: "Complete all four clauses before submitting.", lastFeedbackLines: undefined };
+      }
+
+      const draftedClauses = draftedSettlementClauses(scene, current.draft);
+      if (draftedClauses.length !== scene.issues.length) return state;
+
+      const wrongClauses = draftedClauses.filter((clause) => clause.kind === "wrong");
+      if (current.submissions === 0 && wrongClauses.length > 0) {
+        const currentScore = scoreForEpisode(state, scene.episodeId);
+        const refusalLines = [
+          ...scene.refusalPreambleLines,
+          ...wrongClauses.flatMap((clause) => clause.refusalLines ?? []),
+          ...scene.reopeningLines
+        ];
+        const newRecords = wrongClauses.map((clause) =>
+          makeFeedbackRecord(
+            scene.episodeId,
+            flattenFeedbackLines(clause.refusalLines) ?? clause.text,
+            "misconception",
+            clause.misconception
+          )
+        );
+
+        return {
+          ...state,
+          settlementByEpisode: {
+            ...state.settlementByEpisode,
+            [scene.episodeId]: {
+              ...current,
+              submissions: 1,
+              refused: true
+            }
+          },
+          authorityScoreByEpisode: {
+            ...state.authorityScoreByEpisode,
+            [scene.episodeId]: scoreWithDelta(
+              currentScore,
+              { settlementQuality: -wrongClauses.length },
+              scene.episodeId
+            )
+          },
+          feedbackRecords: [...newRecords, ...state.feedbackRecords].slice(0, 24),
+          settlementRefusalLines: refusalLines,
+          settlementRefusalPosition: 0,
+          lastFeedback: undefined,
+          lastFeedbackLines: undefined
+        };
+      }
+
+      const currentScore = scoreForEpisode(state, scene.episodeId);
+      const settlementQuality = draftedClauses.reduce((total, clause) => {
+        if (clause.kind === "sound") return total + 3;
+        if (clause.kind === "partial") return total + 2;
+        return total;
+      }, 0);
+      const sealed = { ...current.draft };
+      const endingSceneId = settlementEndingSceneId(scene, draftedClauses, current.refused);
+
+      return enterScene(
+        {
+          ...state,
+          settlementByEpisode: {
+            ...state.settlementByEpisode,
+            [scene.episodeId]: {
+              ...current,
+              submissions: current.submissions + 1,
+              sealed
+            }
+          },
+          authorityScoreByEpisode: {
+            ...state.authorityScoreByEpisode,
+            [scene.episodeId]: scoreWithDelta(currentScore, { settlementQuality }, scene.episodeId)
+          },
+          settlementRefusalLines: undefined,
+          settlementRefusalPosition: 0
+        },
+        endingSceneId
+      );
+    }
+
+    case "ADVANCE_SETTLEMENT_REFUSAL": {
+      const lines = state.settlementRefusalLines ?? [];
+      if (!lines.length) return state;
+      const lastIndex = Math.max(0, lines.length - 1);
+      if (state.settlementRefusalPosition < lastIndex) {
+        return {
+          ...state,
+          settlementRefusalPosition: state.settlementRefusalPosition + 1,
+          lastFeedback: undefined,
+          lastFeedbackLines: undefined
+        };
+      }
+
+      return {
+        ...state,
+        settlementRefusalLines: undefined,
+        settlementRefusalPosition: 0,
+        lastFeedback: undefined,
+        lastFeedbackLines: undefined
+      };
     }
 
     case "CONTINUE_REFLECTION": {

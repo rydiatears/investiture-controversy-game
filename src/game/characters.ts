@@ -73,6 +73,24 @@ export const characters: Character[] = [
     role: "Monastic mediator",
     description: "A mediator whose role belongs to the later Canossa episode.",
     defaultFrameId: "neutral"
+  },
+  {
+    id: "henry_v",
+    displayName: "Henry V",
+    shortName: "Henry V",
+    role: "Imperial envoy; king of the Romans",
+    description:
+      "Henry IV's son: colder and more lawyerly than his father, heir to a war he did not start and means to end without dishonoring his house.",
+    defaultFrameId: "formal"
+  },
+  {
+    id: "calixtus_ii",
+    displayName: "Calixtus II",
+    shortName: "Calixtus",
+    role: "Papal envoy; bishop of Rome",
+    description:
+      "An aristocrat and former hardliner of the reform, who will end by signing the peace he once denounced softer men for weighing.",
+    defaultFrameId: "stern"
   }
 ];
 

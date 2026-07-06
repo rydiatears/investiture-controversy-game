@@ -41,9 +41,11 @@ export const episodes: Episode[] = [
     title: "Episode 4",
     subtitle: "The Concordat Clause",
     sequence: 4,
-    status: "planned",
-    description: "Future settlement case about separating spiritual investiture from secular regalia.",
-    learningGoal: "Build a historically sound compromise based on the Concordat of Worms.",
+    status: "available",
+    description: "No one can petition — so the court appoints its own instrument to draft the entry that ends the record.",
+    learningGoal:
+      "Build the Concordat of Worms from the record's own findings: a settlement that divides the bishop's office along its true seam.",
+    startSceneId: "ep4-opening-court",
     thumbnailBackgroundId: "wormsSettlement"
   }
 ];

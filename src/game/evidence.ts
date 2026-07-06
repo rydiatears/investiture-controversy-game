@@ -266,6 +266,79 @@ export const evidence: Evidence[] = [
     affiliation: "papal",
     tags: ["chronicle", "canossa", "assertion"]
   }
+,
+  {
+    id: "ep4-ev-extorted",
+    episodeId: "episode-4",
+    title: "The Privilege of 1111",
+    shortDescription: "The imperial-maximal settlement, and how it was obtained.",
+    inspectText:
+      "Full investiture rights, granted in the pope's own hand — while the pope sat under guard. The parchment is flawless. The signature is the problem.",
+    teachingPoint: "Coerced settlements do not hold; the imperial-maximal draft was tried and repudiated.",
+    assetId: "extortedPrivilege",
+    sourceDocumentId: "ep4-src-extorted",
+    sourceNote: "Prepared from the privilege extorted at Ponte Mammolo.",
+    affiliation: "imperial",
+    tags: ["1111", "privilege", "coercion"]
+  },
+  {
+    id: "ep4-ev-exchange",
+    episodeId: "episode-4",
+    title: "The Proposal of the Exchange",
+    shortDescription: "The radical trade offered in 1111.",
+    inspectText:
+      "The Church gives up every acre and the crown gives up the ring. Read aloud at a coronation. Withdrawn before sunset. The margins are full of other men's handwriting, none of it calm.",
+    teachingPoint:
+      "The papal-maximal (radical purity) draft was tried and collapsed at first contact with the people who had to live under it.",
+    assetId: "exchangeProposal",
+    sourceDocumentId: "ep4-src-exchange",
+    sourceNote: "Prepared from the proposal of Pope Paschal the Second.",
+    affiliation: "papal",
+    tags: ["1111", "exchange", "regalia"]
+  },
+  {
+    id: "ep4-ev-record",
+    episodeId: "episode-4",
+    title: "The Sealed Findings of the Court",
+    shortDescription: "The court's own three rulings, compiled.",
+    inspectText:
+      "Three cases, three findings, one hand — yours. The only document in this room the court will not let anyone argue with, including you.",
+    teachingPoint: "The series-coherence item: the player consults their own prior verdicts mid-draft.",
+    assetId: "courtRegister",
+    sourceDocumentId: "ep4-src-record",
+    sourceNote: "The register of the Court of Historical Memory.",
+    affiliation: "archive",
+    tags: ["findings", "register", "record"]
+  },
+  {
+    id: "ep4-ev-imperial-lines",
+    episodeId: "episode-4",
+    title: "Memorandum of the Imperial Counsel",
+    shortDescription: "Otto's sworn statement of the crown's true interests.",
+    inspectText:
+      "What the crown must keep, what it can grieve and survive — in the Chancellor's own careful hand. Fifty years of statecraft, folded once.",
+    teachingPoint: "Stated maximums are not red lines; the crown's treasure is the bond, not the ceremony.",
+    assetId: "imperialMemorandum",
+    sourceDocumentId: "ep4-src-imperial-lines",
+    sourceNote: "Sworn before the court; not to be quoted to his own side.",
+    affiliation: "imperial",
+    tags: ["memorandum", "interests", "crown"]
+  },
+  {
+    id: "ep4-ev-papal-lines",
+    episodeId: "episode-4",
+    title: "Memorandum of the Papal Counsel",
+    shortDescription: "Canon's sworn statement of the Church's true interests.",
+    inspectText:
+      "The claims that are the treasure and the claims that are only the box — sworn, sealed, and shorter than you would expect. Forty years of scholarship knows what to cut.",
+    teachingPoint:
+      "The reform's treasure is election, consecration, and the signs; the lands were never the sacrament.",
+    assetId: "papalMemorandum",
+    sourceDocumentId: "ep4-src-papal-lines",
+    sourceNote: "Sworn before the court; not to be quoted to his own side.",
+    affiliation: "papal",
+    tags: ["memorandum", "interests", "reform"]
+  }
 ];
 
 export function getEvidence(evidenceId: string): Evidence | undefined {

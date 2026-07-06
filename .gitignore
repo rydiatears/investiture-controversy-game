@@ -5,3 +5,4 @@ dist/
 .vite-dev.err
 .playwright-mcp/
 npm-debug.log*
+tmp/

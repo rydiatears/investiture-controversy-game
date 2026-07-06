@@ -322,7 +322,9 @@ export const sourceReaderFrames: Record<SourceReaderFrameAsset["artifactType"], 
   codex: {
     artifactType: "codex",
     path: codexFrame,
-    textSafeArea: { leftPct: 26, topPct: 19, widthPct: 48, heightPct: 46 }
+    // Left page only: a single text block across the two-page spread reads
+    // as broken (gutter + ornament columns run through it).
+    textSafeArea: { leftPct: 27, topPct: 20, widthPct: 21, heightPct: 44 }
   },
   letter: {
     artifactType: "letter",

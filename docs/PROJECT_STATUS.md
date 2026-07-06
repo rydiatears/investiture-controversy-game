@@ -54,11 +54,15 @@ rationale lives in `docs/episode1_revision_spec.md`; GUI diagnosis history in
    (z-index 4) with `pointer-events: none` on the layer and `auto` on
    hotspots. Hotspot rects must not overlap the Call Court button or exits —
    check with hit-testing when adding rects near the top or edges.
-9. **Reader frames:** all three source-reader frame images are 1672×941; the
+9. **NPC hotspot rects must be scene-square:** `heightPct = widthPct × 16/9`
+   (scene frames are 16:9, and the character sprite fills the rect, so any
+   other shape distorts the sprite). Learned from Canon rendering flattened
+   in the archive.
+10. **Reader frames:** all three source-reader frame images are 1672×941; the
    frame element is locked to that aspect ratio with edge-to-edge background.
    `textSafeArea` percentages map 1:1 onto the artwork. If a new frame image
    is added with different dimensions, this assumption breaks.
-10. **Dialogue voice:** the player is never told the conclusion (no advocate
+11. **Dialogue voice:** the player is never told the conclusion (no advocate
     lines summarizing contradictions); Historia's rulings always carry BOTH
     halves of the finding (sacred and feudal) — see the framing constraint in
     the spec, §0. Anselm keeps his dignity; he is never framed as a liar.

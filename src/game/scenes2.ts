@@ -199,7 +199,9 @@ export const episodeTwoScenes: Scene[] = [
       {
         id: "ep2-hotspot-canon",
         label: "Magister Canon",
-        rect: { xPct: 14, yPct: 42, widthPct: 17, heightPct: 48 },
+        // NPC rects must be scene-square (heightPct = widthPct * 16/9):
+        // the sprite fills the rect, so a non-square rect distorts it.
+        rect: { xPct: 12, yPct: 55, widthPct: 18, heightPct: 32 },
         characterId: "magister_canon",
         dialogueSceneId: "ep2-canon-interview",
         description: "The court's papal-law scholar, at work among his shelves.",

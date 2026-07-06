@@ -73,7 +73,7 @@ export const episodeTwoScenes: Scene[] = [
         speakerId: "chancellor_otto",
         frameId: "thoughtful",
         text:
-          "Understand me before you begin. Some of what the king says is true, and I want the true part kept. The bishops of Worms had real grievances. The pope's deposition of a crowned king was a thing no pope had ever done. But seal the rest — no argument worth the name — and when that overclaim collapses, it takes the empire's honest case down with it."
+          "Understand me before you begin. Parts of that petition I would carve in stone. The bishops of Worms had real grievances, and no pope had ever deposed a crowned king — the outrage is not invented. But an untested record is worth nothing, Advocate — least of all to the empire. If the king's every word is true, the testing will cost him nothing."
       },
       {
         id: "ep2-open-6",
@@ -85,7 +85,7 @@ export const episodeTwoScenes: Scene[] = [
         speakerId: "chancellor_otto",
         frameId: "formal",
         text:
-          "You are retained against a bad record. The king will testify in defense of his petition. The archive and the assembly hall at Worms have been preserved for examination — and the records annex holds the petition itself. What Worms omitted, you will find. If you read."
+          "You are retained against an untested record. The king will testify in defense of his petition. The archive and the assembly hall at Worms have been preserved for examination — and the records annex holds the petition itself. If anything was left out at Worms, it is in those rooms. Go and see. And read."
       },
       {
         id: "ep2-open-8",

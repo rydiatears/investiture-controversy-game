@@ -34,17 +34,17 @@ Background: court. Present: Historia, Otto, Advocate.
 >
 > **Historia** (stern): "Kings request nothing, Advocate. The petition will be heard like any other. This court does not take dictation — not even from crowns."
 >
-> **Otto** (thoughtful): "Understand me before you begin. Some of what the king says is true, and I want the true part kept. The bishops of Worms had real grievances. The pope's deposition of a crowned king was a thing no pope had ever done. But seal the rest — no argument worth the name — and when that overclaim collapses, it takes the empire's honest case down with it."
+> **Otto** (thoughtful): "Understand me before you begin. Parts of that petition I would carve in stone. The bishops of Worms had real grievances, and no pope had ever deposed a crowned king — the outrage is not invented. But an untested record is worth nothing, Advocate — least of all to the empire. If the king's every word is true, the testing will cost him nothing."
 >
 > **Advocate:** "So I am retained against my own patron's king."
 >
-> **Otto** (formal): "You are retained against a bad record. The king will testify in defense of his petition. The archive and the assembly hall at Worms have been preserved for examination — and the records annex holds the petition itself. What Worms omitted, you will find. If you read."
+> **Otto** (formal): "You are retained against an untested record. The king will testify in defense of his petition. The archive and the assembly hall at Worms have been preserved for examination — and the records annex holds the petition itself. If anything was left out at Worms, it is in those rooms. Go and see. And read."
 >
 > **Historia** (stern): "One more thing, Advocate. This court's patience now has a price. Present carelessly, and the record will note it against you. Begin."
 
 Design notes:
-- Line 4 is the stakes and Historia's character in one stroke; line 5 is Otto's thesis (the tone bar for his whole episode); line 8 announces the missPenalty diegetically so the mechanic never feels like an unannounced rule change.
-- Otto's line 5 deliberately pre-loads the "both halves" content of the final ruling — the player hears the true half of Henry's case from the imperial advocate before hearing the false half from Henry.
+- Line 4 is the stakes and Historia's character in one stroke; line 5 is Otto's motive (the tone bar for his whole episode); line 8 announces the missPenalty diegetically so the mechanic never feels like an unannounced rule change.
+- REVISED IN PLAYTEST (July 2026): line 5 originally pre-loaded the "both halves" verdict ("when that overclaim collapses..."), which told the player up front that the king was overclaiming — a de-narration violation. Otto's motive is now procedural, not substantive: an untested record is worthless; if the petition is all true, testing costs nothing. He keeps his partisan hope for the true half (grievances real, deposition unprecedented — historical facts, not verdicts). The overclaim is the player's to discover; Otto's "half right" nudge stays in the post-investigation transition, where the player already holds the evidence.
 - No line names any evidence item.
 
 ### 1b. Closings — `ep2-closing-strong` / `ep2-closing-weak` (Content, data only)

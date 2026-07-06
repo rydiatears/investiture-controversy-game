@@ -123,7 +123,7 @@ export default function TestimonySceneView({ scene, state, dispatch }: Props) {
 
           {phase === "press" ? (
             <button type="button" onClick={() => dispatch({ type: "ADVANCE_TESTIMONY_EXCHANGE" })}>
-              {isLastExchangeLine ? "Choose Evidence" : "Continue"}
+              {isLastExchangeLine ? (isHearing ? "Return to the Statement" : "Choose Evidence") : "Continue"}
             </button>
           ) : null}
 

@@ -8,6 +8,7 @@ import royalChanceryAntechamber from "../assets/backgrounds/royal-chancery-antec
 import recordsAnnex from "../assets/backgrounds/court-records-annex.png";
 import canossaGatehouse from "../assets/backgrounds/canossa-gatehouse.png";
 import canossaGreatHall from "../assets/backgrounds/canossa-great-hall.png";
+import envoysAntechamber from "../assets/backgrounds/envoys-antechamber.png";
 
 import juniorAdvocateSprite from "../assets/characters/junior_advocate/sprites/junior-advocate-sprite-sheet.png";
 import judgeHistoriaSprite from "../assets/characters/judge_historia/sprites/judge-historia-sprite-sheet.png";
@@ -19,6 +20,8 @@ import henryExpressiveSprite from "../assets/characters/henry_iv/sprites/henry-i
 import gregorySprite from "../assets/characters/gregory_vii/sprites/gregory-vii-sprite-sheet.png";
 import matildaSprite from "../assets/characters/countess_matilda/sprites/countess-matilda-sprite-sheet.png";
 import abbotHughSprite from "../assets/characters/abbot_hugh/sprites/abbot-hugh-sprite-sheet.png";
+import henryVSprite from "../assets/characters/henry_v/sprites/henry-v-sprite-sheet.png";
+import calixtusSprite from "../assets/characters/calixtus_ii/sprites/calixtus-ii-sprite-sheet.png";
 
 import castLineupOne from "../assets/characters/approval/batch-1-lineup.png";
 import castLineupTwo from "../assets/characters/approval/batch-2-lineup.png";
@@ -40,6 +43,11 @@ import canossaOathPickup from "../assets/evidence/pickups/canossa-oath.png";
 import gregoryLetterPickup from "../assets/evidence/pickups/gregory-letter.png";
 import hughDepositionPickup from "../assets/evidence/pickups/hugh-deposition.png";
 import chronicleLeafPickup from "../assets/evidence/pickups/chronicle-leaf.png";
+import extortedPrivilegePickup from "../assets/evidence/pickups/extorted-privilege.png";
+import exchangeProposalPickup from "../assets/evidence/pickups/exchange-proposal.png";
+import courtRegisterPickup from "../assets/evidence/pickups/court-register.png";
+import imperialMemorandumPickup from "../assets/evidence/pickups/imperial-memorandum.png";
+import papalMemorandumPickup from "../assets/evidence/pickups/papal-memorandum.png";
 
 import evidenceCardNeutral from "../assets/evidence/cards/evidence-card-neutral.png";
 import evidenceCardSelected from "../assets/evidence/cards/evidence-card-selected.png";
@@ -136,8 +144,14 @@ export const backgroundAssets: Record<string, BackgroundAsset> = {
   wormsSettlement: {
     id: "wormsSettlement",
     path: wormsSettlement,
-    sceneUse: ["futureEpisode", "summary"],
+    sceneUse: ["investigation", "dialogue", "testimony", "settlement", "episode-4", "summary"],
     alt: "A settlement chamber prepared for negotiation."
+  },
+  envoysAntechamber: {
+    id: "envoysAntechamber",
+    path: envoysAntechamber,
+    sceneUse: ["investigation", "dialogue", "episode-4"],
+    alt: "A small stone antechamber with two facing benches, a shared fireplace, an abandoned chess game, and imperial and papal dispatch pouches hung on opposite walls."
   }
 };
 
@@ -237,7 +251,9 @@ export const characterSpriteAssets: Record<string, CharacterSpriteAsset> = {
   henry_iv: henrySpriteAsset,
   gregory_vii: spriteAsset("gregory-vii-sheet", "gregory_vii", gregorySprite),
   countess_matilda: spriteAsset("countess-matilda-sheet", "countess_matilda", matildaSprite),
-  abbot_hugh: spriteAsset("abbot-hugh-sheet", "abbot_hugh", abbotHughSprite)
+  abbot_hugh: spriteAsset("abbot-hugh-sheet", "abbot_hugh", abbotHughSprite),
+  henry_v: spriteAsset("henry-v-sheet", "henry_v", henryVSprite),
+  calixtus_ii: spriteAsset("calixtus-ii-sheet", "calixtus_ii", calixtusSprite)
 };
 
 export const evidenceAssets: Record<string, EvidenceAsset> = {
@@ -359,6 +375,41 @@ export const evidenceAssets: Record<string, EvidenceAsset> = {
     inspectPath: concordatPickup,
     iconPath: concordatPickup,
     alt: "A scroll representing a draft settlement."
+  },
+  extortedPrivilege: {
+    id: "extortedPrivilege",
+    pickupPath: extortedPrivilegePickup,
+    inspectPath: extortedPrivilegePickup,
+    iconPath: extortedPrivilegePickup,
+    alt: "A suspiciously pristine imperial privilege on gilded rollers, its seal unbroken and its margins untouched."
+  },
+  exchangeProposal: {
+    id: "exchangeProposal",
+    pickupPath: exchangeProposalPickup,
+    inspectPath: exchangeProposalPickup,
+    iconPath: exchangeProposalPickup,
+    alt: "Working pages dense with annotations and red cross-outs, corrected past the point of legibility."
+  },
+  courtRegister: {
+    id: "courtRegister",
+    pickupPath: courtRegisterPickup,
+    inspectPath: courtRegisterPickup,
+    iconPath: courtRegisterPickup,
+    alt: "A heavy leather-bound register with brass corners, closed under the court's red seal."
+  },
+  imperialMemorandum: {
+    id: "imperialMemorandum",
+    pickupPath: imperialMemorandumPickup,
+    inspectPath: imperialMemorandumPickup,
+    iconPath: imperialMemorandumPickup,
+    alt: "A parchment packet bound in dark leather cords under an eagle seal."
+  },
+  papalMemorandum: {
+    id: "papalMemorandum",
+    pickupPath: papalMemorandumPickup,
+    inspectPath: papalMemorandumPickup,
+    iconPath: papalMemorandumPickup,
+    alt: "A parchment packet tied with pale rope under a crossed-keys seal."
   }
 };
 

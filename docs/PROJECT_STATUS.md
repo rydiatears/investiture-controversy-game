@@ -104,10 +104,19 @@ rationale lives in `docs/episode1_revision_spec.md`; GUI diagnosis history in
   Conclude button (TestimonySceneView), unlock gate, reaction pairs,
   fail-forward refusal, ending mapping, settlementQuality live at 12.
   SceneRouter hoisted out of App (was remounting scene views every
-  render, wiping component-local state). Awaiting: antechamber
-  background + Henry V / Calixtus II sprites + five pickups from the
-  art session (placeholders render meanwhile), antechamber rect tune,
-  and family playtest. ALL FOUR EPISODES ARE NOW PLAYABLE.
+  render, wiping component-local state). Episode 4 art is registered
+  and verified in-scene: envoys' antechamber background, Henry V and
+  Calixtus II sheets (standard six-pose grid), five pickups. The
+  antechamber hotspot rects are tuned against the painting; the
+  dispatch-pouches rect deliberately starts BELOW the Call Court
+  button (its bottom edge is ~20.5% of the frame — a taller rect
+  steals the button's lower strip; same class as the Episode 1 map
+  bug). In press-only hearings the last press-exchange line's advance
+  button now reads "Return to the Statement" instead of "Choose
+  Evidence" (nothing to present in a hearing; the real next step is
+  Conclude). An unregistered bonus pickup (two-seals-concordat) is in
+  the repo if we ever want a closing flourish. Awaiting family
+  playtest. ALL FOUR EPISODES ARE NOW PLAYABLE.
 - Known texture note: evidence granted by an NPC interview does not
   auto-trigger the court transition (room hotspot collection does); the
   player uses the Enter Testimony / Call Court button instead. Works,

@@ -204,11 +204,10 @@ export const episodeFourScenes: Scene[] = [
       }
     ],
     hotspots: [
-      // Rects provisional until the antechamber art lands.
       {
         id: "ep4-hotspot-benches",
         label: "The facing benches",
-        rect: { xPct: 33, yPct: 50, widthPct: 14, heightPct: 16 },
+        rect: { xPct: 3, yPct: 44, widthPct: 16, heightPct: 16 },
         description:
           "Two benches, set facing, close enough to talk and far enough to deny it. The counsel of both sides have waited here through every failed draft. The benches are the most experienced negotiators in the building.",
         collectFeedback: ""
@@ -216,7 +215,7 @@ export const episodeFourScenes: Scene[] = [
       {
         id: "ep4-hotspot-shared-fire",
         label: "The shared fire",
-        rect: { xPct: 45, yPct: 30, widthPct: 12, heightPct: 18 },
+        rect: { xPct: 37, yPct: 45, widthPct: 11, heightPct: 18 },
         description:
           "One hearth for both benches — the room is too small for two. Whoever laid out this antechamber understood something about peace that the treaties kept missing.",
         collectFeedback: ""
@@ -224,7 +223,9 @@ export const episodeFourScenes: Scene[] = [
       {
         id: "ep4-hotspot-dispatch-pouches",
         label: "The dispatch pouches",
-        rect: { xPct: 60, yPct: 28, widthPct: 11, heightPct: 14 },
+        // Starts below the Call Court button (bottom edge ~20.5% of the
+        // frame); a taller rect intercepts the button's lower strip.
+        rect: { xPct: 87, yPct: 22, widthPct: 8, heightPct: 13 },
         description:
           "Imperial leather on one peg, papal red on the other. Both worn at the same corners, from the same journeys, over the same passes. The couriers have been sharing inns for decades.",
         collectFeedback: ""
@@ -232,7 +233,7 @@ export const episodeFourScenes: Scene[] = [
       {
         id: "ep4-hotspot-chess",
         label: "A game of chess, abandoned",
-        rect: { xPct: 47, yPct: 66, widthPct: 12, heightPct: 12 },
+        rect: { xPct: 33, yPct: 64, widthPct: 16, heightPct: 13 },
         description:
           "Mid-game, dust on the pieces, neither king in check. Someone will insist the players were an imperial clerk and a papal one. Nobody remembers whose move it was, which may be why it survived.",
         collectFeedback: ""

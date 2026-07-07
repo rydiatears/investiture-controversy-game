@@ -604,6 +604,15 @@ li {
   background-repeat: no-repeat;
 }
 
+/* A clipped duplicate of the scene background, drawn above the NPC layer
+   so painted furniture can occlude a seated character's lower edge. */
+.npc-occluder {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
 .hotspot-layer {
   position: absolute;
   inset: 0;

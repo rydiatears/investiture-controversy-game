@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef, useState } from "react";
 import CharacterSprite from "./CharacterSprite";
 import FeedbackExchange from "./FeedbackExchange";
 import { getBackgroundAsset } from "../game/assets";
@@ -11,14 +12,70 @@ type Props = {
   dispatch: React.Dispatch<GameAction>;
 };
 
+type Rect = { xPct: number; yPct: number; widthPct: number; heightPct: number };
+
+// The background fills the frame with object-fit: cover, so frame
+// percentages drift against the painting as the frame's aspect changes.
+// Chunky hotspot rects tolerate that; a character seated in a painted
+// chair does not. Hotspots WITH an occluderRect are therefore authored
+// in PAINTING percentages, and this fit (measured from the live frame)
+// converts them to frame percentages at render time.
+type CoverFit = { scale: number; offX: number; offY: number; cw: number; ch: number; nw: number; nh: number };
+
+const toFrameRect = (rect: Rect, fit: CoverFit): Rect => ({
+  xPct: (((rect.xPct / 100) * fit.nw * fit.scale - fit.offX) / fit.cw) * 100,
+  yPct: (((rect.yPct / 100) * fit.nh * fit.scale - fit.offY) / fit.ch) * 100,
+  widthPct: (((rect.widthPct / 100) * fit.nw * fit.scale) / fit.cw) * 100,
+  heightPct: (((rect.heightPct / 100) * fit.nh * fit.scale) / fit.ch) * 100
+});
+
 export default function InvestigationSceneView({ scene, state, dispatch }: Props) {
   const background = getBackgroundAsset(scene.backgroundId);
   const unlocked = state.unlockedEvidenceIdsByEpisode[scene.episodeId] ?? [];
   const allCollected = scene.requiredEvidenceIds.every((evidenceId) => unlocked.includes(evidenceId));
 
+  const frameRef = useRef<HTMLElement>(null);
+  const imageRef = useRef<HTMLImageElement>(null);
+  const [coverFit, setCoverFit] = useState<CoverFit | null>(null);
+
+  useLayoutEffect(() => {
+    const frame = frameRef.current;
+    const image = imageRef.current;
+    if (!frame || !image) return;
+
+    const measure = () => {
+      const cw = frame.clientWidth;
+      const ch = frame.clientHeight;
+      const nw = image.naturalWidth;
+      const nh = image.naturalHeight;
+      if (!cw || !ch || !nw || !nh) return;
+      const scale = Math.max(cw / nw, ch / nh);
+      setCoverFit({ scale, offX: (nw * scale - cw) / 2, offY: (nh * scale - ch) / 2, cw, ch, nw, nh });
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(frame);
+    image.addEventListener("load", measure);
+    return () => {
+      observer.disconnect();
+      image.removeEventListener("load", measure);
+    };
+  }, [background.path]);
+
+  const hotspotFrameRect = (hotspot: InvestigationScene["hotspots"][number]): Rect =>
+    hotspot.occluderRect && coverFit ? toFrameRect(hotspot.rect, coverFit) : hotspot.rect;
+
   return (
-    <section className="scene-frame investigation-scene">
-      <img className="scene-background-image" src={background.path} alt="" aria-hidden="true" draggable={false} />
+    <section ref={frameRef} className="scene-frame investigation-scene">
+      <img
+        ref={imageRef}
+        className="scene-background-image"
+        src={background.path}
+        alt=""
+        aria-hidden="true"
+        draggable={false}
+      />
       <div className="investigation-topbar">
         <div>
           <p className="eyebrow">Investigation</p>
@@ -31,22 +88,47 @@ export default function InvestigationSceneView({ scene, state, dispatch }: Props
       </div>
 
       {scene.hotspots
-        .filter((hotspot) => hotspot.characterId)
-        .map((hotspot) => (
-          <div
-            key={`npc-${hotspot.id}`}
-            className="investigation-npc"
-            aria-hidden="true"
-            style={{
-              left: `${hotspot.rect.xPct}%`,
-              top: `${hotspot.rect.yPct}%`,
-              width: `${hotspot.rect.widthPct}%`,
-              height: `${hotspot.rect.heightPct}%`
-            }}
-          >
-            <CharacterSprite characterId={hotspot.characterId as string} />
-          </div>
-        ))}
+        .filter((hotspot) => hotspot.characterId && (!hotspot.occluderRect || coverFit))
+        .map((hotspot) => {
+          const rect = hotspotFrameRect(hotspot);
+          return (
+            <div
+              key={`npc-${hotspot.id}`}
+              className="investigation-npc"
+              aria-hidden="true"
+              style={{
+                left: `${rect.xPct}%`,
+                top: `${rect.yPct}%`,
+                width: `${rect.widthPct}%`,
+                height: `${rect.heightPct}%`
+              }}
+            >
+              <CharacterSprite characterId={hotspot.characterId as string} />
+            </div>
+          );
+        })}
+
+      {coverFit
+        ? scene.hotspots
+            .filter((hotspot) => hotspot.occluderRect)
+            .map((hotspot) => {
+              const clip = toFrameRect(hotspot.occluderRect as Rect, coverFit);
+              return (
+                <div
+                  key={`occluder-${hotspot.id}`}
+                  className="npc-occluder"
+                  aria-hidden="true"
+                  style={{
+                    clipPath: `inset(${clip.yPct}% ${100 - clip.xPct - clip.widthPct}% ${
+                      100 - clip.yPct - clip.heightPct
+                    }% ${clip.xPct}%)`
+                  }}
+                >
+                  <img className="scene-background-image" src={background.path} alt="" draggable={false} />
+                </div>
+              );
+            })
+        : null}
 
       <div className="hotspot-layer">
         {scene.hotspots.map((hotspot) => {
@@ -54,6 +136,7 @@ export default function InvestigationSceneView({ scene, state, dispatch }: Props
           const collected = Boolean(hotspot.evidenceId && unlocked.includes(hotspot.evidenceId));
           const label = evidence?.title ?? hotspot.label;
           const description = evidence?.shortDescription ?? hotspot.description;
+          const rect = hotspotFrameRect(hotspot);
 
           return (
             <button
@@ -61,10 +144,10 @@ export default function InvestigationSceneView({ scene, state, dispatch }: Props
               key={hotspot.id}
               className={`hotspot ${collected ? "collected" : ""}`}
               style={{
-                left: `${hotspot.rect.xPct}%`,
-                top: `${hotspot.rect.yPct}%`,
-                width: `${hotspot.rect.widthPct}%`,
-                height: `${hotspot.rect.heightPct}%`
+                left: `${rect.xPct}%`,
+                top: `${rect.yPct}%`,
+                width: `${rect.widthPct}%`,
+                height: `${rect.heightPct}%`
               }}
               aria-label={`${hotspot.label}. ${hotspot.description}`}
               onClick={() => dispatch({ type: "COLLECT_HOTSPOT", hotspotId: hotspot.id })}

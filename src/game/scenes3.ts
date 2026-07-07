@@ -250,12 +250,19 @@ export const episodeThreeScenes: Scene[] = [
       {
         id: "ep3-hotspot-matilda",
         label: "Countess Matilda",
-        // NPC rect: scene-square, bottom-anchored. Declared LAST so the
+        // Seated in the high-backed chair behind the map table: the rect
+        // stays scene-square but is NOT bottom-anchored; the occluder
+        // redraws the table over her sprite so its lower cut edge hides
+        // behind the painted table (the sanctioned exception to the
+        // bottom-anchor rule). Because occluderRect is present, BOTH
+        // rects are in PAINTING percentages (chair center x 33.5, table
+        // far edge y ~55), not frame percentages. Declared LAST so the
         // person wins clicks over any furniture her rect overlaps.
-        rect: { xPct: 40, yPct: 61, widthPct: 22, heightPct: 39 },
+        rect: { xPct: 27.2, yPct: 39.5, widthPct: 12.5, heightPct: 22.2 },
+        occluderRect: { xPct: 20, yPct: 55, widthPct: 36, heightPct: 40 },
         characterId: "countess_matilda",
         dialogueSceneId: "ep3-matilda-interview",
-        description: "The mistress of Canossa, at work among her correspondence.",
+        description: "The mistress of Canossa, at her map table.",
         collectFeedback: ""
       }
     ],

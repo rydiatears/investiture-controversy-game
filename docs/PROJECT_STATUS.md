@@ -61,6 +61,14 @@ rationale lives in `docs/episode1_revision_spec.md`; GUI diagnosis history in
    (waist-up busts must stand at the frame bottom so their cut edge hides
    below the frame, as in dialogue scenes). Learned from Canon rendering
    flattened, then floating, in the archive.
+   **Sanctioned exception — seated NPCs via `occluderRect`:** a hotspot
+   with `occluderRect` redraws that region of the background ABOVE the
+   sprite, so painted furniture hides the bust's cut edge (Matilda seated
+   at her map table in the great hall). For these hotspots BOTH rects are
+   authored in PAINTING percentages of the background image and converted
+   to frame coordinates at render time (InvestigationSceneView measures
+   the cover-crop), so the figure stays glued to the furniture at every
+   window size. The rect must still be scene-square.
 10. **Reader frames:** all three source-reader frame images are 1672×941; the
    frame element is locked to that aspect ratio with edge-to-edge background.
    `textSafeArea` percentages map 1:1 onto the artwork. If a new frame image

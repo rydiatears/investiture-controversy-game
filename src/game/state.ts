@@ -52,7 +52,8 @@ export type GameAction =
   | { type: "SUBMIT_SETTLEMENT" }
   | { type: "ADVANCE_SETTLEMENT_REFUSAL" }
   | { type: "CONTINUE_REFLECTION" }
-  | { type: "COMPLETE_EPISODE" };
+  | { type: "COMPLETE_EPISODE" }
+  | { type: "CLEAR_FEEDBACK" };
 
 const initialScore: AuthorityScore = {
   historicalClarity: 0,
@@ -337,6 +338,9 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 
     case "GO_TO_EPISODE_SELECT":
       return { ...state, appMode: "episodeSelect", lastFeedback: undefined, lastFeedbackLines: undefined };
+
+    case "CLEAR_FEEDBACK":
+      return { ...state, lastFeedback: undefined, lastFeedbackLines: undefined };
 
     case "START_NEW_GAME":
       clearGameState();

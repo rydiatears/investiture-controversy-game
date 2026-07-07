@@ -93,7 +93,19 @@ export default function InvestigationSceneView({ scene, state, dispatch }: Props
         </div>
       ) : null}
 
-      <FeedbackExchange message={state.lastFeedback} lines={state.lastFeedbackLines} />
+      {state.lastFeedback || state.lastFeedbackLines?.length ? (
+        <div className="scene-feedback-dock">
+          <button
+            type="button"
+            className="feedback-dismiss"
+            aria-label="Dismiss note"
+            onClick={() => dispatch({ type: "CLEAR_FEEDBACK" })}
+          >
+            ✕
+          </button>
+          <FeedbackExchange message={state.lastFeedback} lines={state.lastFeedbackLines} />
+        </div>
+      ) : null}
     </section>
   );
 }

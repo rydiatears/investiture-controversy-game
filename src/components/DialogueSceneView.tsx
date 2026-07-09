@@ -1,6 +1,7 @@
 import CharacterSprite from "./CharacterSprite";
 import { getBackgroundAsset } from "../game/assets";
 import { getCharacter } from "../game/characters";
+import { getScene } from "../game/scenes";
 import type { GameAction } from "../game/state";
 import type { DialogueScene, GameState } from "../game/types";
 
@@ -15,6 +16,8 @@ export default function DialogueSceneView({ scene, state, dispatch }: Props) {
   const line = scene.lines[state.currentDialoguePosition] ?? scene.lines[0];
   const speaker = getCharacter(line.speakerId);
   const isLast = state.currentDialoguePosition >= scene.lines.length - 1;
+  const nextScene = getScene(scene.nextSceneId);
+  const advanceLabel = isLast && nextScene?.type === "investigation" ? "Enter Investigation" : "Continue";
   const activePlacement = scene.characterPlacements.find((placement) => placement.characterId === line.speakerId);
 
   return (
@@ -41,7 +44,7 @@ export default function DialogueSceneView({ scene, state, dispatch }: Props) {
         <div className="speaker-name">{speaker.displayName}</div>
         <p>{line.text}</p>
         <button type="button" onClick={() => dispatch({ type: "ADVANCE_DIALOGUE" })}>
-          {isLast ? "Enter Investigation" : "Continue"}
+          {advanceLabel}
         </button>
       </article>
     </section>

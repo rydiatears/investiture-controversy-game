@@ -16,10 +16,9 @@ type Rect = { xPct: number; yPct: number; widthPct: number; heightPct: number };
 
 // The background fills the frame with object-fit: cover, so frame
 // percentages drift against the painting as the frame's aspect changes.
-// Chunky hotspot rects tolerate that; a character seated in a painted
-// chair does not. Hotspots WITH an occluderRect are therefore authored
-// in PAINTING percentages, and this fit (measured from the live frame)
-// converts them to frame percentages at render time.
+// Chunky hotspot rects tolerate that; precisely placed characters do not.
+// Hotspots explicitly using painting coordinates, plus every hotspot with
+// an occluderRect, are converted to frame percentages from the live cover fit.
 type CoverFit = { scale: number; offX: number; offY: number; cw: number; ch: number; nw: number; nh: number };
 
 const toFrameRect = (rect: Rect, fit: CoverFit): Rect => ({
@@ -63,8 +62,11 @@ export default function InvestigationSceneView({ scene, state, dispatch }: Props
     };
   }, [background.path]);
 
+  const usesPaintingCoordinates = (hotspot: InvestigationScene["hotspots"][number]) =>
+    hotspot.rectCoordinateSpace === "painting" || Boolean(hotspot.occluderRect);
+
   const hotspotFrameRect = (hotspot: InvestigationScene["hotspots"][number]): Rect =>
-    hotspot.occluderRect && coverFit ? toFrameRect(hotspot.rect, coverFit) : hotspot.rect;
+    usesPaintingCoordinates(hotspot) && coverFit ? toFrameRect(hotspot.rect, coverFit) : hotspot.rect;
 
   return (
     <section ref={frameRef} className="scene-frame investigation-scene">
@@ -88,7 +90,7 @@ export default function InvestigationSceneView({ scene, state, dispatch }: Props
       </div>
 
       {scene.hotspots
-        .filter((hotspot) => hotspot.characterId && (!hotspot.occluderRect || coverFit))
+        .filter((hotspot) => hotspot.characterId && (!usesPaintingCoordinates(hotspot) || coverFit))
         .map((hotspot) => {
           const rect = hotspotFrameRect(hotspot);
           return (

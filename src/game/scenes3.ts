@@ -404,8 +404,10 @@ export const episodeThreeScenes: Scene[] = [
       {
         id: "ep3-hotspot-hugh",
         label: "Abbot Hugh of Cluny",
-        // NPC rect: scene-square, bottom-anchored, declared LAST so the
-        // person wins clicks over anything his rect overlaps.
+        // Painting-relative, scene-square, and bottom-anchored so Hugh keeps
+        // his proportions when the evidence deck narrows the live frame.
+        // Declared LAST so the person wins clicks over anything he overlaps.
+        rectCoordinateSpace: "painting",
         rect: { xPct: 56, yPct: 63, widthPct: 21, heightPct: 37 },
         characterId: "abbot_hugh",
         dialogueSceneId: "ep3-hugh-interview",

@@ -83,6 +83,10 @@ export type InvestigationHotspot = {
   sourceDocumentId?: string;
   dialogueSceneId?: string;
   characterId?: string;
+  // Standard hotspot rects use live frame percentages. Use painting
+  // percentages for characters that must keep their authored proportions
+  // and position when object-fit: cover crops a narrower scene frame.
+  rectCoordinateSpace?: "frame" | "painting";
   // Region of the background re-drawn ABOVE the NPC sprite, so painted
   // furniture can occlude a seated character's lower edge. Background
   // copied over background is invisible except where it overlaps the

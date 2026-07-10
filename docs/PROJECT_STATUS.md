@@ -1,6 +1,6 @@
 # Project Status — Codex Briefing
 
-Last updated: 2026-07-05. Read this before making changes; it reflects the
+Last updated: 2026-07-09. Read this before making changes; it reflects the
 current state of the codebase after the Episode 1 revision work. The design
 rationale lives in `docs/episode1_revision_spec.md`; GUI diagnosis history in
 `docs/gui_triage.md`.
@@ -68,7 +68,11 @@ rationale lives in `docs/episode1_revision_spec.md`; GUI diagnosis history in
    authored in PAINTING percentages of the background image and converted
    to frame coordinates at render time (InvestigationSceneView measures
    the cover-crop), so the figure stays glued to the furniture at every
-   window size. The rect must still be scene-square.
+    window size. The rect must still be scene-square.
+    **Responsive standing NPC exception:** set `rectCoordinateSpace: "painting"`
+    when a character must retain painting-relative proportions and placement
+    in a live frame narrowed by the evidence deck. This uses the same cover-fit
+    conversion without adding an occluder; Episode 3's Abbot Hugh is the model.
 10. **Reader frames:** all three source-reader frame images are 1672×941; the
    frame element is locked to that aspect ratio with edge-to-edge background.
    `textSafeArea` percentages map 1:1 onto the artwork. If a new frame image

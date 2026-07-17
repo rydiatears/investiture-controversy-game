@@ -61,6 +61,12 @@ rationale lives in `docs/episode1_revision_spec.md`; GUI diagnosis history in
    (waist-up busts must stand at the frame bottom so their cut edge hides
    below the frame, as in dialogue scenes). Learned from Canon rendering
    flattened, then floating, in the archive.
+   **Rendering note:** the stage frame is usually NOT 16:9 (its width is
+   capped by the layout), so a percentage height would stretch the sprite.
+   InvestigationSceneView therefore anchors the rect's BOTTOM edge and
+   derives the visual height from the sprite cell's true aspect
+   (`aspect-ratio` CSS); the authored `heightPct` still defines the click
+   region. Keep authoring rects by the 16/9 rule.
    **Sanctioned exception — seated NPCs via `occluderRect`:** a hotspot
    with `occluderRect` redraws that region of the background ABOVE the
    sprite, so painted furniture hides the bust's cut edge (Matilda seated

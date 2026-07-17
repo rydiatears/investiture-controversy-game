@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import CharacterSprite from "./CharacterSprite";
 import FeedbackExchange from "./FeedbackExchange";
-import { getBackgroundAsset } from "../game/assets";
+import { getBackgroundAsset, getCharacterSpriteAsset } from "../game/assets";
 import { getEvidence } from "../game/evidence";
 import type { GameAction } from "../game/state";
 import type { GameState, InvestigationScene } from "../game/types";
@@ -93,18 +93,29 @@ export default function InvestigationSceneView({ scene, state, dispatch }: Props
         .filter((hotspot) => hotspot.characterId && (!usesPaintingCoordinates(hotspot) || coverFit))
         .map((hotspot) => {
           const rect = hotspotFrameRect(hotspot);
-          return (
-            <div
-              key={`npc-${hotspot.id}`}
-              className="investigation-npc"
-              aria-hidden="true"
-              style={{
+          const sprite = getCharacterSpriteAsset(hotspot.characterId as string);
+          // Frame-space NPC rects use the h = w × 16/9 authoring rule, but
+          // the stage frame is usually NOT 16:9 (its width is capped), so a
+          // percentage height stretches the sprite by whatever the frame's
+          // aspect differs from 16:9. Anchor the rect's bottom edge and let
+          // the visual height follow the sprite cell's true aspect instead.
+          // Painting-space rects (occluder hotspots) are already pixel-square
+          // after conversion and keep their exact box.
+          const style = usesPaintingCoordinates(hotspot)
+            ? {
                 left: `${rect.xPct}%`,
                 top: `${rect.yPct}%`,
                 width: `${rect.widthPct}%`,
                 height: `${rect.heightPct}%`
-              }}
-            >
+              }
+            : {
+                left: `${rect.xPct}%`,
+                bottom: `${100 - rect.yPct - rect.heightPct}%`,
+                width: `${rect.widthPct}%`,
+                aspectRatio: `${sprite?.frameWidth ?? 1} / ${sprite?.frameHeight ?? 1}`
+              };
+          return (
+            <div key={`npc-${hotspot.id}`} className="investigation-npc" aria-hidden="true" style={style}>
               <CharacterSprite characterId={hotspot.characterId as string} />
             </div>
           );

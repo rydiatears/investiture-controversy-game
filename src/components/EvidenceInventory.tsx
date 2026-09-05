@@ -226,6 +226,22 @@ function SourceReaderPanel({
           <p className="source-note">{source.citation}</p>
         </div>
       </div>
+      <details className="source-transcript">
+        <summary>Open full source text</summary>
+        <div className="source-transcript-body">
+          <p className="eyebrow">{source.historicalDate}</p>
+          <h3>{source.title}</h3>
+          <p>{source.sourceNote}</p>
+          <div className="source-lines">
+            {source.excerpt.map((line) => (
+              <p key={line.id} className={line.isKey ? "key-line" : ""}>
+                {line.text}
+              </p>
+            ))}
+          </div>
+          <p className="source-note">{source.citation}</p>
+        </div>
+      </details>
       <div className="reader-actions">
         <p>{source.keyIdea}</p>
         <button

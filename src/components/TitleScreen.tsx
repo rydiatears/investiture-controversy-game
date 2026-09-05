@@ -14,6 +14,18 @@ export default function TitleScreen({ state, hasProgress, dispatch }: Props) {
   const [castImage] = useState(() =>
     Math.random() < 0.5 ? decorativeAssets.castLineupOne : decorativeAssets.castLineupTwo
   );
+  const startNewGame = () => {
+    if (
+      hasProgress &&
+      !window.confirm(
+        "Start a new game? This will permanently remove ALL saved progress from this browser, including completed episodes. Cancel to keep your case."
+      )
+    ) {
+      return;
+    }
+
+    dispatch({ type: "START_NEW_GAME" });
+  };
   const castStyle = { "--cast-image": `url(${castImage})` } as CSSProperties;
 
   return (
@@ -31,7 +43,7 @@ export default function TitleScreen({ state, hasProgress, dispatch }: Props) {
           <button type="button" onClick={() => dispatch({ type: "GO_TO_EPISODE_SELECT" })}>
             Episode Select
           </button>
-          <button type="button" className="ghost-button" onClick={() => dispatch({ type: "START_NEW_GAME" })}>
+          <button type="button" className="ghost-button" onClick={startNewGame}>
             New Game
           </button>
         </div>

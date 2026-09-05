@@ -367,7 +367,7 @@ export const episodeThreeScenes: Scene[] = [
         evidenceId: "ep3-ev-rudolf",
         description: "A road-worn dispatch that reached the pope's party as it prepared to leave. Dated March.",
         collectFeedback:
-          "Evidence added: the Dispatch from Forchheim. Nine weeks after the gate. Dates matter in this case."
+          "Evidence added: the Dispatch from Forchheim. Less than seven weeks after the gate. Dates matter in this case."
       },
       {
         id: "ep3-hotspot-chapel-door",
@@ -398,7 +398,7 @@ export const episodeThreeScenes: Scene[] = [
         label: "The mule",
         rect: { xPct: 44, yPct: 56, widthPct: 10, heightPct: 17 },
         description:
-          "Abbot Hugh's mule, patient in the cold. Cluny's abbot crossed the Alps in winter at nearly seventy, because his godson and his friend were about to destroy each other. Some journeys in this story were undoubtedly made for love.",
+          "Abbot Hugh's mule, patient in the cold. Cluny's abbot crossed the Alps in winter in his early fifties, because his godson and his friend were about to destroy each other. Some journeys in this story were undoubtedly made for love.",
         collectFeedback: ""
       },
       {
@@ -554,7 +554,7 @@ export const episodeThreeScenes: Scene[] = [
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "The court rules on both petitions at once, because the three days will not be divided. To the king's petition: granted, that the penance was real, the absolution valid, and the reconciliation of a soul complete. Denied, that the matter closed — the kingdom's case was never heard at that gate, and nine weeks later it was heard elsewhere. To the papal party's petition: granted, that the pope acted as a priest, that he hesitated as an honest judge hesitates, and that mercy — the court will use his word — was truly in it. Denied, that politics stood outside the gate, and denied that the story ends there. The record will carry one account now, and it is longer than either petition wished: a true absolution, sought under a deadline, granted on terms, followed by a war. Sealed."
+          "The court rules on both petitions at once, because the three days will not be divided. To the king's petition: granted, that the penance was real, the absolution valid, and the reconciliation of a soul complete. Denied, that the matter closed — the kingdom's case was never heard at that gate, and less than seven weeks later it was heard elsewhere. To the papal party's petition: granted, that the pope acted as a priest, that he hesitated as an honest judge hesitates, and that mercy — the court will use his word — was truly in it. Denied, that politics stood outside the gate, and denied that the story ends there. The record will carry one account now, and it is longer than either petition wished: a true absolution, sought under a deadline, granted on terms, followed by a war. Sealed."
       },
       {
         id: "ep3-closing-strong-2",
@@ -641,11 +641,11 @@ export const episodeThreeScenes: Scene[] = [
     type: "reflection",
     title: "Reflection: Both at Once",
     body:
-      "Canossa is the hardest kind of history: an event where everyone told the truth and no one told all of it. The king's grief was real, and so was his deadline. The pope's mercy was real, and so were his terms. The court entered all of it — and entered what both petitions left out: nine weeks later, the war began anyway.",
+      "Canossa is the hardest kind of history: an event where everyone told the truth and no one told all of it. The king's grief was real, and so was his deadline. The pope's mercy was real, and so were his terms. The court entered all of it — and entered what both petitions left out: less than seven weeks later, the princes raised a rival king; the war began anyway.",
     keyTakeaways: [
       "Canossa was both at once: a real absolution and real politics. Henry's grief and his deadline traveled the same road; Gregory's mercy and his terms passed through the same gate. The honest record refuses to choose between them, because the men themselves could not.",
       "No document can see inside a heart. Motive has to be inferred from what was done — what was sworn, when, and before whom. The dramatic chronicle asserted motives; the oath, the letters, and the dispatches proved acts. Trust the documents that know their own limits.",
-      "Canossa ended nothing except an excommunication. Nine weeks later the princes raised a rival king with Rome's legates watching in silence. Both sides' stories stop at the gate — because the gate is the last scene that flatters either of them."
+      "Canossa ended nothing except an excommunication. Less than seven weeks later the princes raised a rival king with Rome's legates watching in silence. Both sides' stories stop at the gate — because the gate is the last scene that flatters either of them."
     ],
     nextSceneId: "ep3-complete"
   },

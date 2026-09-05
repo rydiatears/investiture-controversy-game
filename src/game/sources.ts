@@ -492,10 +492,10 @@ export const sourceDocuments: SourceDocument[] = [
     artifactType: "scroll",
     historicalDate: "Forchheim, March 1077",
     sourceNote:
-      "Prepared from reports of the assembly of the German princes at Forchheim, March 1077 — nine weeks after the events at Canossa.",
+      "Prepared from reports of the assembly of the German princes at Forchheim, March 1077 — less than seven weeks after the events at Canossa.",
     citation: "Prepared from reports of the assembly of the princes at Forchheim.",
     evidenceId: "ep3-ev-rudolf",
-    keyIdea: "Nine weeks later: a rival king, and Rome saying neither yes nor no.",
+    keyIdea: "Less than seven weeks later: a rival king, and Rome saying neither yes nor no.",
     excerpt: [
       {
         id: "ep3-rudolf-1",

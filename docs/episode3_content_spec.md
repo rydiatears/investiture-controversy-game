@@ -60,7 +60,7 @@ Design notes:
 
 **Strong performance (≤ 3 wrong presentations) — `ep3-closing-strong`:**
 
-> **Historia** (formal): "The court rules on both petitions at once, because the three days will not be divided. To the king's petition: granted, that the penance was real, the absolution valid, and the reconciliation of a soul complete. Denied, that the matter closed — the kingdom's case was never heard at that gate, and nine weeks later it was heard elsewhere. To the papal party's petition: granted, that the pope acted as a priest, that he hesitated as an honest judge hesitates, and that mercy — the court will use his word — was truly in it. Denied, that politics stood outside the gate, and denied that the story ends there. The record will carry one account now, and it is longer than either petition wished: a true absolution, sought under a deadline, granted on terms, followed by a war. Sealed."
+> **Historia** (formal): "The court rules on both petitions at once, because the three days will not be divided. To the king's petition: granted, that the penance was real, the absolution valid, and the reconciliation of a soul complete. Denied, that the matter closed — the kingdom's case was never heard at that gate, and less than seven weeks later it was heard elsewhere. To the papal party's petition: granted, that the pope acted as a priest, that he hesitated as an honest judge hesitates, and that mercy — the court will use his word — was truly in it. Denied, that politics stood outside the gate, and denied that the story ends there. The record will carry one account now, and it is longer than either petition wished: a true absolution, sought under a deadline, granted on terms, followed by a war. Sealed."
 >
 > **Henry** (composed): "Longer than I wished. Not crueler. I have been judged worse by better-dressed courts."
 >
@@ -134,14 +134,14 @@ New art is cheap this cycle (see punch list item 3), so two of three rooms are n
 
 **EVIDENCE hotspots (2):**
 - **A writing desk by the chapel** → evidence `ep3-ev-gregory-letter` (the Pope's Letter to the Princes, drafted in the days after)
-- **A rider's dispatch, filed late** → evidence `ep3-ev-rudolf` (the Dispatch from Forchheim — the court has preserved a document that reached the pope's party as it prepared to leave; dated nine weeks after)
+- **A rider's dispatch, filed late** → evidence `ep3-ev-rudolf` (the Dispatch from Forchheim — the court has preserved a document that reached the pope's party as it prepared to leave; dated less than seven weeks after)
 
 **FLAVOR hotspots (4, no evidenceId — plain text):**
 
 - **The chapel door:** "Small, plain, and the destination of the whole affair. Whatever was negotiated elsewhere, what happened past this door was a sacrament — and every witness, friendly or hostile, agrees it was performed."
 - **The swept ground:** "A patch of courtyard kept clear of snow. Someone knelt here long enough that the garrison began sweeping it. Pity is a habit; it starts small."
 - **The traveling altar:** "The pope's portable altar, packed for a journey he never finished. He was bound for Augsburg, to sit in judgment on a king in Germany. The king arrived first, and the journey became unnecessary."
-- **The mule:** "Abbot Hugh's mule, patient in the cold. Cluny's abbot crossed the Alps in winter at nearly seventy, because his godson and his friend were about to destroy each other. Some journeys in this story were undoubtedly made for love."
+- **The mule:** "Abbot Hugh's mule, patient in the cold. Cluny's abbot crossed the Alps in winter in his early fifties, because his godson and his friend were about to destroy each other. Some journeys in this story were undoubtedly made for love."
 
 ### 2d. The interviews (Content, data only)
 
@@ -213,7 +213,7 @@ No new mechanics this episode. Escalation is structural: five contradictions, tw
 | `ep3-ev-oath` | The Oath at Canossa | The king's sworn undertaking, sealed before the gate opened. | "Sworn before the gate opened, sealed, and guaranteed — the countess's name is on it, and she keeps her documents. Short, formal, and heavier than it looks." | Terms were negotiated inside the absolution; the sacrament was real and so was the diplomacy. | `ep3-src-oath` | **FLAG: new pickup art** (sealed oath with two sureties' seals) |
 | `ep3-ev-gregory-letter` | The Pope's Letter to the Princes | Gregory's own account of the three days, written within days. | "Gregory's own account, written within days. It flatters him less than his friends' accounts flatter him — which is worth thinking about." | Gregory's own pen records his hesitation, his companions' accusations, and the reserved kingdom question. What complicates him is never an enemy's document. | `ep3-src-gregory-letter` | **FLAG: new pickup art** (papal letter; the Ep2 imperial-letter frame styling inverted) |
 | `ep3-ev-hugh` | Deposition of Abbot Hugh | The eyewitness oath of Cluny's abbot. | "An old man's careful oath: what he saw, only what he saw, and a first line that hands you his bias before you can hunt for it." | An affectionate partisan can still establish observed facts; the court weighs the love, it does not discard the eyes. | `ep3-src-hugh` | **FLAG: new pickup art** (deposition scroll; generic sealed scroll acceptable) |
-| `ep3-ev-rudolf` | Dispatch from Forchheim | Report of the princes' assembly, March 1077. | "Nine weeks after the gate: a second king, raised according to custom, with Rome's legates standing in the hall. Dated March. Dates matter in this case." | The double-duty item: it defeats BOTH sides' claims of an ending. Canossa closed a soul's case, not a kingdom's. | `ep3-src-rudolf` | exists (Rudolf notice pickup) |
+| `ep3-ev-rudolf` | Dispatch from Forchheim | Report of the princes' assembly, March 1077. | "Less than seven weeks after the gate: a second king, raised according to custom, with Rome's legates standing in the hall. Dated March. Dates matter in this case." | The double-duty item: it defeats BOTH sides' claims of an ending. Canossa closed a soul's case, not a kingdom's. | `ep3-src-rudolf` | exists (Rudolf notice pickup) |
 | `ep3-ev-chronicle` | A Chronicler's Account of Canossa | The dramatic account attached to the papal petition. | "Snow melted by tears, a pope above all earthly things, Christendom triumphant. Stirring. The author was hundreds of miles away." | The false lead. Drama is not evidence, and no document can see inside a heart. | `ep3-src-chronicle` | **FLAG: new pickup art** (an ornate chronicle leaf — should look more beautiful than any honest document in the deck; that is the joke, as Episode 2's Proclamation looked more official) |
 
 ### 4b. Source documents (Content — FINAL COPY)
@@ -278,7 +278,7 @@ Key lines: 3 and 4. Glossary: **deposition** — sworn testimony reduced to writ
 
 **`ep3-src-rudolf` — scroll frame. Title: "Dispatch from the Assembly at Forchheim"**
 
-Source note: "Prepared from reports of the assembly of the German princes at Forchheim, March 1077 — nine weeks after the events at Canossa."
+Source note: "Prepared from reports of the assembly of the German princes at Forchheim, March 1077 — less than seven weeks after the events at Canossa."
 
 > "The princes of the German kingdom, assembled at Forchheim, have elected Rudolf, duke of Swabia, to be king of the Germans, and he has been raised according to custom."
 >
@@ -384,11 +384,11 @@ Reacts to the loss of H1: the mixed motive is entered, so Henry pivots to the re
 
 **Success exchange (Forchheim dispatch):**
 
-> **Advocate:** "The dispatch from Forchheim, Judge. March — nine weeks after the gate. The princes assembled and elected Rudolf of Swabia king of the Germans. And note the witnesses: the pope's own legates, present in the hall, and Rome saying neither yes nor no."
+> **Advocate:** "The dispatch from Forchheim, Judge. March — less than seven weeks after the gate. The princes assembled and elected Rudolf of Swabia king of the Germans. And note the witnesses: the pope's own legates, present in the hall, and Rome saying neither yes nor no."
 >
 > **Henry** (angry): "Then Rome's silence is the scandal — not my claim!"
 >
-> **Historia** (formal): "The court hears the king's anger and does not enter it as error. Accepted, and entered: the absolution was real, and the king left the gate reconciled to the Church. Entered beside it: the kingdom's case was never heard at that gate, and nine weeks later the princes proceeded as if no gate existed. Canossa closed a soul's account. It closed nothing else."
+> **Historia** (formal): "The court hears the king's anger and does not enter it as error. Accepted, and entered: the absolution was real, and the king left the gate reconciled to the Church. Entered beside it: the kingdom's case was never heard at that gate, and less than seven weeks later the princes proceeded as if no gate existed. Canossa closed a soul's account. It closed nothing else."
 
 **Partial exchange (Gregory's letter):**
 
@@ -604,11 +604,12 @@ Episode 2's values carry forward: −1 to one axis per wrong presentation (axes 
 
 - Canossa was both at once: a real absolution and real politics. Henry's grief and his deadline traveled the same road; Gregory's mercy and his terms passed through the same gate. The honest record refuses to choose between them, because the men themselves could not.
 - No document can see inside a heart. Motive has to be inferred from what was done — what was sworn, when, and before whom. The dramatic chronicle asserted motives; the oath, the letters, and the dispatches proved acts. Trust the documents that know their own limits.
-- Canossa ended nothing except an excommunication. Nine weeks later the princes raised a rival king with Rome's legates watching in silence. Both sides' stories stop at the gate — because the gate is the last scene that flatters either of them.
+- Canossa ended nothing except an excommunication. Less than seven weeks later the princes raised a rival king with Rome's legates watching in silence. Both sides' stories stop at the gate — because the gate is the last scene that flatters either of them.
 
 ### 7b. Teacher note (Content — FINAL COPY; no internal tag names in prose)
 
 > This episode assesses whether the student can hold a both-and finding under pressure from two directions at once. The five contradictions target, in plain terms: the belief that Henry's crossing was purely penitential; the belief that Canossa settled the conflict; the belief that Gregory stood above politics; the belief that Gregory was a cold calculator — the correction shows him agonizing, and the proof is his own letter; and the belief that either side's story truly ends at the gate. The strongest sign of understanding is the student's handling of Gregory's testimony: every correction should make him larger, not smaller — a reformer who saw the politics and chose the sacrament anyway. Abbot Hugh's deposition extends the earlier lesson about weighing partisan sources: his bias is affection for both men, and the court weighs his love without discarding his eyes. The Forchheim dispatch defeating both witnesses' final claims is the episode's thesis in mechanical form — no ending is the one thing both sides left out. Partial-credit entries mark places the student resolved a claim with a weaker document than the file contained; treat these as discussion openers, not errors. A good post-play discussion question is the second reflection point: how do historians infer motive when no source can see a heart? Pairs with the Investiture Controversy lectures and the Gregory VII and Henry IV handouts from the course.
+
 
 ### 7c. Misconception tags (data only — never rendered in prose)
 
@@ -619,6 +620,10 @@ Episode 2's values carry forward: −1 to one axis per wrong presentation (axes 
 | G1 | `gregory-above-politics` |
 | G2 | `gregory-cold-calculator` |
 | G3 | `canossa-ends-the-story` |
+
+### 7d. Teacher source notes for historical corrections
+
+The timing language uses "less than seven weeks" because Canossa ended on January 28, 1077, and the princes elected Rudolf at Forchheim on March 15, 1077. See [Deutsche Biographie's Rudolf von Rheinfelden entry](https://www.deutsche-biographie.de/sfz56239.html), which records the March 15 election in the presence of papal legates. The age language describes Hugh of Cluny as being in his early fifties at Canossa; the [Catholic Encyclopedia entry on St. Hugh the Great](https://www.newadvent.org/cathen/07524a.htm) places him at age twenty-five in 1049 and records his journey to Canossa after 1076, supporting that correction.
 
 ---
 
@@ -711,7 +716,7 @@ Scene chain: `ep3-opening-court` → `ep3-gatehouse` ⇄ `ep3-great-hall` ⇄ `e
 
 ### 10e. Reflection body, summary scene, episode entry
 
-Reflection `body`: "Canossa is the hardest kind of history: an event where everyone told the truth and no one told all of it. The king's grief was real, and so was his deadline. The pope's mercy was real, and so were his terms. The court entered all of it — and entered what both petitions left out: nine weeks later, the war began anyway."
+Reflection `body`: "Canossa is the hardest kind of history: an event where everyone told the truth and no one told all of it. The king's grief was real, and so was his deadline. The pope's mercy was real, and so were his terms. The court entered all of it — and entered what both petitions left out: less than seven weeks later, the princes raised a rival king; the war began anyway."
 
 Summary scene: title "Episode 3 Complete"; body "You refused both half-stories of Canossa. The record now carries one account, longer than either petition wished: a true absolution, sought under a deadline, granted on terms, followed by a war." Teacher note per §7b.
 

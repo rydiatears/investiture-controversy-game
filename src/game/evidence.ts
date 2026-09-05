@@ -243,7 +243,7 @@ export const evidence: Evidence[] = [
     title: "Dispatch from Forchheim",
     shortDescription: "Report of the princes' assembly, March 1077.",
     inspectText:
-      "Nine weeks after the gate: a second king, raised according to custom, with Rome's legates standing in the hall. Dated March. Dates matter in this case.",
+      "Less than seven weeks after the gate: a second king, raised according to custom, with Rome's legates standing in the hall. Dated March. Dates matter in this case.",
     teachingPoint:
       "The double-duty item: it defeats both sides' claims of an ending. Canossa closed a soul's case, not a kingdom's.",
     assetId: "rudolfNotice",

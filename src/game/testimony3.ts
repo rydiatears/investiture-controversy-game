@@ -371,7 +371,7 @@ export const episodeThreeHenryContradictions: Contradiction[] = [
         id: "ep3-success-h2-advocate-1",
         speakerId: "junior_advocate",
         text:
-          "The dispatch from Forchheim, Judge. March — nine weeks after the gate. The princes assembled and elected Rudolf of Swabia king of the Germans. And note the witnesses: the pope's own legates, present in the hall, and Rome saying neither yes nor no."
+          "The dispatch from Forchheim, Judge. March — less than seven weeks after the gate. The princes assembled and elected Rudolf of Swabia king of the Germans. And note the witnesses: the pope's own legates, present in the hall, and Rome saying neither yes nor no."
       },
       {
         id: "ep3-success-h2-henry-1",
@@ -384,7 +384,7 @@ export const episodeThreeHenryContradictions: Contradiction[] = [
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "The court hears the king's anger and does not enter it as error. Accepted, and entered: the absolution was real, and the king left the gate reconciled to the Church. Entered beside it: the kingdom's case was never heard at that gate, and nine weeks later the princes proceeded as if no gate existed. Canossa closed a soul's account. It closed nothing else."
+          "The court hears the king's anger and does not enter it as error. Accepted, and entered: the absolution was real, and the king left the gate reconciled to the Church. Entered beside it: the kingdom's case was never heard at that gate, and less than seven weeks later the princes proceeded as if no gate existed. Canossa closed a soul's account. It closed nothing else."
       }
     ],
     partialSuccessLinesByEvidenceId: {
@@ -527,7 +527,7 @@ export const episodeThreeHenryContradictions: Contradiction[] = [
       title: "The Gate Closed a Soul's Account Only",
       evidenceId: "ep3-ev-rudolf",
       text:
-        "Nine weeks after the absolution, the princes raised Rudolf anti-king with papal legates in the hall and Rome saying neither yes nor no. The reconciliation of a soul was complete; the kingdom's case had not yet begun."
+        "Less than seven weeks after the absolution, the princes raised Rudolf anti-king with papal legates in the hall and Rome saying neither yes nor no. The reconciliation of a soul was complete; the kingdom's case had not yet begun."
     },
     misconception: "canossa_closed_the_matter",
     scoreDelta: { historicalClarity: 2, nuance: 2, sourceUse: 1 },

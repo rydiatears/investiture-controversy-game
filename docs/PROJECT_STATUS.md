@@ -1,7 +1,7 @@
 # Project Status — Codex Briefing
 
-Last updated: 2026-07-09. Read this before making changes; it reflects the
-current state of the codebase after the Episode 1 revision work. The design
+Last updated: 2026-09-05. Read this before making changes; it reflects the
+current state of the codebase after the Episode 4 implementation and replay fixes. The design
 rationale lives in `docs/episode1_revision_spec.md`; GUI diagnosis history in
 `docs/gui_triage.md`.
 
@@ -43,8 +43,9 @@ rationale lives in `docs/episode1_revision_spec.md`; GUI diagnosis history in
    +1 Source Use per episode source document). Adding a source document or
    changing a `scoreDelta` changes the visible maxima automatically. Episode 1
    is currently 6 / 3 / 7 / 0 (Settlement Quality hidden because max 0).
-5. **Any `GameState` shape change requires a `SAVE_VERSION` bump** (currently 2;
-   old saves are discarded on mismatch, which is acceptable).
+5. **Any `GameState` shape change requires a `SAVE_VERSION` bump** (currently 5).
+   Version 4 saves migrate; legacy settlement penalties remain unknown (`null`) when
+   the old save did not preserve the refused draft.
 6. **Source gate:** evidence with a `sourceDocumentId` cannot be presented
    against a contradiction until that document is marked read. All four
    Episode 1 evidence items are source-backed.
@@ -79,14 +80,21 @@ rationale lives in `docs/episode1_revision_spec.md`; GUI diagnosis history in
     when a character must retain painting-relative proportions and placement
     in a live frame narrowed by the evidence deck. This uses the same cover-fit
     conversion without adding an occluder; Episode 3's Abbot Hugh is the model.
-10. **Reader frames:** all three source-reader frame images are 1672×941; the
-   frame element is locked to that aspect ratio with edge-to-edge background.
-   `textSafeArea` percentages map 1:1 onto the artwork. If a new frame image
-   is added with different dimensions, this assumption breaks.
+10. **Reader frames:** the desktop source reader uses a painted fixed-aspect
+   frame (all three current frame images are 1672×941) with edge-to-edge
+   background, and `textSafeArea` percentages map 1:1 onto that artwork. At
+   viewport widths ≤760px, the main reader reflows to full width; an optional
+   full transcript may remain available on desktop. If a new frame image is
+   added with different dimensions, the desktop mapping assumption breaks.
 11. **Dialogue voice:** the player is never told the conclusion (no advocate
     lines summarizing contradictions); Historia's rulings always carry BOTH
     halves of the finding (sacred and feudal) — see the framing constraint in
     the spec, §0. Anselm keeps his dignity; he is never framed as a liar.
+12. **Replay and summary records:** `REPLAY_EPISODE` clears that episode's
+    evidence, findings, score, settlement, checkpoint, and feedback while retaining
+    other episodes. `START_EPISODE` resumes an in-progress checkpoint and routes a
+    completed episode to its summary. Summary reporting uses the actual submitted
+    exhibit mapping and the sealed settlement outcome when those records exist.
 
 ## Workflow expectations for Codex sessions
 
@@ -99,6 +107,17 @@ rationale lives in `docs/episode1_revision_spec.md`; GUI diagnosis history in
 - Player-facing copy is authored in specs/prompts and transcribed verbatim;
   do not write or paraphrase dialogue.
 
+## Verification state (2026-09-05)
+
+- Final combined-tree checks passed: `npm test` and `npm run build`.
+- Browser verification passed: Reset/New Game confirmation and cancellation; resume at the exact final ruling; completed Review Case; per-episode Fresh Replay isolation; completed hearing press and in-progress testimony line surviving Open Deck and reload.
+- Settlement verification passed: all 81 clause combinations scored and reached summary; all seven ending summaries render the actual final path, four sealed clauses, and penalty.
+- Reporting and persistence verification passed: actual submitted partial evidence is distinct from model evidence; v4 unknown records, including `null` settlement penalty, remain unknown after reload.
+- Reader/layout verification passed: codex, letter, and scroll readers at 390px; desktop full transcript; and the 390px summary layout.
+- Replay semantics are explicit: a replay starts the selected episode clean, while an in-progress `START_EPISODE` resumes its checkpoint and a completed `START_EPISODE` returns to its summary. The current save version is 5.
+- Family playtest: Episode 3 and Episode 4 remain pending.
+- No deployment or commit is recorded.
+
 ## Remaining planned work
 
 - **Spec §6 (failure cost): DECIDED — no mechanical penalty in Episode 1.**
@@ -107,20 +126,21 @@ rationale lives in `docs/episode1_revision_spec.md`; GUI diagnosis history in
   an Episode 2 difficulty step-up — the engine already supports it
   (per-episode score, floor clamp); adoption is a `missPenalty` field on
   `Contradiction` plus meter copy.
-- **Replay edge case:** `feedbackRecords` are not cleared when a completed
-  episode is replayed, so old misses could affect the closing variant on a
-  second run. Fix when replay flow matters.
+
 - Episode 2 is implemented and playtested by the family.
 - Episode 3 (Snow at Canossa) is implemented and self-verified: chained
   testimony (Henry then Gregory), dual petitions, two NPC interviews,
   the Forchheim dispatch accepted twice, partial tiers on all five
   contradictions. Summary aggregation across multiple testimony scenes
-  fixed in SummarySceneView (it previously read only the first).
-  Awaiting family playtest.
+  fixed in SummarySceneView (it previously read only the first); the summary now
+  separates the actual submitted exhibit from the court's model exhibit when the
+  mapping exists. Historical timing and Hugh's age copy are corrected in the
+  authored spec and source-backed files. Awaiting family playtest.
 - Episode 4 (The Concordat Clause) is implemented and self-verified: the
   settlement builder (new scene type), press-only hearings with the
   Conclude button (TestimonySceneView), unlock gate, reaction pairs,
-  fail-forward refusal, ending mapping, settlementQuality live at 12.
+  fail-forward refusal, ending mapping, settlementQuality live at 12, and a
+  sealed-draft summary that reports the actual final path and each clause's authored status.
   SceneRouter hoisted out of App (was remounting scene views every
   render, wiping component-local state). Episode 4 art is registered
   and verified in-scene: envoys' antechamber background, Henry V and

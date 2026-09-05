@@ -26,7 +26,7 @@ export default function EpisodeSelect({ state, dispatch }: Props) {
         {episodes.map((episode) => {
           const background = getBackgroundAsset(episode.thumbnailBackgroundId);
           const completed = state.completedEpisodeIds.includes(episode.id);
-          const active = state.currentEpisodeId === episode.id && state.currentSceneId && !completed;
+          const active = Boolean(state.episodeCheckpointsByEpisode[episode.id]) && !completed;
           return (
             <article
               className={`episode-card ${episode.status === "available" ? "available" : "planned"}`}
@@ -47,13 +47,37 @@ export default function EpisodeSelect({ state, dispatch }: Props) {
                   <p>{episode.description}</p>
                   <p className="learning-goal">{episode.learningGoal}</p>
                 </div>
-                <button
-                  type="button"
-                  disabled={episode.status !== "available"}
-                  onClick={() => dispatch({ type: "START_EPISODE", episodeId: episode.id })}
-                >
-                  {active ? "Resume Case" : completed ? "Review Case" : "Start Case"}
-                </button>
+                {completed ? (
+                  <div className="episode-actions">
+                    <button
+                      type="button"
+                      disabled={episode.status !== "available"}
+                      onClick={() => dispatch({ type: "START_EPISODE", episodeId: episode.id })}
+                    >
+                      Review Case
+                    </button>
+                    <button
+                      type="button"
+                      className="ghost-button"
+                      disabled={episode.status !== "available"}
+                      onClick={() => {
+                        if (window.confirm("Start a fresh replay? This clears this case's evidence, findings, score, and settlement record.")) {
+                          dispatch({ type: "REPLAY_EPISODE", episodeId: episode.id });
+                        }
+                      }}
+                    >
+                      Fresh Replay
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={episode.status !== "available"}
+                    onClick={() => dispatch({ type: "START_EPISODE", episodeId: episode.id })}
+                  >
+                    {active ? "Resume Case" : "Start Case"}
+                  </button>
+                )}
               </div>
             </article>
           );

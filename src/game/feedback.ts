@@ -32,7 +32,7 @@ export const misconceptionNotes: Record<Misconception, string> = {
   henry_crossing_purely_penitential:
     "Henry's winter crossing was real penance under a real deadline: the princes' tribunal at Augsburg was weeks away, with the crown forfeit if the ban held a year and a day.",
   canossa_closed_the_matter:
-    "The absolution reconciled a soul; it did not restore a kingdom. Nine weeks later the princes elected an anti-king.",
+    "The absolution reconciled a soul; it did not restore a kingdom. Less than seven weeks later the princes elected an anti-king.",
   gregory_above_politics:
     "Gregory acted as a priest inside a political frame: sworn, witnessed terms preceded the absolution.",
   gregory_cold_calculator:

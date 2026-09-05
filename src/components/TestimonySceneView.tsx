@@ -1,4 +1,3 @@
-import { useState } from "react";
 import FeedbackExchange from "./FeedbackExchange";
 import CharacterSprite from "./CharacterSprite";
 import { decorativeAssets, getBackgroundAsset } from "../game/assets";
@@ -38,7 +37,7 @@ export default function TestimonySceneView({ scene, state, dispatch }: Props) {
   // Press-only hearings (no contradictions) have no ruling phase, so they
   // need their own exit: conclude once every statement has been pressed.
   const isHearing = scene.contradictions.length === 0;
-  const [pressedStatementIds, setPressedStatementIds] = useState<string[]>([]);
+  const pressedStatementIds = state.pressedStatementIdsByScene[scene.id] ?? [];
   const allPressed = scene.statements.every((statement) => pressedStatementIds.includes(statement.id));
 
   return (
@@ -100,12 +99,7 @@ export default function TestimonySceneView({ scene, state, dispatch }: Props) {
             <button
               type="button"
               disabled={activeSolved}
-              onClick={() => {
-                if (active) {
-                  setPressedStatementIds((prev) => (prev.includes(active.id) ? prev : [...prev, active.id]));
-                }
-                dispatch({ type: "PRESS_STATEMENT" });
-              }}
+              onClick={() => dispatch({ type: "PRESS_STATEMENT" })}
             >
               Press Statement
             </button>

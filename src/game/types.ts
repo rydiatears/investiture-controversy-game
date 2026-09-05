@@ -186,6 +186,37 @@ export type FeedbackRecord = {
 
 export type TestimonyPhase = "statement" | "press" | "challenge" | "ruling";
 
+export type EpisodeCheckpoint = {
+  appMode: AppMode;
+  currentSceneId: string;
+  currentDialoguePosition: number;
+  selectedEvidenceId?: string;
+  activeTestimonyStatementId?: string;
+  testimonyPhase: TestimonyPhase;
+  testimonyExchangeLinePosition: number;
+  testimonyRuling?: "success" | "failure";
+  presentedEvidenceId?: string;
+  currentTransitionLinePosition: number;
+  inventoryReturnMode?: "scene" | "court";
+  settlementRefusalLines?: FeedbackLine[];
+  settlementRefusalPosition: number;
+};
+
+export type SettlementOutcome = {
+  endingSceneId: string;
+  penalty: number | null;
+};
+
+export type EpisodeSettlementState = {
+  draft: Record<string, string>;
+  submissions: number;
+  refused: boolean;
+  /** The first refused draft's deferred settlement-quality deduction. */
+  penalty: number | null;
+  sealed?: Record<string, string>;
+  outcome?: SettlementOutcome;
+};
+
 export type TestimonyStatement = {
   id: string;
   speakerId: string;
@@ -340,6 +371,12 @@ export type GameState = {
   selectedEvidenceId?: string;
   solvedContradictionIdsByEpisode: Record<string, string[]>;
   contradictionResolutionsByEpisode: Record<string, Record<string, "full" | "partial">>;
+  /** The exhibit actually entered for each resolved contradiction. */
+  presentedEvidenceIdsByContradictionByEpisode: Record<string, Record<string, string>>;
+  /** Finished press exchanges, keyed by testimony scene id. */
+  pressedStatementIdsByScene: Record<string, string[]>;
+  /** The last resumable position for each episode. */
+  episodeCheckpointsByEpisode: Record<string, EpisodeCheckpoint>;
   completedEpisodeIds: string[];
   inspectedEvidenceIdsByEpisode: Record<string, string[]>;
   readSourceDocumentIdsByEpisode: Record<string, string[]>;
@@ -349,10 +386,7 @@ export type GameState = {
   testimonyExchangeLinePosition: number;
   testimonyRuling?: "success" | "failure";
   presentedEvidenceId?: string;
-  settlementByEpisode: Record<
-    string,
-    { draft: Record<string, string>; submissions: number; refused: boolean; sealed?: Record<string, string> }
-  >;
+  settlementByEpisode: Record<string, EpisodeSettlementState>;
   settlementRefusalLines?: FeedbackLine[];
   settlementRefusalPosition: number;
   currentTransitionLinePosition: number;

@@ -696,7 +696,7 @@ Until their sheets land, CharacterSprite's existing placeholder renders; sprites
 
 Reflection `body`: "The Concordat of Worms did what fifty years of war could not, because it finally agreed with the record: the bishop's office stood in both worlds, and no draft that pretended otherwise could hold. The peace divided the office along its true seam — and was sealed as two free gifts, so that neither side ever had to say it lost."
 
-Summary: title "The Record Is Complete"; body "You drafted the entry that ends the record: spiritual signs from spiritual hands, lands and duties from the crown, one man standing in both worlds — exactly as the first case found him." Teacher note per §6b.
+Summary: title "The Record Is Complete"; body "Your sealed draft is entered with the court's findings beside it. Read each clause below to see where it follows the record, where it leaves a seam, and where it overreaches." The summary view then reports the actual sealed clause text, its authored sound/partial/wrong status, the sound model clause for comparison, and the ending path recorded by the reducer. Teacher note per §6b.
 
 Episode entry: status "available"; startSceneId `ep4-opening-court`; description "No one can petition — so the court appoints its own instrument to draft the entry that ends the record."; learningGoal "Build the Concordat of Worms from the record's own findings: a settlement that divides the bishop's office along its true seam."
 

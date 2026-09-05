@@ -23,6 +23,18 @@ export default function CourtHeader({
   onEpisodeSelect,
   onReset
 }: Props) {
+  const resetGame = () => {
+    if (
+      !window.confirm(
+        "Reset this game? This will permanently remove ALL saved progress from this browser, including completed episodes. Cancel to keep your case."
+      )
+    ) {
+      return;
+    }
+
+    onReset();
+  };
+
   return (
     <header className="court-header">
       <div className="case-heading">
@@ -37,7 +49,7 @@ export default function CourtHeader({
         <button type="button" className="ghost-button" onClick={onEpisodeSelect}>
           Episodes
         </button>
-        <button type="button" className="danger-button" onClick={onReset}>
+        <button type="button" className="danger-button" onClick={resetGame}>
           Reset
         </button>
       </nav>

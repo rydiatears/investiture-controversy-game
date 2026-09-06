@@ -33,7 +33,8 @@ export default function CharacterSprite({ characterId, frameId, position = "cent
       style={{
         backgroundImage: `url(${frame.path ?? sprite.path})`,
         backgroundSize: `${sprite.columns * 100}% ${sprite.rows * 100}%`,
-        backgroundPosition: `${x} ${y}`
+        backgroundPosition: `${x} ${y}`,
+        aspectRatio: `${sprite.frameWidth} / ${sprite.frameHeight}`
       }}
     />
   );

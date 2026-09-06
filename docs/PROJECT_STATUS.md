@@ -52,10 +52,14 @@ rationale lives in `docs/episode1_revision_spec.md`; GUI diagnosis history in
 7. **Testimony is sequential** — statements unlock in authored order. Future
    free-order testimony would need a new per-scene flag; do not remove the
    guard.
-8. **Hotspot geometry:** the hotspot layer sits ABOVE the investigation topbar
-   (z-index 4) with `pointer-events: none` on the layer and `auto` on
-   hotspots. Hotspot rects must not overlap the Call Court button or exits —
-   check with hit-testing when adding rects near the top or edges.
+8. **Hotspot geometry:** the hotspot layer uses z-index 4 with
+   `pointer-events: none` on the layer and `auto` on hotspots. The
+   investigation topbar is above it globally (z-index 5) so court controls
+   remain clickable at every width; character hotspots have priority within
+   the layer, and exits remain accessible. Narrow mobile investigation scenes
+   place the measured picture stage below the header. Hotspot rects must not
+   overlap exits — check with hit-testing when adding rects near the top or
+   edges.
 9. **NPC hotspot rects must be scene-square AND bottom-anchored:**
    `heightPct = widthPct × 16/9` (scene frames are 16:9 and the sprite fills
    the rect, so any other shape distorts it) and `yPct = 100 − heightPct`
@@ -109,6 +113,25 @@ rationale lives in `docs/episode1_revision_spec.md`; GUI diagnosis history in
 
 ## Verification state (2026-09-05)
 
+- Character layout invariants: dialogue portraits occupy a dedicated flow row
+  above their panel; sprite elements honor each registered frame's aspect
+  ratio; investigation NPCs remain bottom-anchored and painting-relative
+  cover-fit coordinates are measured against the live object position. On
+  narrow screens, the great hall and courtyard use a centered crop that keeps
+  Matilda and Hugh visible, while frame-space NPCs scale above a dedicated
+  navigation band and the mobile investigation header sits above hotspots.
+- Root character-layout verification passed: all 23 dialogue scenes' longest
+  lines at 320/390/1024/1440px (92 checks) kept portraits fully visible; all 10
+  investigation rooms kept court and exit controls clickable at
+  320/390/760/768/1024/1181/1440px (1,386 hit points); and five NPC face
+  conversation targets passed at five widths, including Canon at 760px.
+- All five phone NPC interviews returned to the correct rooms. Six testimonies
+  at four widths passed centering and overflow checks (24 checks). Matilda and
+  Hugh framing stayed aligned across wide-phone-wide resizing, desktop Matilda
+  seating remained visually preserved, and phone Enter Testimony reached a
+  centered court transition.
+- Root `npm test`, `npm run build`, and `git diff --check` passed. Family
+  playtest for Episodes 3 and 4 remains pending.
 - Final combined-tree checks passed: `npm test` and `npm run build`.
 - Browser verification passed: Reset/New Game confirmation and cancellation; resume at the exact final ruling; completed Review Case; per-episode Fresh Replay isolation; completed hearing press and in-progress testimony line surviving Open Deck and reload.
 - Settlement verification passed: all 81 clause combinations scored and reached summary; all seven ending summaries render the actual final path, four sealed clauses, and penalty.

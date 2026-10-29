@@ -73,6 +73,8 @@ export type CharacterPlacement = {
 export type InvestigationHotspot = {
   id: string;
   label: string;
+  // Percentages of the background PAINTING (1672×941), not of the live
+  // frame, so the hotspot stays on its object at every crop and width.
   rect: {
     xPct: number;
     yPct: number;
@@ -83,20 +85,13 @@ export type InvestigationHotspot = {
   sourceDocumentId?: string;
   dialogueSceneId?: string;
   characterId?: string;
-  // Standard hotspot rects use live frame percentages. Use painting
-  // percentages for characters that must keep their authored proportions
-  // and position when object-fit: cover crops a narrower scene frame.
-  rectCoordinateSpace?: "frame" | "painting";
   // Region of the background re-drawn ABOVE the NPC sprite, so painted
   // furniture can occlude a seated character's lower edge. Background
   // copied over background is invisible except where it overlaps the
   // sprite, so only the top edge needs precision; generous sides and
   // bottom are harmless. Presence of this field is the sanctioned
-  // exception to the bottom-anchored NPC rect rule, AND it switches
-  // this hotspot's `rect` and `occluderRect` to PAINTING percentages
-  // (of the background image), converted to frame coordinates at
-  // render time so the figure stays glued to the painted furniture at
-  // every window size.
+  // exception to the bottom-anchored NPC rect rule. Like `rect`, it is
+  // in PAINTING percentages of the background image.
   occluderRect?: {
     xPct: number;
     yPct: number;

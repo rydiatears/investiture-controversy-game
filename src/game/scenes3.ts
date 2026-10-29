@@ -130,7 +130,7 @@ export const episodeThreeScenes: Scene[] = [
       {
         id: "ep3-hotspot-courier-satchel",
         label: "A courier's satchel by the gate",
-        rect: { xPct: 22, yPct: 63, widthPct: 11, heightPct: 20 },
+        rect: { xPct: 25.84, yPct: 63, widthPct: 9.49, heightPct: 20 },
         evidenceId: "ep3-ev-excommunication",
         description: "A weather-stained satchel — the document that put a king outside this gate.",
         collectFeedback:
@@ -139,7 +139,7 @@ export const episodeThreeScenes: Scene[] = [
       {
         id: "ep3-hotspot-petition-case",
         label: "The petition case",
-        rect: { xPct: 8, yPct: 60, widthPct: 12, heightPct: 13 },
+        rect: { xPct: 13.76, yPct: 60, widthPct: 10.35, heightPct: 13 },
         evidenceId: "ep3-ev-chronicle",
         description: "A fine document case, ribboned — the account attached to the papal petition.",
         collectFeedback:
@@ -148,7 +148,7 @@ export const episodeThreeScenes: Scene[] = [
       {
         id: "ep3-hotspot-threshold-stone",
         label: "The threshold stone",
-        rect: { xPct: 50, yPct: 74, widthPct: 26, heightPct: 13 },
+        rect: { xPct: 50, yPct: 74, widthPct: 22.43, heightPct: 13 },
         description:
           "The stone before the gate, dished by centuries of feet. For three days in January, the most powerful man in Europe stood on it and could not make it move.",
         collectFeedback: ""
@@ -156,7 +156,7 @@ export const episodeThreeScenes: Scene[] = [
       {
         id: "ep3-hotspot-arrow-loops",
         label: "The arrow loops",
-        rect: { xPct: 44, yPct: 33, widthPct: 8, heightPct: 20 },
+        rect: { xPct: 44.82, yPct: 33, widthPct: 6.9, heightPct: 20 },
         description:
           "Narrow eyes in the wall, watching the approach. Canossa was chosen for this. The pope did not climb a mountain for the view — he climbed it because assemblies were gathering in Germany and the roads were no longer safe for the man invited to judge them.",
         collectFeedback: ""
@@ -164,7 +164,7 @@ export const episodeThreeScenes: Scene[] = [
       {
         id: "ep3-hotspot-brazier",
         label: "The guards' brazier",
-        rect: { xPct: 82, yPct: 63, widthPct: 14, heightPct: 22 },
+        rect: { xPct: 77.61, yPct: 63, widthPct: 12.08, heightPct: 22 },
         description:
           "Cold ash now. The garrison kept a fire through those January nights. Down the wall, close enough to smell the smoke, a king kept nothing.",
         collectFeedback: ""
@@ -172,7 +172,7 @@ export const episodeThreeScenes: Scene[] = [
       {
         id: "ep3-hotspot-triple-wall",
         label: "The triple wall",
-        rect: { xPct: 8, yPct: 10, widthPct: 32, heightPct: 22 },
+        rect: { xPct: 13.76, yPct: 10, widthPct: 27.61, heightPct: 22 },
         description:
           "Three rings of wall, one inside the next — contemporaries called Canossa impregnable. Worth remembering: the gate everyone argues about was the outermost of three. However far the king got, there was always another gate.",
         collectFeedback: ""
@@ -209,7 +209,7 @@ export const episodeThreeScenes: Scene[] = [
       {
         id: "ep3-hotspot-correspondence-table",
         label: "The correspondence table",
-        rect: { xPct: 62, yPct: 55, widthPct: 20, heightPct: 14 },
+        rect: { xPct: 60.35, yPct: 55, widthPct: 17.26, heightPct: 14 },
         evidenceId: "ep3-ev-resolution",
         description: "Sorted document bundles — the countess corresponded with everyone.",
         collectFeedback:
@@ -218,7 +218,7 @@ export const episodeThreeScenes: Scene[] = [
       {
         id: "ep3-hotspot-maps",
         label: "The countess's maps",
-        rect: { xPct: 16, yPct: 48, widthPct: 30, heightPct: 18 },
+        rect: { xPct: 20.66, yPct: 48, widthPct: 25.89, heightPct: 18 },
         description:
           "Roads, passes, fords — northern Italy drawn as a thing to be held. The pope needed her castle. The king needed her road. Whoever tells you this story has no third power in it has not read her maps.",
         collectFeedback: ""
@@ -226,7 +226,7 @@ export const episodeThreeScenes: Scene[] = [
       {
         id: "ep3-hotspot-signet",
         label: "Her signet",
-        rect: { xPct: 76, yPct: 72, widthPct: 16, heightPct: 15 },
+        rect: { xPct: 72.43, yPct: 72, widthPct: 13.81, heightPct: 15 },
         description:
           "Matilda's seal, and her formula beneath it: Matilda, by the grace of God, if she is anything. Emperors signed with more confidence and held less ground.",
         collectFeedback: ""
@@ -234,7 +234,7 @@ export const episodeThreeScenes: Scene[] = [
       {
         id: "ep3-hotspot-hearth",
         label: "The hearth",
-        rect: { xPct: 0, yPct: 28, widthPct: 20, heightPct: 32 },
+        rect: { xPct: 6.86, yPct: 28, widthPct: 17.26, heightPct: 32 },
         description:
           "Large enough to roast an ox and warm enough to thaw a January. The kneeling happened in the snow. Whatever talking there was happened in here.",
         collectFeedback: ""
@@ -242,7 +242,7 @@ export const episodeThreeScenes: Scene[] = [
       {
         id: "ep3-hotspot-correspondence-chest",
         label: "The correspondence chest",
-        rect: { xPct: 73, yPct: 28, widthPct: 15, heightPct: 26 },
+        rect: { xPct: 69.85, yPct: 28, widthPct: 12.94, heightPct: 26 },
         description:
           "Letter-boxes for Rome, for the German princes, for Cluny. The countess wrote to everyone in this quarrel, and everyone wrote back. Neutrality was never among her assets.",
         collectFeedback: ""
@@ -251,13 +251,12 @@ export const episodeThreeScenes: Scene[] = [
         id: "ep3-hotspot-matilda",
         label: "Countess Matilda",
         // Seated in the high-backed chair behind the map table: the rect
-        // stays scene-square but is NOT bottom-anchored; the occluder
+        // stays pixel-square but is NOT bottom-anchored; the occluder
         // redraws the table over her sprite so its lower cut edge hides
         // behind the painted table (the sanctioned exception to the
-        // bottom-anchor rule). Because occluderRect is present, BOTH
-        // rects are in PAINTING percentages (chair center x 33.5, table
-        // far edge y ~55), not frame percentages. Declared LAST so the
-        // person wins clicks over any furniture her rect overlaps.
+        // bottom-anchor rule). Chair center x 33.5, table far edge y ~55.
+        // Declared LAST so the person wins clicks over any furniture her
+        // rect overlaps.
         rect: { xPct: 27.2, yPct: 39.5, widthPct: 12.5, heightPct: 22.2 },
         occluderRect: { xPct: 20, yPct: 55, widthPct: 36, heightPct: 40 },
         characterId: "countess_matilda",
@@ -354,7 +353,7 @@ export const episodeThreeScenes: Scene[] = [
       {
         id: "ep3-hotspot-writing-desk",
         label: "A writing desk by the chapel",
-        rect: { xPct: 77, yPct: 60, widthPct: 15, heightPct: 16 },
+        rect: { xPct: 73.3, yPct: 60, widthPct: 12.94, heightPct: 16 },
         evidenceId: "ep3-ev-gregory-letter",
         description: "Drafting materials under a lean-to — a letter took shape here in the days after.",
         collectFeedback:
@@ -363,7 +362,7 @@ export const episodeThreeScenes: Scene[] = [
       {
         id: "ep3-hotspot-dispatch",
         label: "A rider's dispatch, filed late",
-        rect: { xPct: 84, yPct: 49, widthPct: 10, heightPct: 13 },
+        rect: { xPct: 79.34, yPct: 49, widthPct: 8.63, heightPct: 13 },
         evidenceId: "ep3-ev-rudolf",
         description: "A road-worn dispatch that reached the pope's party as it prepared to leave. Dated March.",
         collectFeedback:
@@ -372,7 +371,7 @@ export const episodeThreeScenes: Scene[] = [
       {
         id: "ep3-hotspot-chapel-door",
         label: "The chapel door",
-        rect: { xPct: 52, yPct: 54, widthPct: 8, heightPct: 14 },
+        rect: { xPct: 51.73, yPct: 54, widthPct: 6.9, heightPct: 14 },
         description:
           "Small, plain, and the destination of the whole affair. Whatever was negotiated elsewhere, what happened past this door was a sacrament — and every witness, friendly or hostile, agrees it was performed.",
         collectFeedback: ""
@@ -380,7 +379,7 @@ export const episodeThreeScenes: Scene[] = [
       {
         id: "ep3-hotspot-swept-ground",
         label: "The swept ground",
-        rect: { xPct: 24, yPct: 70, widthPct: 14, heightPct: 12 },
+        rect: { xPct: 27.57, yPct: 70, widthPct: 12.08, heightPct: 12 },
         description:
           "A patch of courtyard kept clear of snow. Someone knelt here long enough that the garrison began sweeping it. Pity is a habit; it starts small.",
         collectFeedback: ""
@@ -388,7 +387,7 @@ export const episodeThreeScenes: Scene[] = [
       {
         id: "ep3-hotspot-traveling-altar",
         label: "The traveling altar",
-        rect: { xPct: 11, yPct: 59, widthPct: 11, heightPct: 22 },
+        rect: { xPct: 16.35, yPct: 59, widthPct: 9.49, heightPct: 22 },
         description:
           "The pope's portable altar, packed for a journey he never finished. He was bound for Augsburg, to sit in judgment on a king in Germany. The king arrived first, and the journey became unnecessary.",
         collectFeedback: ""
@@ -396,7 +395,7 @@ export const episodeThreeScenes: Scene[] = [
       {
         id: "ep3-hotspot-mule",
         label: "The mule",
-        rect: { xPct: 44, yPct: 56, widthPct: 10, heightPct: 17 },
+        rect: { xPct: 44.82, yPct: 56, widthPct: 8.63, heightPct: 17 },
         description:
           "Abbot Hugh's mule, patient in the cold. Cluny's abbot crossed the Alps in winter in his early fifties, because his godson and his friend were about to destroy each other. Some journeys in this story were undoubtedly made for love.",
         collectFeedback: ""
@@ -404,10 +403,8 @@ export const episodeThreeScenes: Scene[] = [
       {
         id: "ep3-hotspot-hugh",
         label: "Abbot Hugh of Cluny",
-        // Painting-relative, scene-square, and bottom-anchored so Hugh keeps
-        // his proportions when the evidence deck narrows the live frame.
-        // Declared LAST so the person wins clicks over anything he overlaps.
-        rectCoordinateSpace: "painting",
+        // Pixel-square and bottom-anchored. Declared LAST so the person
+        // wins clicks over anything he overlaps.
         rect: { xPct: 56, yPct: 63, widthPct: 21, heightPct: 37 },
         characterId: "abbot_hugh",
         dialogueSceneId: "ep3-hugh-interview",

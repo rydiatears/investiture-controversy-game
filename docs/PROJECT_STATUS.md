@@ -56,34 +56,32 @@ rationale lives in `docs/episode1_revision_spec.md`; GUI diagnosis history in
    `pointer-events: none` on the layer and `auto` on hotspots. The
    investigation topbar is above it globally (z-index 5) so court controls
    remain clickable at every width; character hotspots have priority within
-   the layer, and exits remain accessible. Narrow mobile investigation scenes
-   place the measured picture stage below the header. Hotspot rects must not
-   overlap exits — check with hit-testing when adding rects near the top or
-   edges.
-9. **NPC hotspot rects must be scene-square AND bottom-anchored:**
-   `heightPct = widthPct × 16/9` (scene frames are 16:9 and the sprite fills
-   the rect, so any other shape distorts it) and `yPct = 100 − heightPct`
-   (waist-up busts must stand at the frame bottom so their cut edge hides
-   below the frame, as in dialogue scenes). Learned from Canon rendering
-   flattened, then floating, in the archive.
-   **Rendering note:** the stage frame is usually NOT 16:9 (its width is
-   capped by the layout), so a percentage height would stretch the sprite.
-   InvestigationSceneView therefore anchors the rect's BOTTOM edge and
-   derives the visual height from the sprite cell's true aspect
-   (`aspect-ratio` CSS); the authored `heightPct` still defines the click
-   region. Keep authoring rects by the 16/9 rule.
+   the layer, and exits remain accessible. Above 1180px the topbar and exits
+   overlay the painting; at ≤1180px the topbar, the full painting (at its
+   own aspect; a pan strip on phones) and then the exits and feedback note
+   stack in flow, so nothing overlays the painting there. On desktop,
+   hotspot rects must not overlap the topbar or exits — check with
+   hit-testing when adding rects near the top or edges.
+9. **All hotspot rects are in PAINTING percentages** of the background
+   image (every background is 1672×941), never frame percentages.
+   InvestigationSceneView measures the live cover fit and converts each
+   rect to canvas coordinates, so hotspots stay on their painted objects at
+   every width. On phones (≤760px) the canvas takes the painting's own
+   aspect inside a horizontal pan strip, so nothing is cropped; exits and
+   the feedback note sit below the strip. To place a new hotspot, measure
+   it on the painting image itself. (Converted from frame space in one
+   mechanical pass on 2026-10-29, calibrated to the 1440×900 layout.)
+   **NPC rects must be pixel-square AND bottom-anchored:**
+   `heightPct = widthPct × 1672/941` (sprite cells are square and the
+   sprite fills the rect exactly, so any other shape distorts it) and
+   `yPct = 100 − heightPct` (waist-up busts must stand at the painting's
+   bottom so their cut edge hides below the frame, as in dialogue scenes).
+   Learned from Canon rendering flattened, then floating, in the archive.
    **Sanctioned exception — seated NPCs via `occluderRect`:** a hotspot
    with `occluderRect` redraws that region of the background ABOVE the
    sprite, so painted furniture hides the bust's cut edge (Matilda seated
-   at her map table in the great hall). For these hotspots BOTH rects are
-   authored in PAINTING percentages of the background image and converted
-   to frame coordinates at render time (InvestigationSceneView measures
-   the cover-crop), so the figure stays glued to the furniture at every
-    window size. The rect must still be scene-square.
-    **Responsive standing NPC exception:** set `rectCoordinateSpace: "painting"`
-    when a character must retain painting-relative proportions and placement
-    in a live frame narrowed by the evidence deck. This uses the same cover-fit
-    conversion without adding an occluder; Episode 3's Abbot Hugh is the model.
+   at her map table in the great hall). Both rects are in painting
+   percentages; the rect must still be pixel-square.
 10. **Reader frames:** the desktop source reader uses a painted fixed-aspect
    frame (all three current frame images are 1672×941) with edge-to-edge
    background, and `textSafeArea` percentages map 1:1 onto that artwork. At

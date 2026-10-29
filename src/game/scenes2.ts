@@ -120,7 +120,7 @@ export const episodeTwoScenes: Scene[] = [
       {
         id: "ep2-hotspot-proclamation",
         label: "A Proclamation, Splendidly Sealed",
-        rect: { xPct: 61, yPct: 25, widthPct: 17, heightPct: 36 },
+        rect: { xPct: 59.49, yPct: 25, widthPct: 14.67, heightPct: 36 },
         evidenceId: "ep2-ev-proclamation",
         description: "The assembly's public declaration of its own good faith.",
         collectFeedback:
@@ -129,7 +129,7 @@ export const episodeTwoScenes: Scene[] = [
       {
         id: "ep2-hotspot-oath-file",
         label: "A Filed Oath",
-        rect: { xPct: 84, yPct: 33, widthPct: 12, heightPct: 17 },
+        rect: { xPct: 79.34, yPct: 33, widthPct: 10.35, heightPct: 17 },
         evidenceId: "ep2-ev-oath",
         description: "A plain sworn parchment, pulled from the court's own files.",
         collectFeedback:
@@ -138,7 +138,7 @@ export const episodeTwoScenes: Scene[] = [
       {
         id: "ep2-hotspot-petition-ledger",
         label: "The petition ledger",
-        rect: { xPct: 4, yPct: 36, widthPct: 21, heightPct: 30 },
+        rect: { xPct: 10.31, yPct: 36, widthPct: 18.12, heightPct: 30 },
         description:
           "Petitions entered by season. Most ask the court to remember something. The king's is the only one this year that instructs it to.",
         collectFeedback: ""
@@ -146,7 +146,7 @@ export const episodeTwoScenes: Scene[] = [
       {
         id: "ep2-hotspot-seal-press",
         label: "The seal press",
-        rect: { xPct: 32, yPct: 32, widthPct: 14, heightPct: 28 },
+        rect: { xPct: 34.47, yPct: 32, widthPct: 12.08, heightPct: 28 },
         description:
           "The court's seal, kept under lock. What it touches becomes the account every chronicle copies. The clerk cleans it daily and looks at no one while he does.",
         collectFeedback: ""
@@ -154,7 +154,7 @@ export const episodeTwoScenes: Scene[] = [
       {
         id: "ep2-hotspot-verdict-shelf",
         label: "Shelf of sealed verdicts",
-        rect: { xPct: 23, yPct: 13, widthPct: 24, heightPct: 17 },
+        rect: { xPct: 26.7, yPct: 13, widthPct: 20.71, heightPct: 17 },
         description:
           "Rows of closed cases, each ribboned shut. Somewhere in every one, someone's half-truth died asking questions. The bishop's case from last season sits third from the left.",
         collectFeedback: ""
@@ -162,7 +162,7 @@ export const episodeTwoScenes: Scene[] = [
       {
         id: "ep2-hotspot-clerks-placard",
         label: "The clerk's placard",
-        rect: { xPct: 50, yPct: 21, widthPct: 10, heightPct: 26 },
+        rect: { xPct: 50, yPct: 21, widthPct: 8.63, heightPct: 26 },
         description:
           "Rules of the records office, posted: no document leaves; no seal without a ruling; read before you argue. The third rule is underlined twice, in a tired hand.",
         collectFeedback: ""
@@ -199,10 +199,11 @@ export const episodeTwoScenes: Scene[] = [
       {
         id: "ep2-hotspot-canon",
         label: "Magister Canon",
-        // NPC rects must be scene-square (heightPct = widthPct * 16/9) so the
-        // sprite keeps its proportions, and bottom-anchored (yPct = 100 -
-        // heightPct) so the waist-up bust's cut edge hides below the frame.
-        rect: { xPct: 28, yPct: 52, widthPct: 27, heightPct: 48 },
+        // NPC rects must be pixel-square in the painting (heightPct =
+        // widthPct * 1672/941) so the sprite keeps its proportions, and
+        // bottom-anchored (yPct = 100 - heightPct) so the waist-up bust's
+        // cut edge hides below the frame.
+        rect: { xPct: 31.02, yPct: 58.61, widthPct: 23.3, heightPct: 41.39 },
         characterId: "magister_canon",
         dialogueSceneId: "ep2-canon-interview",
         description: "The court's papal-law scholar, at work among his shelves.",
@@ -211,7 +212,7 @@ export const episodeTwoScenes: Scene[] = [
       {
         id: "ep2-hotspot-registry-codex",
         label: "Codex on the reading stand",
-        rect: { xPct: 69, yPct: 30, widthPct: 17, heightPct: 33 },
+        rect: { xPct: 66.39, yPct: 30, widthPct: 14.67, heightPct: 33 },
         evidenceId: "ep2-ev-codex",
         description: "Numbered claims copied from the pope's own registry.",
         collectFeedback:
@@ -220,7 +221,7 @@ export const episodeTwoScenes: Scene[] = [
       {
         id: "ep2-hotspot-decree-copy",
         label: "A copy of the excommunication decree",
-        rect: { xPct: 86, yPct: 14, widthPct: 10, heightPct: 22 },
+        rect: { xPct: 81.06, yPct: 14, widthPct: 8.63, heightPct: 22 },
         description:
           "A copy of the pope's answer to the king's letter: excommunication, and the king's subjects loosed from their oaths. Dated February 1076 — the month after Worms. Whatever else is argued in this case, the order of events is not: the king wrote first.",
         collectFeedback: ""
@@ -228,7 +229,7 @@ export const episodeTwoScenes: Scene[] = [
       {
         id: "ep2-hotspot-synod-shelf",
         label: "The synod shelf",
-        rect: { xPct: 16, yPct: 29, widthPct: 12, heightPct: 14 },
+        rect: { xPct: 20.66, yPct: 29, widthPct: 10.35, heightPct: 14 },
         description:
           "Synod records by year: 1049, 1059, 1074, 1075. The reform did not arrive; it accumulated. Dust on none of them — someone consults these often.",
         collectFeedback: ""
@@ -236,7 +237,7 @@ export const episodeTwoScenes: Scene[] = [
       {
         id: "ep2-hotspot-pamphlet",
         label: "A pamphlet against simony",
-        rect: { xPct: 36, yPct: 47, widthPct: 13, heightPct: 12 },
+        rect: { xPct: 37.92, yPct: 47, widthPct: 11.22, heightPct: 12 },
         description:
           "A tract against the buying of holy office. Anonymous, savage, and older than the present pope's reign. Whoever wrote it was angry a generation early.",
         collectFeedback: ""
@@ -244,7 +245,7 @@ export const episodeTwoScenes: Scene[] = [
       {
         id: "ep2-hotspot-chained-shelf",
         label: "The chained shelf",
-        rect: { xPct: 2, yPct: 7, widthPct: 12, heightPct: 24 },
+        rect: { xPct: 8.58, yPct: 7, widthPct: 10.35, heightPct: 24 },
         description:
           "The rarest volumes, chained to the wood. Knowledge in this age is guarded like treasure because it is copied like treasure — by hand, at cost, and slowly.",
         collectFeedback: ""
@@ -332,7 +333,7 @@ export const episodeTwoScenes: Scene[] = [
       {
         id: "ep2-hotspot-subscription-table",
         label: "The subscription table",
-        rect: { xPct: 45, yPct: 50, widthPct: 30, heightPct: 20 },
+        rect: { xPct: 45.69, yPct: 50, widthPct: 25.89, heightPct: 20 },
         evidenceId: "ep2-ev-roll",
         description: "The signed renunciation from the assembly, with the clerk's annotations.",
         collectFeedback:
@@ -341,7 +342,7 @@ export const episodeTwoScenes: Scene[] = [
       {
         id: "ep2-hotspot-dispatch-chest",
         label: "The dispatch chest",
-        rect: { xPct: 78, yPct: 58, widthPct: 17, heightPct: 24 },
+        rect: { xPct: 74.16, yPct: 58, widthPct: 14.67, heightPct: 24 },
         evidenceId: "ep2-ev-letter",
         description: "The king's letter, sealed for the road to Rome.",
         collectFeedback:
@@ -350,7 +351,7 @@ export const episodeTwoScenes: Scene[] = [
       {
         id: "ep2-hotspot-empty-dais",
         label: "The empty dais",
-        rect: { xPct: 25, yPct: 28, widthPct: 21, heightPct: 19 },
+        rect: { xPct: 28.43, yPct: 28, widthPct: 18.12, heightPct: 19 },
         description:
           "The king's seat at the assembly, empty now. From here he watched twenty-six bishops sign. Witnesses disagree on whether he needed to say anything at all.",
         collectFeedback: ""
@@ -358,7 +359,7 @@ export const episodeTwoScenes: Scene[] = [
       {
         id: "ep2-hotspot-scribes-bench",
         label: "The scribe's bench",
-        rect: { xPct: 2, yPct: 44, widthPct: 19, heightPct: 20 },
+        rect: { xPct: 8.58, yPct: 44, widthPct: 16.39, heightPct: 20 },
         description:
           "Discarded drafts of the renunciation, crossed through. In one, the phrase false monk is inserted above the line, in a different ink. Someone sharpened this document before it went out.",
         collectFeedback: ""
@@ -366,7 +367,7 @@ export const episodeTwoScenes: Scene[] = [
       {
         id: "ep2-hotspot-banners",
         label: "The banners",
-        rect: { xPct: 26, yPct: 2, widthPct: 17, heightPct: 24 },
+        rect: { xPct: 29.29, yPct: 2, widthPct: 14.67, heightPct: 24 },
         description:
           "Imperial banners, one for each duchy. Saxony's hangs slightly apart from the rest. In 1076 that gap is not decoration; the Saxons and the king are barely at peace.",
         collectFeedback: ""
@@ -374,7 +375,7 @@ export const episodeTwoScenes: Scene[] = [
       {
         id: "ep2-hotspot-abandoned-seat",
         label: "An abandoned seat",
-        rect: { xPct: 87, yPct: 40, widthPct: 12, heightPct: 13 },
+        rect: { xPct: 81.93, yPct: 40, widthPct: 10.35, heightPct: 13 },
         description:
           "One bishop's place, left in haste — a cushion, a cloak, and no signature on the roll for this seat. Not every churchman at Worms signed. The record rarely mentions the ones who slipped out.",
         collectFeedback: ""

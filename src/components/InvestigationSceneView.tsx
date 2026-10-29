@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import CharacterSprite from "./CharacterSprite";
 import FeedbackExchange from "./FeedbackExchange";
-import { getBackgroundAsset, getCharacterSpriteAsset } from "../game/assets";
+import { getBackgroundAsset } from "../game/assets";
 import { getEvidence } from "../game/evidence";
 import type { GameAction } from "../game/state";
 import type { GameState, InvestigationScene } from "../game/types";
@@ -14,11 +14,11 @@ type Props = {
 
 type Rect = { xPct: number; yPct: number; widthPct: number; heightPct: number };
 
-// The background fills the frame with object-fit: cover, so frame
-// percentages drift against the painting as the frame's aspect changes.
-// Chunky hotspot rects tolerate that; precisely placed characters do not.
-// Hotspots explicitly using painting coordinates, plus every hotspot with
-// an occluderRect, are converted to frame percentages from the live cover fit.
+// Every hotspot rect is authored in percentages of the background painting.
+// The canvas shows the painting with object-fit: cover, so rects are
+// converted to canvas percentages from the live cover fit and stay on their
+// painted objects at every width. On phones the canvas takes the painting's
+// own aspect inside a horizontal pan strip, so nothing is cropped at all.
 type CoverFit = { scale: number; offX: number; offY: number; cw: number; ch: number; nw: number; nh: number };
 
 const toFrameRect = (rect: Rect, fit: CoverFit): Rect => ({
@@ -33,9 +33,11 @@ export default function InvestigationSceneView({ scene, state, dispatch }: Props
   const unlocked = state.unlockedEvidenceIdsByEpisode[scene.episodeId] ?? [];
   const allCollected = scene.requiredEvidenceIds.every((evidenceId) => unlocked.includes(evidenceId));
 
+  const panRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
   const [coverFit, setCoverFit] = useState<CoverFit | null>(null);
+  const centeredSceneIdRef = useRef<string | null>(null);
 
   useLayoutEffect(() => {
     const frame = frameRef.current;
@@ -75,11 +77,17 @@ export default function InvestigationSceneView({ scene, state, dispatch }: Props
     };
   }, [background.path]);
 
-  const usesPaintingCoordinates = (hotspot: InvestigationScene["hotspots"][number]) =>
-    hotspot.rectCoordinateSpace === "painting" || Boolean(hotspot.occluderRect);
-
-  const hotspotFrameRect = (hotspot: InvestigationScene["hotspots"][number]): Rect =>
-    usesPaintingCoordinates(hotspot) && coverFit ? toFrameRect(hotspot.rect, coverFit) : hotspot.rect;
+  // When the pan strip is scrollable (phones), open each room centered on
+  // its first character, or on the middle of the painting if it has none.
+  useLayoutEffect(() => {
+    const pan = panRef.current;
+    if (!pan || !coverFit || centeredSceneIdRef.current === scene.id) return;
+    centeredSceneIdRef.current = scene.id;
+    if (pan.scrollWidth <= pan.clientWidth) return;
+    const person = scene.hotspots.find((hotspot) => hotspot.characterId);
+    const focusPct = person ? person.rect.xPct + person.rect.widthPct / 2 : 50;
+    pan.scrollLeft = (focusPct / 100) * pan.scrollWidth - pan.clientWidth / 2;
+  }, [coverFit, scene.id, scene.hotspots]);
 
   return (
     <section className="scene-frame investigation-scene" data-background-id={background.id}>
@@ -94,137 +102,126 @@ export default function InvestigationSceneView({ scene, state, dispatch }: Props
         </button>
       </div>
 
-      <div ref={frameRef} className="investigation-picture">
-        <img
-          ref={imageRef}
-          className="scene-background-image"
-          src={background.path}
-          alt=""
-          aria-hidden="true"
-          draggable={false}
-        />
+      <div ref={panRef} className="investigation-picture">
+        <div ref={frameRef} className="investigation-canvas">
+          <img
+            ref={imageRef}
+            className="scene-background-image"
+            src={background.path}
+            alt=""
+            aria-hidden="true"
+            draggable={false}
+          />
 
-        {scene.hotspots
-          .filter((hotspot) => hotspot.characterId && (!usesPaintingCoordinates(hotspot) || coverFit))
-          .map((hotspot) => {
-            const rect = hotspotFrameRect(hotspot);
-            const sprite = getCharacterSpriteAsset(hotspot.characterId as string);
-            // Frame-space NPC rects use the h = w × 16/9 authoring rule, but
-            // the stage frame is usually NOT 16:9 (its width is capped), so a
-            // percentage height stretches the sprite by whatever the frame's
-            // aspect differs from 16:9. Anchor the rect's bottom edge and let
-            // the visual height follow the sprite cell's true aspect instead.
-            // Painting-space rects (occluder hotspots) are already pixel-square
-            // after conversion and keep their exact box.
-            const style = usesPaintingCoordinates(hotspot)
-              ? {
-                  left: `${rect.xPct}%`,
-                  top: `${rect.yPct}%`,
-                  width: `${rect.widthPct}%`,
-                  height: `${rect.heightPct}%`
-                }
-              : {
-                  left: `${rect.xPct}%`,
-                  bottom: `${100 - rect.yPct - rect.heightPct}%`,
-                  width: `${rect.widthPct}%`,
-                  aspectRatio: `${sprite?.frameWidth ?? 1} / ${sprite?.frameHeight ?? 1}`
-                };
-            return (
-              <div
-                key={`npc-${hotspot.id}`}
-                className={`investigation-npc ${usesPaintingCoordinates(hotspot) ? "painting-space" : "frame-space"}`}
-                aria-hidden="true"
-                style={style}
-              >
-                <CharacterSprite characterId={hotspot.characterId as string} />
-              </div>
-            );
-          })}
+          {coverFit
+            ? scene.hotspots
+                .filter((hotspot) => hotspot.characterId)
+                .map((hotspot) => {
+                  const rect = toFrameRect(hotspot.rect, coverFit);
+                  return (
+                    <div
+                      key={`npc-${hotspot.id}`}
+                      className="investigation-npc"
+                      aria-hidden="true"
+                      style={{
+                        left: `${rect.xPct}%`,
+                        top: `${rect.yPct}%`,
+                        width: `${rect.widthPct}%`,
+                        height: `${rect.heightPct}%`
+                      }}
+                    >
+                      <CharacterSprite characterId={hotspot.characterId as string} />
+                    </div>
+                  );
+                })
+            : null}
 
-        {coverFit
-          ? scene.hotspots
-              .filter((hotspot) => hotspot.occluderRect)
-              .map((hotspot) => {
-                const clip = toFrameRect(hotspot.occluderRect as Rect, coverFit);
+          {coverFit
+            ? scene.hotspots
+                .filter((hotspot) => hotspot.occluderRect)
+                .map((hotspot) => {
+                  const clip = toFrameRect(hotspot.occluderRect as Rect, coverFit);
+                  return (
+                    <div
+                      key={`occluder-${hotspot.id}`}
+                      className="npc-occluder"
+                      aria-hidden="true"
+                      style={{
+                        clipPath: `inset(${clip.yPct}% ${100 - clip.xPct - clip.widthPct}% ${
+                          100 - clip.yPct - clip.heightPct
+                        }% ${clip.xPct}%)`
+                      }}
+                    >
+                      <img className="scene-background-image" src={background.path} alt="" draggable={false} />
+                    </div>
+                  );
+                })
+            : null}
+
+          {coverFit ? (
+            <div className="hotspot-layer">
+              {scene.hotspots.map((hotspot) => {
+                const evidence = hotspot.evidenceId ? getEvidence(hotspot.evidenceId) : undefined;
+                const collected = Boolean(hotspot.evidenceId && unlocked.includes(hotspot.evidenceId));
+                const label = evidence?.title ?? hotspot.label;
+                const description = evidence?.shortDescription ?? hotspot.description;
+                const rect = toFrameRect(hotspot.rect, coverFit);
+
                 return (
-                  <div
-                    key={`occluder-${hotspot.id}`}
-                    className="npc-occluder"
-                    aria-hidden="true"
+                  <button
+                    type="button"
+                    key={hotspot.id}
+                    className={`hotspot ${collected ? "collected" : ""} ${hotspot.characterId ? "character-hotspot" : ""}`}
                     style={{
-                      clipPath: `inset(${clip.yPct}% ${100 - clip.xPct - clip.widthPct}% ${
-                        100 - clip.yPct - clip.heightPct
-                      }% ${clip.xPct}%)`
+                      left: `${rect.xPct}%`,
+                      top: `${rect.yPct}%`,
+                      width: `${rect.widthPct}%`,
+                      height: `${rect.heightPct}%`
                     }}
+                    aria-label={`${hotspot.label}. ${hotspot.description}`}
+                    onClick={() => dispatch({ type: "COLLECT_HOTSPOT", hotspotId: hotspot.id })}
                   >
-                    <img className="scene-background-image" src={background.path} alt="" draggable={false} />
-                  </div>
+                    <span>
+                      <strong>{collected ? `Collected: ${label}` : label}</strong>
+                      <small>{description}</small>
+                    </span>
+                  </button>
                 );
-              })
-          : null}
-
-        <div className="hotspot-layer">
-          {scene.hotspots.map((hotspot) => {
-            const evidence = hotspot.evidenceId ? getEvidence(hotspot.evidenceId) : undefined;
-            const collected = Boolean(hotspot.evidenceId && unlocked.includes(hotspot.evidenceId));
-            const label = evidence?.title ?? hotspot.label;
-            const description = evidence?.shortDescription ?? hotspot.description;
-            const rect = hotspotFrameRect(hotspot);
-
-            return (
-              <button
-                type="button"
-                key={hotspot.id}
-                className={`hotspot ${collected ? "collected" : ""} ${
-                  hotspot.characterId ? "character-hotspot" : ""
-                } ${hotspot.characterId && !usesPaintingCoordinates(hotspot) ? "frame-space" : ""}`}
-                style={{
-                  left: `${rect.xPct}%`,
-                  top: `${rect.yPct}%`,
-                  width: `${rect.widthPct}%`,
-                  height: `${rect.heightPct}%`
-                }}
-                aria-label={`${hotspot.label}. ${hotspot.description}`}
-                onClick={() => dispatch({ type: "COLLECT_HOTSPOT", hotspotId: hotspot.id })}
-              >
-                <span>
-                  <strong>{collected ? `Collected: ${label}` : label}</strong>
-                  <small>{description}</small>
-                </span>
-              </button>
-            );
-          })}
+              })}
+            </div>
+          ) : null}
         </div>
+      </div>
+      <p className="pan-hint">Swipe the picture sideways to search the whole room.</p>
 
-        {scene.exits?.length ? (
-          <div className="investigation-exits" aria-label="Investigation movement">
-            {scene.exits.map((exit) => (
-              <button
-                type="button"
-                key={exit.id}
-                className={`investigation-exit ${exit.position}`}
-                onClick={() => dispatch({ type: "GO_TO_SCENE", sceneId: exit.targetSceneId })}
-              >
-                {exit.label}
-              </button>
-            ))}
-          </div>
-        ) : null}
-
-        {state.lastFeedback || state.lastFeedbackLines?.length ? (
-          <div className="scene-feedback-dock">
+      {scene.exits?.length ? (
+        <div className="investigation-exits" aria-label="Investigation movement">
+          {scene.exits.map((exit) => (
             <button
               type="button"
-              className="feedback-dismiss"
-              aria-label="Dismiss note"
-              onClick={() => dispatch({ type: "CLEAR_FEEDBACK" })}
+              key={exit.id}
+              className={`investigation-exit ${exit.position}`}
+              onClick={() => dispatch({ type: "GO_TO_SCENE", sceneId: exit.targetSceneId })}
             >
-              ✕
+              {exit.label}
             </button>
-            <FeedbackExchange message={state.lastFeedback} lines={state.lastFeedbackLines} />
-          </div>
-        ) : null}
-      </div>
+          ))}
+        </div>
+      ) : null}
+
+      {state.lastFeedback || state.lastFeedbackLines?.length ? (
+        <div className="scene-feedback-dock">
+          <button
+            type="button"
+            className="feedback-dismiss"
+            aria-label="Dismiss note"
+            onClick={() => dispatch({ type: "CLEAR_FEEDBACK" })}
+          >
+            ✕
+          </button>
+          <FeedbackExchange message={state.lastFeedback} lines={state.lastFeedbackLines} />
+        </div>
+      ) : null}
     </section>
   );
 }

@@ -125,7 +125,7 @@ export const episodeFourScenes: Scene[] = [
       {
         id: "ep4-hotspot-extorted",
         label: "A charter under glass",
-        rect: { xPct: 62, yPct: 57, widthPct: 15, heightPct: 12 },
+        rect: { xPct: 60.35, yPct: 57, widthPct: 12.94, heightPct: 12 },
         evidenceId: "ep4-ev-extorted",
         description: "The imperial-maximal settlement of 1111 — and how it was obtained.",
         collectFeedback:
@@ -134,7 +134,7 @@ export const episodeFourScenes: Scene[] = [
       {
         id: "ep4-hotspot-exchange",
         label: "A withdrawn proposal, filed",
-        rect: { xPct: 25, yPct: 61, widthPct: 14, heightPct: 12 },
+        rect: { xPct: 28.43, yPct: 61, widthPct: 12.08, heightPct: 12 },
         evidenceId: "ep4-ev-exchange",
         description: "Paschal's radical exchange of 1111 — read aloud once, withdrawn before sunset.",
         collectFeedback:
@@ -143,7 +143,7 @@ export const episodeFourScenes: Scene[] = [
       {
         id: "ep4-hotspot-register",
         label: "The court's own register",
-        rect: { xPct: 40, yPct: 56, widthPct: 14, heightPct: 12 },
+        rect: { xPct: 41.37, yPct: 56, widthPct: 12.08, heightPct: 12 },
         evidenceId: "ep4-ev-record",
         description: "The sealed findings of three cases — the ground this draft must be built on.",
         collectFeedback:
@@ -152,7 +152,7 @@ export const episodeFourScenes: Scene[] = [
       {
         id: "ep4-hotspot-two-chairs",
         label: "Two chairs",
-        rect: { xPct: 17, yPct: 34, widthPct: 14, heightPct: 28 },
+        rect: { xPct: 21.53, yPct: 34, widthPct: 12.08, heightPct: 28 },
         description:
           "Two chairs at the head of the table, carved to exactly the same height. Someone measured. Fifty years of war, and the first thing the carpenters were told was that neither man may sit higher.",
         collectFeedback: ""
@@ -160,7 +160,7 @@ export const episodeFourScenes: Scene[] = [
       {
         id: "ep4-hotspot-long-table",
         label: "The long table",
-        rect: { xPct: 30, yPct: 74, widthPct: 40, heightPct: 14 },
+        rect: { xPct: 32.74, yPct: 74, widthPct: 34.51, heightPct: 14 },
         description:
           "Scarred oak, older than the quarrel. Treaties are drafted at tables like this because a table is the one piece of furniture where men face each other as equals and are still too far apart to reach.",
         collectFeedback: ""
@@ -168,7 +168,7 @@ export const episodeFourScenes: Scene[] = [
       {
         id: "ep4-hotspot-window",
         label: "The window over Worms",
-        rect: { xPct: 54, yPct: 4, widthPct: 12, heightPct: 32 },
+        rect: { xPct: 53.45, yPct: 4, widthPct: 10.35, heightPct: 32 },
         description:
           "The same city where twenty-six bishops signed a renunciation, fifty years ago. Worms keeps being where this quarrel does its paperwork. Cities get reputations the way men do.",
         collectFeedback: ""
@@ -176,7 +176,7 @@ export const episodeFourScenes: Scene[] = [
       {
         id: "ep4-hotspot-draft-chest",
         label: "A chest of drafts",
-        rect: { xPct: 30, yPct: 45, widthPct: 13, heightPct: 10 },
+        rect: { xPct: 32.74, yPct: 45, widthPct: 11.22, heightPct: 10 },
         description:
           "Half a century of attempted settlements, folded and filed. None of them is stupid. Every one of them is dead. Whatever killed each draft is the real syllabus of this room.",
         collectFeedback: ""
@@ -207,7 +207,7 @@ export const episodeFourScenes: Scene[] = [
       {
         id: "ep4-hotspot-benches",
         label: "The facing benches",
-        rect: { xPct: 3, yPct: 44, widthPct: 16, heightPct: 16 },
+        rect: { xPct: 9.45, yPct: 44, widthPct: 13.81, heightPct: 16 },
         description:
           "Two benches, set facing, close enough to talk and far enough to deny it. The counsel of both sides have waited here through every failed draft. The benches are the most experienced negotiators in the building.",
         collectFeedback: ""
@@ -215,7 +215,7 @@ export const episodeFourScenes: Scene[] = [
       {
         id: "ep4-hotspot-shared-fire",
         label: "The shared fire",
-        rect: { xPct: 37, yPct: 45, widthPct: 11, heightPct: 18 },
+        rect: { xPct: 38.78, yPct: 45, widthPct: 9.49, heightPct: 18 },
         description:
           "One hearth for both benches — the room is too small for two. Whoever laid out this antechamber understood something about peace that the treaties kept missing.",
         collectFeedback: ""
@@ -225,7 +225,7 @@ export const episodeFourScenes: Scene[] = [
         label: "The dispatch pouches",
         // Starts below the Call Court button (bottom edge ~20.5% of the
         // frame); a taller rect intercepts the button's lower strip.
-        rect: { xPct: 87, yPct: 22, widthPct: 8, heightPct: 13 },
+        rect: { xPct: 81.93, yPct: 22, widthPct: 6.9, heightPct: 13 },
         description:
           "Imperial leather on one peg, papal red on the other. Both worn at the same corners, from the same journeys, over the same passes. The couriers have been sharing inns for decades.",
         collectFeedback: ""
@@ -233,7 +233,7 @@ export const episodeFourScenes: Scene[] = [
       {
         id: "ep4-hotspot-chess",
         label: "A game of chess, abandoned",
-        rect: { xPct: 33, yPct: 64, widthPct: 16, heightPct: 13 },
+        rect: { xPct: 35.33, yPct: 64, widthPct: 13.81, heightPct: 13 },
         description:
           "Mid-game, dust on the pieces, neither king in check. Someone will insist the players were an imperial clerk and a papal one. Nobody remembers whose move it was, which may be why it survived.",
         collectFeedback: ""
@@ -241,8 +241,8 @@ export const episodeFourScenes: Scene[] = [
       {
         id: "ep4-hotspot-otto",
         label: "Chancellor Otto",
-        // NPC rects: scene-square, bottom-anchored, declared last.
-        rect: { xPct: 8, yPct: 61, widthPct: 22, heightPct: 39 },
+        // NPC rects: pixel-square, bottom-anchored, declared last.
+        rect: { xPct: 13.76, yPct: 66.27, widthPct: 18.98, heightPct: 33.73 },
         characterId: "chancellor_otto",
         dialogueSceneId: "ep4-otto-interview",
         description: "The imperial counsel, with nothing left to hide.",
@@ -251,7 +251,7 @@ export const episodeFourScenes: Scene[] = [
       {
         id: "ep4-hotspot-canon",
         label: "Magister Canon",
-        rect: { xPct: 70, yPct: 61, widthPct: 22, heightPct: 39 },
+        rect: { xPct: 67.26, yPct: 66.27, widthPct: 18.98, heightPct: 33.73 },
         characterId: "magister_canon",
         dialogueSceneId: "ep4-canon-interview",
         description: "The papal counsel, drafting as carefully as he argues.",

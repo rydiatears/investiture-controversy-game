@@ -121,7 +121,7 @@ const episodeOneScenes: Scene[] = [
       {
         id: "ep1-hotspot-ring-staff",
         label: "Ring and Staff",
-        rect: { xPct: 10, yPct: 52, widthPct: 20, heightPct: 22 },
+        rect: { xPct: 15.49, yPct: 52, widthPct: 17.26, heightPct: 22 },
         evidenceId: "ep1-ring-staff",
         description:
           "Symbols given in a bishop's investiture ceremony.",
@@ -131,7 +131,7 @@ const episodeOneScenes: Scene[] = [
       {
         id: "ep1-hotspot-oath",
         label: "Oath of Fealty",
-        rect: { xPct: 58, yPct: 60, widthPct: 16, heightPct: 24 },
+        rect: { xPct: 56.9, yPct: 60, widthPct: 13.81, heightPct: 24 },
         evidenceId: "ep1-oath-fealty",
         description:
           "A promise of loyalty and service tied to office and land.",
@@ -141,7 +141,7 @@ const episodeOneScenes: Scene[] = [
       {
         id: "ep1-hotspot-altar-cloth",
         label: "The altar cloth",
-        rect: { xPct: 47, yPct: 43, widthPct: 31, heightPct: 9 },
+        rect: { xPct: 47.41, yPct: 43, widthPct: 26.75, heightPct: 9 },
         description:
           "Silk, and recently cleaned. Someone knelt here within the week. Whatever this court decides investiture meant, men treated the place where it happened with fear and love.",
         collectFeedback: ""
@@ -149,7 +149,7 @@ const episodeOneScenes: Scene[] = [
       {
         id: "ep1-hotspot-altar-candles",
         label: "The altar candles",
-        rect: { xPct: 49, yPct: 32, widthPct: 12, heightPct: 10 },
+        rect: { xPct: 49.14, yPct: 32, widthPct: 10.35, heightPct: 10 },
         description:
           "Lit for the ceremony and never allowed to gutter. The chronicle will record who invested whom; it will not record the candlelight, which is most of what anyone present remembered.",
         collectFeedback: ""
@@ -157,7 +157,7 @@ const episodeOneScenes: Scene[] = [
       {
         id: "ep1-hotspot-processional-carpet",
         label: "The processional carpet",
-        rect: { xPct: 38, yPct: 68, widthPct: 18, heightPct: 18 },
+        rect: { xPct: 39.65, yPct: 68, widthPct: 15.53, heightPct: 18 },
         description:
           "A woven cross runs its length, straight to the altar steps. Everyone who walked it — bishop, chancellor, king — ended it kneeling. Worth remembering when someone tells you this was simple.",
         collectFeedback: ""
@@ -165,7 +165,7 @@ const episodeOneScenes: Scene[] = [
       {
         id: "ep1-hotspot-donor-fresco",
         label: "Donor portrait in the fresco",
-        rect: { xPct: 14, yPct: 26, widthPct: 13, heightPct: 19 },
+        rect: { xPct: 18.94, yPct: 26, widthPct: 11.22, heightPct: 19 },
         description:
           "A painted nobleman offers a tiny church held in both hands. His name is worn away. His gift is not. Land given to God — and someone's grandson still argues about who administers it.",
         collectFeedback: ""
@@ -197,7 +197,7 @@ const episodeOneScenes: Scene[] = [
       {
         id: "ep1-hotspot-scribes-lectern",
         label: "The scribe's lectern",
-        rect: { xPct: 2, yPct: 50, widthPct: 24, heightPct: 28 },
+        rect: { xPct: 8.58, yPct: 50, widthPct: 20.71, heightPct: 28 },
         description:
           "A fair copy, half-finished — the chancery registers what the chapel swears. The original went back to the altar. Even promises to God get filed in duplicate.",
         collectFeedback: ""
@@ -205,7 +205,7 @@ const episodeOneScenes: Scene[] = [
       {
         id: "ep1-hotspot-map",
         label: "Map of Bishopric Lands",
-        rect: { xPct: 70, yPct: 23, widthPct: 27, heightPct: 25 },
+        rect: { xPct: 67.26, yPct: 23, widthPct: 23.3, heightPct: 25 },
         evidenceId: "ep1-bishopric-lands",
         description:
           "Lands, towns, mills, and rights attached to a bishopric.",
@@ -215,7 +215,7 @@ const episodeOneScenes: Scene[] = [
       {
         id: "ep1-hotspot-ledger",
         label: "Royal Service Ledger",
-        rect: { xPct: 57, yPct: 56, widthPct: 29, heightPct: 20 },
+        rect: { xPct: 56.04, yPct: 56, widthPct: 25.02, heightPct: 20 },
         evidenceId: "ep1-royal-service-ledger",
         description:
           "Duties owed from a bishopric to the ruler.",
@@ -225,7 +225,7 @@ const episodeOneScenes: Scene[] = [
       {
         id: "ep1-hotspot-pigeonholes",
         label: "Pigeonholes of correspondence",
-        rect: { xPct: 57, yPct: 11, widthPct: 12, heightPct: 33 },
+        rect: { xPct: 56.04, yPct: 11, widthPct: 10.35, heightPct: 33 },
         description:
           "Letters sorted by diocese. The chancery writes to bishops more often than to counts. Draw no conclusion yet — but notice who fills the shelves.",
         collectFeedback: ""
@@ -233,7 +233,7 @@ const episodeOneScenes: Scene[] = [
       {
         id: "ep1-hotspot-seal-matrix",
         label: "The seal matrix",
-        rect: { xPct: 43, yPct: 43, widthPct: 13, heightPct: 13 },
+        rect: { xPct: 43.96, yPct: 43, widthPct: 11.22, heightPct: 13 },
         description:
           "The royal seal, kept an arm's reach from the chapel door. Ceremonies happened in there. Paperwork happened out here. The distance between the two rooms is four steps.",
         collectFeedback: ""
@@ -241,7 +241,7 @@ const episodeOneScenes: Scene[] = [
       {
         id: "ep1-hotspot-worn-bench",
         label: "A worn bench",
-        rect: { xPct: 31, yPct: 36, widthPct: 10, heightPct: 18 },
+        rect: { xPct: 33.61, yPct: 36, widthPct: 8.63, heightPct: 18 },
         description:
           "Polished by generations of waiting petitioners. Bishops-elect sat here too, before the ceremony. What did they think about while they waited? The staff? Or the lands?",
         collectFeedback: ""

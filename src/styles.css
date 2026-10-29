@@ -1626,7 +1626,6 @@ blockquote {
 }
 
 @media (max-width: 1180px) {
-  .court-header,
   .play-layout,
   .inventory-grid,
   .settlement-draft-grid,
@@ -1634,7 +1633,29 @@ blockquote {
     grid-template-columns: 1fr;
   }
 
+  /* Heading and nav share the first row; meters run side by side below,
+     so the stage starts near the top of the screen. */
+  .court-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.65rem 1rem;
+  }
+
+  .court-header .authority-meter {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0.35rem 1rem;
+    padding: 0.5rem 0.65rem;
+  }
+
+  .court-header .meter-row {
+    grid-template-columns: auto minmax(40px, 1fr) auto;
+  }
+
+  /* "Choose Evidence" opens the full inventory, so the deck can follow
+     the stage instead of pushing it below the fold. */
   .evidence-deck {
+    order: 2;
     position: static;
     min-height: auto;
     max-height: none;
@@ -1693,10 +1714,71 @@ blockquote {
 
   .court-header {
     grid-template-columns: 1fr;
+    padding: 0.7rem;
   }
 
-  .meter-row {
-    grid-template-columns: 1fr;
+  .case-heading h1 {
+    font-size: 1.25rem;
+  }
+
+  /* Two meters per row: label and value on one line, a thin track below. */
+  .court-header .authority-meter {
+    grid-row: auto;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem 0.8rem;
+  }
+
+  .court-header .meter-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.15rem 0.4rem;
+    font-size: 0.74rem;
+  }
+
+  .court-header .meter-track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    height: 0.45rem;
+  }
+
+  .header-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Issue tabs as a 2x2 grid so the clause choices sit near the top. The
+     active issue's full prompt is repeated as the clause column heading. */
+  .settlement-issue-tabs {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .settlement-issue-tab {
+    grid-template-columns: 26px minmax(0, 1fr);
+    min-height: 0;
+    padding: 0.5rem;
+  }
+
+  .settlement-issue-tab span {
+    width: 22px;
+    height: 22px;
+    font-size: 0.8rem;
+  }
+
+  .settlement-issue-tab strong,
+  .settlement-issue-tab small {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+  }
+
+  .settlement-issue-tab strong {
+    font-size: 0.82rem;
+    -webkit-line-clamp: 2;
+  }
+
+  .settlement-issue-tab small {
+    font-size: 0.74rem;
+    -webkit-line-clamp: 1;
   }
 
   .stage-shell,

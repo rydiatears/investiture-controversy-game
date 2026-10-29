@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useReducer } from "react";
+import { useEffect, useMemo, useReducer, useRef } from "react";
 import CourtHeader from "./components/CourtHeader";
 import DialogueSceneView from "./components/DialogueSceneView";
 import EpisodeSelect from "./components/EpisodeSelect";
@@ -83,6 +83,30 @@ export default function App() {
     saveGameState(state);
   }, [state]);
 
+  // On narrow screens the player is often scrolled deep into a long scene
+  // when it changes. Bring the new scene's top back into view, but leave the
+  // page alone when the stage top is already on screen (desktop). Returning
+  // from the inventory to testimony goes back to the Present button instead.
+  const stageRef = useRef<HTMLElement>(null);
+  const previousAppModeRef = useRef(state.appMode);
+  useEffect(() => {
+    const returningToTestimony =
+      previousAppModeRef.current === "evidenceInventory" && state.appMode === "testimony";
+    previousAppModeRef.current = state.appMode;
+    if (returningToTestimony) {
+      const actions = stageRef.current?.querySelector(".testimony-actions");
+      const rect = actions?.getBoundingClientRect();
+      if (actions && rect && (rect.top < 0 || rect.bottom > window.innerHeight)) {
+        actions.scrollIntoView({ block: "center" });
+      }
+      return;
+    }
+    const stage = stageRef.current;
+    if (stage && stage.getBoundingClientRect().top < 0) {
+      stage.scrollIntoView({ block: "start" });
+    }
+  }, [state.currentSceneId, state.appMode]);
+
   const hasProgress = useMemo(
     () => Boolean(state.currentEpisodeId && state.currentSceneId) || state.completedEpisodeIds.length > 0,
     [state.completedEpisodeIds.length, state.currentEpisodeId, state.currentSceneId]
@@ -110,7 +134,7 @@ export default function App() {
       />
       <div className={`play-layout ${focusedStage ? "focused-layout" : ""}`}>
         {focusedStage ? null : <EvidenceDeck state={state} dispatch={dispatch} />}
-        <section className="stage-shell" aria-live="polite">
+        <section className="stage-shell" aria-live="polite" ref={stageRef}>
           {state.appMode === "evidenceInventory" ? (
             <EvidenceInventory state={state} dispatch={dispatch} />
           ) : state.appMode === "investigationComplete" && currentScene?.type === "investigation" ? (

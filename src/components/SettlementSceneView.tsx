@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import FeedbackExchange from "./FeedbackExchange";
 import { getBackgroundAsset } from "../game/assets";
 import type { GameAction } from "../game/state";
@@ -38,6 +38,19 @@ export default function SettlementSceneView({ scene, state, dispatch }: Props) {
       }, {}),
     [scene.issues, settlementState.draft]
   );
+
+  // On phones the reaction panel stacks below the clause list. After a pick,
+  // bring it on screen so the player sees counsel respond.
+  const reactionRef = useRef<HTMLElement>(null);
+  const revealReactionRef = useRef(false);
+  useEffect(() => {
+    if (!revealReactionRef.current) return;
+    revealReactionRef.current = false;
+    const panel = reactionRef.current;
+    if (panel && panel.getBoundingClientRect().top > window.innerHeight - 120) {
+      panel.scrollIntoView({ block: "nearest" });
+    }
+  }, [selectedClause?.id]);
 
   if (refusalActive) {
     return (
@@ -125,9 +138,10 @@ export default function SettlementSceneView({ scene, state, dispatch }: Props) {
                           : "settlement-clause-card"
                       }
                       disabled={!unlocked}
-                      onClick={() =>
-                        dispatch({ type: "SELECT_CLAUSE", issueId: activeIssue.id, clauseId: clause.id })
-                      }
+                      onClick={() => {
+                        if (clause.id !== selectedClause?.id) revealReactionRef.current = true;
+                        dispatch({ type: "SELECT_CLAUSE", issueId: activeIssue.id, clauseId: clause.id });
+                      }}
                     >
                       {clause.text}
                     </button>
@@ -137,7 +151,7 @@ export default function SettlementSceneView({ scene, state, dispatch }: Props) {
             ) : null}
           </section>
 
-          <aside className="settlement-reaction-panel">
+          <aside className="settlement-reaction-panel" ref={reactionRef}>
             <p className="eyebrow">Counsel Reaction</p>
             {selectedClause ? (
               <FeedbackExchange lines={selectedClause.reactionLines} className="settlement-reaction-lines" />

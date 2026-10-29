@@ -94,6 +94,24 @@ export default function TestimonySceneView({ scene, state, dispatch }: Props) {
           })}
         </div>
 
+        {canChooseEvidence ? (
+          <div className="selected-evidence-note challenge-note">
+            <strong>Evidence Challenge:</strong>{" "}
+            {selectedEvidence ? `${selectedEvidence.title} is ready to present.` : "Choose evidence that answers this gap."}
+          </div>
+        ) : null}
+
+        {activeLine ? (
+          <div className="testimony-exchange-wrap">
+            <p className="eyebrow">
+              Exchange {Math.min(state.testimonyExchangeLinePosition + 1, exchangeLines.length)}/{exchangeLines.length}
+            </p>
+            <FeedbackExchange lines={[activeLine]} className="testimony-exchange" />
+          </div>
+        ) : state.lastFeedback ? (
+          <FeedbackExchange message={state.lastFeedback} />
+        ) : null}
+
         <div className="testimony-actions">
           {phase === "statement" ? (
             <button
@@ -156,24 +174,6 @@ export default function TestimonySceneView({ scene, state, dispatch }: Props) {
             </button>
           ) : null}
         </div>
-
-        {canChooseEvidence ? (
-          <div className="selected-evidence-note challenge-note">
-            <strong>Evidence Challenge:</strong>{" "}
-            {selectedEvidence ? `${selectedEvidence.title} is ready to present.` : "Choose evidence that answers this gap."}
-          </div>
-        ) : null}
-
-        {activeLine ? (
-          <div className="testimony-exchange-wrap">
-            <p className="eyebrow">
-              Exchange {Math.min(state.testimonyExchangeLinePosition + 1, exchangeLines.length)}/{exchangeLines.length}
-            </p>
-            <FeedbackExchange lines={[activeLine]} className="testimony-exchange" />
-          </div>
-        ) : state.lastFeedback ? (
-          <FeedbackExchange message={state.lastFeedback} />
-        ) : null}
       </article>
     </section>
   );

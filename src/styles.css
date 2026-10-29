@@ -205,6 +205,7 @@ li {
   min-height: 650px;
   max-height: calc(100vh - 2rem);
   overflow: auto;
+  scrollbar-gutter: stable;
   padding: 1rem;
   border: 1px solid #bba264;
   border-radius: 8px;
@@ -346,8 +347,9 @@ li {
   font-weight: 700;
   line-height: 1.08;
   text-align: center;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   word-break: normal;
+  hyphens: auto;
   text-wrap: balance;
 }
 
@@ -790,6 +792,7 @@ li {
   z-index: 1;
   width: 1.6rem;
   height: 1.6rem;
+  min-height: 0;
   padding: 0;
   border: 1px solid rgba(132, 101, 55, 0.65);
   border-radius: 50%;
@@ -1420,12 +1423,11 @@ blockquote {
 .title-screen {
   position: relative;
   display: grid;
-  grid-template-rows: minmax(245px, 31vh) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
   align-items: stretch;
   gap: 0;
-  height: 100vh;
   min-height: 100vh;
-  overflow: hidden;
+  overflow-x: hidden;
   padding: 0;
   background: #090b0f;
 }
@@ -1481,6 +1483,7 @@ blockquote {
   justify-content: center;
   width: 100%;
   height: 100%;
+  min-height: 260px;
   overflow: hidden;
   background:
     radial-gradient(circle at 50% 45%, rgba(246, 225, 178, 0.92), rgba(204, 174, 119, 0.98) 68%),
@@ -1506,8 +1509,10 @@ blockquote {
   background: linear-gradient(180deg, rgba(222, 195, 139, 0.45), rgba(243, 225, 184, 0.16), rgba(192, 154, 91, 0.35));
 }
 
+/* Absolute so the art's intrinsic height never stretches the 1fr row. */
 .title-cast img {
-  position: relative;
+  position: absolute;
+  inset: 0;
   z-index: 1;
   width: 100%;
   height: 100%;
@@ -1670,10 +1675,6 @@ blockquote {
     padding: 0.65rem;
   }
 
-  .title-screen {
-    grid-template-rows: minmax(320px, 40vh) minmax(0, 1fr);
-  }
-
   .title-copy {
     padding: 2rem;
   }
@@ -1709,7 +1710,7 @@ blockquote {
   }
 
   .dialogue-scene {
-    grid-template-rows: minmax(220px, 38vh) auto;
+    grid-template-rows: minmax(220px, 1fr) auto;
   }
 
   .dialogue-scene .character-layer {

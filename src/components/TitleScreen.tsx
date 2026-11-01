@@ -48,7 +48,10 @@ export default function TitleScreen({ state, hasProgress, dispatch }: Props) {
           </button>
         </div>
         {state.completedEpisodeIds.length > 0 ? (
-          <p className="save-note">{state.completedEpisodeIds.length} episode saved in this browser.</p>
+          <p className="save-note">
+            {state.completedEpisodeIds.length} {state.completedEpisodeIds.length === 1 ? "episode" : "episodes"} saved in
+            this browser.
+          </p>
         ) : null}
       </section>
       <div className="title-cast" aria-hidden="true" style={castStyle}>

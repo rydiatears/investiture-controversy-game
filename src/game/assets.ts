@@ -52,7 +52,7 @@ import papalMemorandumPickup from "../assets/evidence/pickups/papal-memorandum.p
 import evidenceCardNeutral from "../assets/evidence/cards/evidence-card-neutral.png";
 import evidenceCardSelected from "../assets/evidence/cards/evidence-card-selected.png";
 import evidenceCardLocked from "../assets/evidence/cards/evidence-card-locked.png";
-import inventoryPanelFrame from "../assets/evidence/cards/inventory-panel-frame.png";
+import deckFrame from "../assets/evidence/cards/deck-frame.png";
 
 import sourceBadgeArchive from "../assets/evidence/icons/source-badge-archive.png";
 import sourceBadgeImperial from "../assets/evidence/icons/source-badge-imperial.png";
@@ -417,7 +417,7 @@ export const evidenceCardSkins: EvidenceCardSkinAsset = {
   neutralPath: evidenceCardNeutral,
   selectedPath: evidenceCardSelected,
   lockedPath: evidenceCardLocked,
-  panelPath: inventoryPanelFrame
+  panelPath: deckFrame
 };
 
 export const sourceReaderFrames: Record<SourceReaderFrameAsset["artifactType"], SourceReaderFrameAsset> = {

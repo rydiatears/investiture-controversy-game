@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import CharacterSprite from "./CharacterSprite";
 import FeedbackExchange from "./FeedbackExchange";
 import { getBackgroundAsset } from "../game/assets";
+import { getCharacter } from "../game/characters";
 import type { GameAction } from "../game/state";
 import type { GameState, SettlementClauseCard, SettlementIssue, SettlementScene } from "../game/types";
 
@@ -54,7 +56,18 @@ export default function SettlementSceneView({ scene, state, dispatch }: Props) {
 
   if (refusalActive) {
     return (
-      <section className="scene-frame settlement-scene" style={{ backgroundImage: `url(${background.path})` }}>
+      <section
+        className="scene-frame settlement-scene settlement-refusal-scene"
+        style={{ backgroundImage: `url(${background.path})` }}
+      >
+        {activeRefusalLine ? (
+          <div className="transition-character" key={`${activeRefusalLine.id}-character`}>
+            <CharacterSprite
+              characterId={activeRefusalLine.speakerId}
+              frameId={activeRefusalLine.frameId ?? getCharacter(activeRefusalLine.speakerId).defaultFrameId}
+            />
+          </div>
+        ) : null}
         <article className="settlement-refusal-panel">
           <p className="eyebrow">
             Court Refusal {Math.min(state.settlementRefusalPosition + 1, refusalLines.length)}/{refusalLines.length}

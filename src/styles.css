@@ -202,13 +202,15 @@ li {
   max-height: calc(100vh - 2rem);
   overflow: auto;
   scrollbar-gutter: stable;
-  padding: 1rem;
-  border: 1px solid #bba264;
-  border-radius: 8px;
-  background-color: rgba(239, 223, 184, 0.96);
-  background-position: center;
-  background-size: cover;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+  scrollbar-width: thin;
+  padding: 0.8rem 0.5rem 0.8rem 0.8rem;
+  /* A 9-slice frame cut from the inventory panel art: corners stay whole and
+     the wood stretches, so it fits the tall sidebar and the wide stacked deck. */
+  border: 15px solid transparent;
+  border-image-slice: 85 fill;
+  border-image-width: 44px;
+  border-image-repeat: stretch;
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.28));
 }
 
 .deck-header,
@@ -255,7 +257,7 @@ li {
 
 .deck-header button {
   flex: 0 0 auto;
-  min-width: 132px;
+  min-width: 112px;
   min-height: 56px;
   padding-inline: 0.85rem;
 }
@@ -836,9 +838,13 @@ li {
    the note follows the painting instead (the dock). */
 .deck-room-note {
   position: sticky;
-  top: 0;
+  top: 0.6rem;
   z-index: 2;
   margin-top: 0.75rem;
+}
+
+.deck-room-note .feedback-dismiss {
+  right: -0.3rem;
 }
 
 @media (min-width: 1181px) {
@@ -1253,6 +1259,13 @@ blockquote {
     linear-gradient(180deg, rgba(12, 15, 20, 0.1), rgba(12, 15, 20, 0.68));
 }
 
+.settlement-scene.settlement-refusal-scene {
+  grid-template-columns: minmax(250px, 38%) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: end;
+  padding: 2rem 3rem;
+}
+
 .settlement-panel,
 .settlement-refusal-panel {
   position: relative;
@@ -1387,9 +1400,9 @@ blockquote {
 }
 
 .settlement-refusal-panel {
-  align-self: center;
-  justify-self: center;
+  align-self: end;
   width: min(760px, 100%);
+  margin-bottom: 2rem;
 }
 
 .settlement-refusal-panel button {
@@ -1641,6 +1654,21 @@ blockquote {
   object-position: top center;
 }
 
+/* On a tall window, cover would crop the lineup to one or two people. Give
+   the art its own shape instead, centered with the copy on the dark screen. */
+@media (max-aspect-ratio: 5/4) {
+  .title-screen {
+    grid-template-rows: auto auto;
+    align-content: center;
+  }
+
+  .title-cast {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1693 / 929;
+  }
+}
+
 .episode-select-screen {
   min-height: 100vh;
   padding: clamp(1rem, 3vw, 2rem);
@@ -1829,11 +1857,13 @@ blockquote {
   }
 
   .transition-character {
+    grid-template-columns: minmax(0, 1fr);
     min-height: 320px;
   }
 
   .transition-character .character-sprite {
     width: min(58vw, 360px);
+    max-width: 100%;
   }
 
   .title-cast {
@@ -2025,10 +2055,15 @@ blockquote {
     padding: 0.75rem;
   }
 
-  .investigation-complete-scene {
+  .investigation-complete-scene,
+  .settlement-scene.settlement-refusal-scene {
     grid-template-columns: 1fr;
     gap: 0.75rem;
     padding: 1rem;
+  }
+
+  .settlement-refusal-panel {
+    margin-bottom: 0;
   }
 
   .transition-character {

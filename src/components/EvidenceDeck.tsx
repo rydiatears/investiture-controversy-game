@@ -26,7 +26,7 @@ export default function EvidenceDeck({ state, dispatch }: Props) {
     state.appMode === "investigation" && Boolean(state.lastFeedback || state.lastFeedbackLines?.length);
 
   return (
-    <aside className="evidence-deck" style={{ backgroundImage: `url(${evidenceCardSkins.panelPath})` }}>
+    <aside className="evidence-deck" style={{ borderImageSource: `url(${evidenceCardSkins.panelPath})` }}>
       <div className="deck-header">
         <div className="deck-title-block">
           <p className="eyebrow">Evidence Deck</p>

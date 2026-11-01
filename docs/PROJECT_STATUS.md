@@ -56,12 +56,14 @@ rationale lives in `docs/episode1_revision_spec.md`; GUI diagnosis history in
    `pointer-events: none` on the layer and `auto` on hotspots. The
    investigation topbar is above it globally (z-index 5) so court controls
    remain clickable at every width; character hotspots have priority within
-   the layer, and exits remain accessible. Above 1180px the topbar and exits
-   overlay the painting; at ≤1180px the topbar, the full painting (at its
-   own aspect; a pan strip on phones) and then the exits and feedback note
-   stack in flow, so nothing overlays the painting there. On desktop,
-   hotspot rects must not overlap the topbar or exits — check with
-   hit-testing when adding rects near the top or edges.
+   the layer (only the middle 72% of a character's rect takes clicks, so
+   objects beside them stay reachable), and exits remain accessible. At every
+   width the topbar sits above the full painting, shown at its own aspect (a
+   pan strip on phones), so the topbar never covers a hotspot. Above 1180px
+   the exits overlay the painting's bottom edge and room notes appear in the
+   evidence deck; at ≤1180px the exits and notes follow the painting in flow.
+   On desktop, hotspot rects must not overlap exits — check with hit-testing
+   when adding rects near the bottom edge.
 9. **All hotspot rects are in PAINTING percentages** of the background
    image (every background is 1672×941), never frame percentages.
    InvestigationSceneView measures the live cover fit and converts each

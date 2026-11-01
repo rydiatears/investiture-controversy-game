@@ -1,3 +1,4 @@
+import { DismissibleNote } from "./FeedbackExchange";
 import { decorativeAssets, evidenceCardSkins, getEvidenceAsset } from "../game/assets";
 import { getEvidence, getEpisodeEvidence } from "../game/evidence";
 import { uiFeedback } from "../game/feedback";
@@ -21,6 +22,8 @@ export default function EvidenceDeck({ state, dispatch }: Props) {
   const showDeckFeedback = Boolean(
     state.lastFeedback && state.appMode !== "testimony" && currentScene?.type !== "investigation"
   );
+  const showRoomNote =
+    state.appMode === "investigation" && Boolean(state.lastFeedback || state.lastFeedbackLines?.length);
 
   return (
     <aside className="evidence-deck" style={{ backgroundImage: `url(${evidenceCardSkins.panelPath})` }}>
@@ -35,6 +38,15 @@ export default function EvidenceDeck({ state, dispatch }: Props) {
           Open Deck
         </button>
       </div>
+
+      {showRoomNote ? (
+        <DismissibleNote
+          className="deck-room-note"
+          message={state.lastFeedback}
+          lines={state.lastFeedbackLines}
+          onDismiss={() => dispatch({ type: "CLEAR_FEEDBACK" })}
+        />
+      ) : null}
 
       <div className="mini-card-list">
         {unlockedEvidence.length === 0 ? <p className="quiet-note">{uiFeedback.inventoryEmpty}</p> : null}

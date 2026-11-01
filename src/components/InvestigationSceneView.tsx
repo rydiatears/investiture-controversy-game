@@ -1,6 +1,6 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import CharacterSprite from "./CharacterSprite";
-import FeedbackExchange from "./FeedbackExchange";
+import { DismissibleNote } from "./FeedbackExchange";
 import { getBackgroundAsset } from "../game/assets";
 import { getEvidence } from "../game/evidence";
 import type { GameAction } from "../game/state";
@@ -77,6 +77,17 @@ export default function InvestigationSceneView({ scene, state, dispatch }: Props
     };
   }, [background.path]);
 
+  // Below 1180px the note follows the painting and exits. If it lands below
+  // the screen after a tap, bring it into view. (Above that it is hidden here
+  // and shown in the deck, so its bottom edge measures zero.)
+  const sceneRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const note = sceneRef.current?.querySelector(".scene-feedback-dock");
+    if (note && note.getBoundingClientRect().bottom > window.innerHeight) {
+      note.scrollIntoView({ block: "nearest" });
+    }
+  }, [state.lastFeedback, state.lastFeedbackLines]);
+
   // When the pan strip is scrollable (phones), open each room centered on
   // its first character, or on the middle of the painting if it has none.
   useLayoutEffect(() => {
@@ -90,7 +101,7 @@ export default function InvestigationSceneView({ scene, state, dispatch }: Props
   }, [coverFit, scene.id, scene.hotspots]);
 
   return (
-    <section className="scene-frame investigation-scene" data-background-id={background.id}>
+    <section ref={sceneRef} className="scene-frame investigation-scene" data-background-id={background.id}>
       <div className="investigation-topbar">
         <div>
           <p className="eyebrow">Investigation</p>
@@ -210,17 +221,12 @@ export default function InvestigationSceneView({ scene, state, dispatch }: Props
       ) : null}
 
       {state.lastFeedback || state.lastFeedbackLines?.length ? (
-        <div className="scene-feedback-dock">
-          <button
-            type="button"
-            className="feedback-dismiss"
-            aria-label="Dismiss note"
-            onClick={() => dispatch({ type: "CLEAR_FEEDBACK" })}
-          >
-            ✕
-          </button>
-          <FeedbackExchange message={state.lastFeedback} lines={state.lastFeedbackLines} />
-        </div>
+        <DismissibleNote
+          className="scene-feedback-dock"
+          message={state.lastFeedback}
+          lines={state.lastFeedbackLines}
+          onDismiss={() => dispatch({ type: "CLEAR_FEEDBACK" })}
+        />
       ) : null}
     </section>
   );

@@ -30,3 +30,26 @@ export default function FeedbackExchange({ message, lines, className = "scene-fe
 
   return null;
 }
+
+// A room note the player can dismiss. Investigation scenes show it in the
+// evidence deck or below the painting, depending on the layout.
+export function DismissibleNote({
+  className,
+  message,
+  lines,
+  onDismiss
+}: {
+  className: string;
+  message?: string;
+  lines?: FeedbackLine[];
+  onDismiss: () => void;
+}) {
+  return (
+    <div className={className}>
+      <button type="button" className="feedback-dismiss" aria-label="Dismiss note" onClick={onDismiss}>
+        ✕
+      </button>
+      <FeedbackExchange message={message} lines={lines} />
+    </div>
+  );
+}

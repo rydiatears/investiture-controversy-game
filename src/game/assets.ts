@@ -424,19 +424,22 @@ export const sourceReaderFrames: Record<SourceReaderFrameAsset["artifactType"], 
   codex: {
     artifactType: "codex",
     path: codexFrame,
-    // Left page only: a single text block across the two-page spread reads
-    // as broken (gutter + ornament columns run through it).
-    textSafeArea: { leftPct: 27, topPct: 20, widthPct: 21, heightPct: 44 }
+    // Both pages, inside the gilt borders: left page 26.5–48.5%, right page
+    // 54–76%. The text flows in two columns with the spine in the gap.
+    textSafeArea: { leftPct: 26.5, topPct: 18, widthPct: 49.5, heightPct: 48 },
+    twoPageGapPct: 11.1
   },
   letter: {
     artifactType: "letter",
     path: letterFrame,
-    textSafeArea: { leftPct: 24, topPct: 27, widthPct: 52, heightPct: 40 }
+    // Below the crest and above the broken seal.
+    textSafeArea: { leftPct: 23, topPct: 25, widthPct: 54, heightPct: 43 }
   },
   scroll: {
     artifactType: "scroll",
     path: scrollFrame,
-    textSafeArea: { leftPct: 23, topPct: 17, widthPct: 54, heightPct: 56 }
+    // Inside the gilt rule, clear of the seal at lower right.
+    textSafeArea: { leftPct: 22, topPct: 17, widthPct: 56, heightPct: 58 }
   }
 };
 

@@ -951,6 +951,12 @@ li {
   margin-top: 1rem;
 }
 
+/* The reader switches to a plain reading panel by its own width (see the
+   container query below), not the viewport's. */
+.source-reader-panel {
+  container: reader / inline-size;
+}
+
 .reader-frame {
   position: relative;
   width: 100%;
@@ -965,12 +971,58 @@ li {
   background-size: 100% 100%;
 }
 
+/* The painted page shows the opening of the source; the full text is one
+   click below. No inner scroll box: a tiny scrolling window on the art was
+   harder to read than the transcript. */
 .reader-copy {
   position: absolute;
-  overflow: auto;
+  overflow: hidden;
   padding: 0.8rem;
   color: #2c2019;
   font-size: 0.92rem;
+}
+
+.reader-copy.two-page {
+  padding: 0.5rem 0;
+  column-count: 2;
+  column-fill: auto;
+}
+
+/* A grid will not split across columns, so the lines flow as blocks. */
+.reader-copy.two-page .source-lines {
+  display: block;
+}
+
+.reader-copy.two-page .source-lines p {
+  margin-bottom: 0.5rem;
+}
+
+.reader-copy.two-page .key-line {
+  break-inside: avoid;
+}
+
+.reader-copy.is-overflowing {
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
+}
+
+/* On the spread only the right page continues, so the left stays solid. */
+.reader-copy.two-page.is-overflowing {
+  mask-image:
+    linear-gradient(#000, #000),
+    linear-gradient(to bottom, #000 72%, transparent 98%);
+  mask-position: left top, right top;
+  mask-size: 50% 100%, 50% 100%;
+  mask-repeat: no-repeat;
+}
+
+.reader-continue {
+  position: absolute;
+  bottom: 3%;
+  left: 50%;
+  min-height: 0;
+  padding: 0.45rem 0.9rem;
+  transform: translateX(-50%);
+  font-size: 0.86rem;
 }
 
 .reader-copy h3 {
@@ -1986,10 +2038,11 @@ blockquote {
   margin-bottom: 0.4rem;
 }
 
-@media (max-width: 760px) {
-  /* At phone widths, the original painted safe-area percentages can leave
-     only a few dozen pixels for text. Reflow the same content as a normal
-     reading panel while keeping every source line and action available. */
+@container reader (max-width: 700px) {
+  /* Below about 700px the painted safe areas leave only a narrow strip for
+     text (a 128px codex column on an 800px tablet). Reflow the same content
+     as a normal reading panel while keeping every source line and action
+     available; the full-text disclosure would only repeat it. */
   .reader-frame {
     aspect-ratio: auto;
     min-height: 0;
@@ -1999,15 +2052,22 @@ blockquote {
     background-color: rgba(255, 250, 232, 0.96);
   }
 
-  .reader-copy {
+  .reader-copy,
+  .reader-copy.two-page {
     position: static;
     width: auto !important;
     height: auto !important;
     max-height: none;
     overflow: visible;
     padding: 0;
+    column-count: auto;
+    mask-image: none;
     font-size: 1rem;
     line-height: 1.55;
+  }
+
+  .source-transcript {
+    display: none;
   }
 
   .reader-copy h3 {
@@ -2085,9 +2145,5 @@ blockquote {
   .sealed-clause-status {
     padding: 0.14rem 0.4rem;
     font-size: 0.72rem;
-  }
-
-  .source-transcript {
-    display: none;
   }
 }

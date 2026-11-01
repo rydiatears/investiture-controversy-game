@@ -448,4 +448,7 @@ export type SourceReaderFrameAsset = {
     widthPct: number;
     heightPct: number;
   };
+  // Two-page spreads flow the text in two columns; the gap (a percentage of
+  // the safe area's width) covers the spine so no line crosses the gutter.
+  twoPageGapPct?: number;
 };

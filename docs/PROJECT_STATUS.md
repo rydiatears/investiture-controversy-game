@@ -84,10 +84,15 @@ rationale lives in `docs/episode1_revision_spec.md`; GUI diagnosis history in
    percentages; the rect must still be pixel-square.
 10. **Reader frames:** the desktop source reader uses a painted fixed-aspect
    frame (all three current frame images are 1672×941) with edge-to-edge
-   background, and `textSafeArea` percentages map 1:1 onto that artwork. At
-   viewport widths ≤760px, the main reader reflows to full width; an optional
-   full transcript may remain available on desktop. If a new frame image is
-   added with different dimensions, the desktop mapping assumption breaks.
+   background, and `textSafeArea` percentages map 1:1 onto that artwork.
+   The painted page shows the opening of the source (no inner scroll box);
+   when the text runs past it, the last lines fade and a "Continue reading"
+   button opens the full-text disclosure below. The codex spreads its text
+   across both pages in two columns (`twoPageGapPct` covers the spine).
+   When the reader panel itself is ≤700px wide (a container query, not a
+   viewport query), it reflows as a plain reading panel with the full text
+   and no disclosure. If a new frame image is added with different
+   dimensions, the desktop mapping assumption breaks.
 11. **Dialogue voice:** the player is never told the conclusion (no advocate
     lines summarizing contradictions); Historia's rulings always carry BOTH
     halves of the finding (sacred and feudal) — see the framing constraint in

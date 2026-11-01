@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef, useState } from "react";
 import { decorativeAssets, getEvidenceAsset, sourceReaderFrames } from "../game/assets";
 import { getEvidence, getEpisodeEvidence } from "../game/evidence";
 import { uiFeedback } from "../game/feedback";
@@ -200,17 +201,42 @@ function SourceReaderPanel({
   dispatch: React.Dispatch<GameAction>;
 }) {
   const frame = sourceReaderFrames[source.artifactType];
+  const copyRef = useRef<HTMLDivElement>(null);
+  const transcriptRef = useRef<HTMLDetailsElement>(null);
+  const [overflowing, setOverflowing] = useState(false);
+
+  // The painted page shows the opening of the source. When the text runs
+  // past it, fade the last lines and point the player to the full text.
+  useLayoutEffect(() => {
+    const copy = copyRef.current;
+    if (!copy) return;
+    const measure = () =>
+      setOverflowing(copy.scrollHeight > copy.clientHeight + 2 || copy.scrollWidth > copy.clientWidth + 2);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(copy);
+    return () => observer.disconnect();
+  }, [source.id]);
+
+  const continueReading = () => {
+    const transcript = transcriptRef.current;
+    if (!transcript) return;
+    transcript.open = true;
+    transcript.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   return (
     <section className="source-reader-panel">
       <div className="reader-frame" style={{ backgroundImage: `url(${frame.path})` }}>
         <div
-          className="reader-copy"
+          ref={copyRef}
+          className={`reader-copy ${frame.twoPageGapPct ? "two-page" : ""} ${overflowing ? "is-overflowing" : ""}`}
           style={{
             left: `${frame.textSafeArea.leftPct}%`,
             top: `${frame.textSafeArea.topPct}%`,
             width: `${frame.textSafeArea.widthPct}%`,
-            height: `${frame.textSafeArea.heightPct}%`
+            height: `${frame.textSafeArea.heightPct}%`,
+            columnGap: frame.twoPageGapPct ? `${frame.twoPageGapPct}%` : undefined
           }}
         >
           <p className="eyebrow">{source.historicalDate}</p>
@@ -225,8 +251,13 @@ function SourceReaderPanel({
           </div>
           <p className="source-note">{source.citation}</p>
         </div>
+        {overflowing ? (
+          <button type="button" className="reader-continue" onClick={continueReading}>
+            Continue reading
+          </button>
+        ) : null}
       </div>
-      <details className="source-transcript">
+      <details ref={transcriptRef} className="source-transcript">
         <summary>Open full source text</summary>
         <div className="source-transcript-body">
           <p className="eyebrow">{source.historicalDate}</p>

@@ -17,7 +17,8 @@ export default function DialogueSceneView({ scene, state, dispatch }: Props) {
   const speaker = getCharacter(line.speakerId);
   const isLast = state.currentDialoguePosition >= scene.lines.length - 1;
   const nextScene = getScene(scene.nextSceneId);
-  const advanceLabel = isLast && nextScene?.type === "investigation" ? "Enter Investigation" : "Continue";
+  const advanceLabel = isLast && nextScene?.type === "investigation" ? "Enter Investigation" :
+    isLast && scene.nextSceneId === "ep1-reflection" ? "Review the findings" : "Continue";
   const activePlacement = scene.characterPlacements.find((placement) => placement.characterId === line.speakerId);
 
   return (

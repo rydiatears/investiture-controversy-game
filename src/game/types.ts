@@ -120,7 +120,6 @@ export type Evidence = {
   teachingPoint: string;
   assetId: string;
   sourceDocumentId?: string;
-  sourceNote?: string;
   affiliation: EvidenceAffiliation;
   tags: string[];
   glossary?: Record<string, string>;
@@ -137,6 +136,8 @@ export type SourceDocument = {
   id: string;
   episodeId: string;
   title: string;
+  provenance: "Primary source" | "Adapted primary source" | "Historical reconstruction" | "Fictional court exhibit";
+  citationUrl?: string;
   artifactType: "codex" | "letter" | "scroll";
   historicalDate?: string;
   sourceNote: string;
@@ -330,6 +331,7 @@ export type ReflectionScene = {
   title: string;
   body: string;
   keyTakeaways: string[];
+  references?: { label: string; url: string }[];
   nextSceneId: string;
 };
 
@@ -357,6 +359,7 @@ export type Episode = {
 };
 
 export type GameState = {
+  anselm: import("./anselm").AnselmCase;
   saveVersion: number;
   appMode: AppMode;
   currentEpisodeId?: string;

@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useReducer, useRef } from "react";
 import CourtHeader from "./components/CourtHeader";
+import { CartPuzzle, ReceiptChallenge, SealRecord } from "./components/AnselmCaseView";
+import { deliverySolved, interruptionPending } from "./game/anselm";
 import DialogueSceneView from "./components/DialogueSceneView";
 import EpisodeSelect from "./components/EpisodeSelect";
 import EvidenceDeck from "./components/EvidenceDeck";
@@ -70,7 +72,10 @@ export default function App() {
   const [state, dispatch] = useReducer(gameReducer, undefined, loadGameState);
   const currentScene = getScene(state.currentSceneId);
   const currentEpisode = getEpisode(state.currentEpisodeId);
-  const focusedStage = state.appMode === "investigationComplete" || state.appMode === "evidenceInventory";
+  const puzzle = state.currentEpisodeId === "episode-1" && state.appMode === "investigationComplete" && !deliverySolved(state.anselm);
+  const receipt = state.appMode === "testimony" && interruptionPending(state);
+  const seal = state.appMode === "dialogue" && state.currentEpisodeId === "episode-1" && state.anselm.seal;
+  const focusedStage = state.appMode === "investigationComplete" || state.appMode === "evidenceInventory" || receipt || !!seal;
   const courtTransitionActive =
     state.appMode === "investigationComplete" ||
     (state.appMode === "evidenceInventory" && state.inventoryReturnMode === "court");
@@ -105,7 +110,7 @@ export default function App() {
     if (stage && stage.getBoundingClientRect().top < 0) {
       stage.scrollIntoView({ block: "start" });
     }
-  }, [state.currentSceneId, state.appMode]);
+  }, [state.currentSceneId, state.appMode, puzzle, receipt, seal]);
 
   const hasProgress = useMemo(
     () => Boolean(state.currentEpisodeId && state.currentSceneId) || state.completedEpisodeIds.length > 0,
@@ -125,7 +130,7 @@ export default function App() {
       <CourtHeader
         episode={currentEpisode}
         scene={currentScene}
-        sceneTitle={courtTransitionActive ? "Court Transition" : undefined}
+        sceneTitle={puzzle ? "The Mill Accounts" : receipt ? "Anselm’s Challenge" : seal ? "The Court’s Findings" : courtTransitionActive ? "Court Transition" : undefined}
         score={currentAuthorityScore}
         scoreMaxima={currentAuthorityScoreMaxima}
         onTitle={() => dispatch({ type: "GO_TO_TITLE" })}
@@ -135,7 +140,13 @@ export default function App() {
       <div className={`play-layout ${focusedStage ? "focused-layout" : ""}`}>
         {focusedStage ? null : <EvidenceDeck state={state} dispatch={dispatch} />}
         <section className="stage-shell" aria-live="polite" ref={stageRef}>
-          {state.appMode === "evidenceInventory" ? (
+          {puzzle ? (
+            <CartPuzzle state={state} dispatch={dispatch} />
+          ) : receipt ? (
+            <ReceiptChallenge state={state} dispatch={dispatch} />
+          ) : seal ? (
+            <SealRecord state={state} dispatch={dispatch} />
+          ) : state.appMode === "evidenceInventory" ? (
             <EvidenceInventory state={state} dispatch={dispatch} />
           ) : state.appMode === "investigationComplete" && currentScene?.type === "investigation" ? (
             <InvestigationCompleteSceneView scene={currentScene} state={state} dispatch={dispatch} />

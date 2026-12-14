@@ -620,7 +620,7 @@ Reflection:
 
 A bishop was not merely a private religious teacher; bishoprics could involve land, income, legal rights, loyalty, and political obligations.
 
-### Episode 2: False Monk, False King
+### Episode 2: The King and the Keys
 
 Question: could Henry IV reject Gregory VII's authority?
 

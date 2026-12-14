@@ -21,7 +21,7 @@ export const characters: Character[] = [
     id: "bishop_anselm",
     displayName: "Bishop Anselm",
     shortName: "Anselm",
-    role: "Bishop of Fictionalburg",
+    role: "Bishop in a fictional diocese",
     description:
       "A composite bishop whose office shows how spiritual duties and secular obligations could overlap.",
     defaultFrameId: "neutral"
@@ -78,7 +78,7 @@ export const characters: Character[] = [
     id: "henry_v",
     displayName: "Henry V",
     shortName: "Henry V",
-    role: "Imperial envoy; king of the Romans",
+    role: "Holy Roman Emperor",
     description:
       "Henry IV's son: colder and more lawyerly than his father, heir to a war he did not start and means to end without dishonoring his house.",
     defaultFrameId: "formal"
@@ -87,9 +87,9 @@ export const characters: Character[] = [
     id: "calixtus_ii",
     displayName: "Calixtus II",
     shortName: "Calixtus",
-    role: "Papal envoy; bishop of Rome",
+    role: "Pope and bishop of Rome",
     description:
-      "An aristocrat and former hardliner of the reform, who will end by signing the peace he once denounced softer men for weighing.",
+      "Pope Calixtus II seeks a peace that protects the Church’s freedom to choose and consecrate her bishops.",
     defaultFrameId: "stern"
   }
 ];

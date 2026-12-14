@@ -1012,6 +1012,11 @@ li {
   font-size: 0.9rem;
 }
 
+.source-reference {
+  color: #24535c;
+  text-underline-offset: 0.18em;
+}
+
 .source-reader-panel,
 .source-placeholder {
   margin-top: 1rem;

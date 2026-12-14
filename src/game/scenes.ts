@@ -17,13 +17,13 @@ const episodeOneInvestigationCompleteFeedbackLines: FeedbackLine[] = [
     id: "ep1-investigation-complete-judge-1",
     speakerId: "judge_historia",
     text:
-      "Four items — two sworn in the chapel, two filed in the chancery. Notice that the ceremony and the accounting each supplied half. The court will now hear Bishop Anselm."
+      "Willow Mill, west of the river. Six sacks to the royal household. The clerk has restored both names in the ledger. Now tell me, Advocate, did the bishop owe the king that flour?"
   },
   {
     id: "ep1-investigation-complete-otto-1",
     speakerId: "chancellor_otto",
     text:
-      "A word of advice, Advocate. The bishop is not lying. He is telling you the truth as he sees it. Your task is to show this court what he is leaving out."
+      "A gift and a debt look much the same on a cart. You’ll need the terms of service. Read the exhibits before presenting them, and ask the bishop what he remembers."
   }
 ];
 
@@ -52,14 +52,14 @@ const episodeOneScenes: Scene[] = [
         speakerId: "judge_historia",
         frameId: "thoughtful",
         text:
-          "Some context, for the record. In the eleventh century, kings and popes fell into a great quarrel over a single question: who grants a bishop his office — the crown or the Church? The chronicles call it the Investiture Controversy, and it shook every throne and altar in Europe. Our case begins before that storm broke."
+          "An eleventh-century king places a ring on a bishop’s finger and a pastoral staff in his hand. This is royal investiture. If you stood in that chapel, whose gift would you think it was to make a man a shepherd of souls?"
       },
       {
         id: "ep1-open-2",
         speakerId: "chancellor_otto",
         frameId: "formal",
         text:
-          "Bishop Anselm has petitioned the court. He asks the record to state that investiture was a purely spiritual rite — ring, staff, prayer — and that the king's part in it was courtesy. Nothing more."
+          "That question will divide popes and kings in the Investiture Controversy. We’ve imagined a bishop, Anselm, to bring the case before you. He says the king was simply doing him an honor."
       },
       {
         id: "ep1-open-3",
@@ -71,21 +71,21 @@ const episodeOneScenes: Scene[] = [
         speakerId: "chancellor_otto",
         frameId: "confident",
         text:
-          "Then that is what happened, Advocate. Forever. I have retained you because half the truth, once sealed, is worse than a lie — it cannot even be argued with."
+          "Then the next clerk who copies this record will wonder why the king bothered to come. I have retained you to find out what the bishop has left out."
       },
       {
         id: "ep1-open-5",
         speakerId: "judge_historia",
         frameId: "stern",
         text:
-          "Mind your tone, Chancellor. The bishop's half is true. The ring and the staff are sacred, and no finding of this court will make them less so."
+          "One thing we can settle now. When bishops lay hands on a man and pray over him at his consecration, it is Christ who makes him a shepherd of His Church. No king can give that grace."
       },
       {
         id: "ep1-open-6",
         speakerId: "chancellor_otto",
         frameId: "thoughtful",
         text:
-          "I do not ask the court to make them less. I ask it to notice what else a man was handed when he was handed the staff."
+          "Agreed, Judge. Yet the king rode three days to be there. I should like the record to say what business brought him."
       },
       {
         id: "ep1-open-7",
@@ -143,7 +143,7 @@ const episodeOneScenes: Scene[] = [
         label: "The altar cloth",
         rect: { xPct: 47.41, yPct: 43, widthPct: 26.75, heightPct: 9 },
         description:
-          "Silk, and recently cleaned. Someone knelt here within the week. Whatever this court decides investiture meant, men treated the place where it happened with fear and love.",
+          "Fresh linen on the altar. Tomorrow the bishop will offer Mass here. Ask the widow kneeling by the pillar what she wants of him. Her husband’s name remembered at this altar.",
         collectFeedback: ""
       },
       {
@@ -180,7 +180,7 @@ const episodeOneScenes: Scene[] = [
     title: "Royal Chancery Antechamber",
     backgroundId: "royalChanceryAntechamber",
     introduction:
-      "A side room connects the chapel to the royal records, where oaths, lands, and services pass through official hands.",
+      "The clerk has blotted two names in the service ledger. Find the ledger and the map. The bridge keeper may have seen the missing cart.",
     requiredEvidenceIds: episodeOneRequiredEvidenceIds,
     incompleteFeedback:
       "The court still needs the complete two-and-two set: ring and staff and the oath of fealty from the chapel; the map of bishopric lands and the royal service ledger from the chancery.",
@@ -210,7 +210,7 @@ const episodeOneScenes: Scene[] = [
         description:
           "Lands, towns, mills, and rights attached to a bishopric.",
         collectFeedback:
-          "Evidence added: Map of Bishopric Lands. Land and rights made a bishopric politically valuable."
+          "Map added. The bishop’s mills stand on both sides of the river. A bridge keeper has marked the direction of a cart in the margin."
       },
       {
         id: "ep1-hotspot-ledger",
@@ -220,7 +220,7 @@ const episodeOneScenes: Scene[] = [
         description:
           "Duties owed from a bishopric to the ruler.",
         collectFeedback:
-          "Evidence added: Royal Service Ledger. The office could support royal administration and travel."
+          "Ledger added. Two ink stains hide the origin and destination of a flour cart. Bring all four exhibits to the clerk to restore the entry."
       },
       {
         id: "ep1-hotspot-pigeonholes",
@@ -243,7 +243,7 @@ const episodeOneScenes: Scene[] = [
         label: "A worn bench",
         rect: { xPct: 33.61, yPct: 36, widthPct: 8.63, heightPct: 18 },
         description:
-          "Polished by generations of waiting petitioners. Bishops-elect sat here too, before the ceremony. What did they think about while they waited? The staff? Or the lands?",
+          "A bench worn smooth. Here a man might wait to ask the bishop to send a priest to his village. Or to hear an appeal over the toll at the bridge. Often enough it was the same man.",
         collectFeedback: ""
       }
     ],
@@ -257,11 +257,11 @@ const episodeOneScenes: Scene[] = [
     backgroundId: "courtMemory",
     witnessId: "bishop_anselm",
     openingPrompt:
-      "Press each statement for its full meaning. When a statement contradicts the evidence, present the item that exposes the gap.",
+      "Choose a question, then use a document to challenge the bishop’s claim.",
     statements: episodeOneTestimonyStatements,
     contradictions: episodeOneContradictions,
     completeFeedback:
-      "The contradictions are resolved. The court can now explain why the bishop's office stood in two worlds.",
+      "The record now distinguishes Anselm’s pastoral care from the duties he owes for his lands.",
     nextSceneIdByPerformance: { strong: "ep1-closing-strong", weak: "ep1-closing-weak", maxMissesForStrong: 2 },
     nextSceneId: "ep1-closing-strong"
   },
@@ -269,7 +269,7 @@ const episodeOneScenes: Scene[] = [
     id: "ep1-closing-strong",
     episodeId: "episode-1",
     type: "dialogue",
-    title: "The Record Is Sealed",
+    title: "The Court’s Judgment",
     backgroundId: "courtMemory",
     focusSpeakerOnly: true,
     characterPlacements: [
@@ -283,7 +283,7 @@ const episodeOneScenes: Scene[] = [
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "The court finds as follows, and the record will carry it: the ring and the staff are sacred signs, and the ceremony that bestows them is a sacred rite. The court further finds that the same ceremony bound office to land, land to service, and service to the king. Both findings are true. Neither is complete without the other."
+          "The court finds that the king had a claim on Anselm’s service for these lands. He had no power to make him a bishop. Yet he handed over the very signs of a shepherd’s care. Now I see how a child in that chapel might mistake the one gift for the other."
       },
       {
         id: "ep1-closing-strong-2",
@@ -296,7 +296,7 @@ const episodeOneScenes: Scene[] = [
         id: "ep1-closing-strong-3",
         speakerId: "judge_historia",
         frameId: "thoughtful",
-        text: "It will, Bishop. That is the only kind of record worth sealing."
+        text: "It will. The clerk will put the care of souls first, as you asked. Think of the widow who came to have her husband remembered at Mass. What would she say if you offered her only a well-kept bridge?"
       },
       {
         id: "ep1-closing-strong-4",
@@ -312,7 +312,7 @@ const episodeOneScenes: Scene[] = [
     id: "ep1-closing-weak",
     episodeId: "episode-1",
     type: "dialogue",
-    title: "The Record Is Sealed",
+    title: "The Court’s Judgment",
     backgroundId: "courtMemory",
     focusSpeakerOnly: true,
     characterPlacements: [
@@ -326,7 +326,7 @@ const episodeOneScenes: Scene[] = [
         speakerId: "judge_historia",
         frameId: "stern",
         text:
-          "The court finds that investiture carried both sacred and feudal meaning. The record will carry the finding — though it will not note how narrowly the court arrived at it, nor how often the Advocate asked the evidence to say things it did not say."
+          "The king could rightly ask service for the lands. He could never make Anselm a successor of the Apostles. Giving him the shepherd’s staff made it perilously easy to confuse those things. We took a long road to that finding, Advocate."
       },
       {
         id: "ep1-closing-weak-2",
@@ -340,7 +340,7 @@ const episodeOneScenes: Scene[] = [
         speakerId: "chancellor_otto",
         frameId: "stern",
         text:
-          "The Chancellery's confidence in you was expensive today, Advocate. The record is safe. Spend my confidence more carefully in the next case."
+          "I had my doubts, Advocate. But you went back to the record and made a better case. I shall need that persistence at Worms."
       }
     ],
     nextSceneId: "ep1-reflection"
@@ -350,12 +350,15 @@ const episodeOneScenes: Scene[] = [
     episodeId: "episode-1",
     type: "reflection",
     title: "Reflection: Why the Ring Mattered",
+    references: [
+      { label: "Catholic teaching on episcopal consecration • Catechism 1555–1561", url: "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_three/article_6/iii_the_three_degrees_of_the_sacrament_of_holy_orders.html" }
+    ],
     body:
-      "A bishop was not merely a private religious teacher. He cared for souls and performed sacred duties, but a bishopric could also include land, income, courts, legal rights, loyalty obligations, and service to a ruler. That dual role explains why investiture became politically explosive.",
+      "A bishop succeeds the Apostles. Christ entrusts him with teaching the faith, celebrating the sacraments and governing the people in his care. Anselm was right to put their salvation first.",
     keyTakeaways: [
-      "The ring and staff were spiritual symbols.",
-      "The office could also carry secular power.",
-      "Kings cared because bishoprics could help govern land, income, and loyalty."
+      "At episcopal consecration, bishops lay hands on the man chosen and pray for the gift of the Holy Spirit. The fullness of Holy Orders comes through this sacrament.",
+      "In our case, the bishopric’s lands also carried duties to the king. A bishop could serve his neighbors by maintaining a bridge as well as by feeding the poor.",
+      "If the king handed him the ring and staff, what might people think the bishop owed the king when he preached?"
     ],
     nextSceneId: "ep1-complete"
   },
@@ -365,9 +368,9 @@ const episodeOneScenes: Scene[] = [
     type: "summary",
     title: "Episode 1 Complete",
     body:
-      "You proved that bishops mattered politically because their offices could carry both sacred authority and practical power.",
+      "You showed why the king cared who held Anselm’s lands and why the ring and staff mattered to the Church.",
     teacherNote:
-      "Episode 1 checks the core misconception that investiture was only symbolic or only religious. The completed case supports the idea that bishoprics sat at the overlap of spiritual office and secular authority."
+      "Ask the student to imagine a bishop with no lands at all. Which of Anselm’s duties would remain? Then ask whether a king who endowed a church could demand that its bishop stay silent about an injustice."
   }
 ];
 

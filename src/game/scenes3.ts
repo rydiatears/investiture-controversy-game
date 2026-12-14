@@ -17,7 +17,7 @@ const episodeThreeRequiredEvidenceIds = [
 ];
 
 const episodeThreeIncompleteFeedback =
-  "The court needs the full file before testimony: the decree and the chronicle from the gatehouse; the princes' resolution and the countess's sworn copy from the hall; the pope's letter, the Forchheim dispatch, and the abbot's deposition from the courtyard.";
+  "The court needs seven exhibits. Find the decree and chronicle in the gatehouse, the princes’ plans and Henry’s oath in the hall, and the pope’s letter, the Forchheim dispatch and Hugh’s deposition in the courtyard.";
 
 const episodeThreeInvestigationCompleteFeedbackLines: FeedbackLine[] = [
   {
@@ -55,21 +55,21 @@ export const episodeThreeScenes: Scene[] = [
         speakerId: "judge_historia",
         frameId: "stern",
         text:
-          "Two petitions, Advocate. One gate. The court has been asked to seal two accounts of the same three days, and they cannot both be the record."
+          "Two petitions, Advocate. One gate. In January 1077, Henry IV came to Canossa seeking release from the excommunication Gregory VII had pronounced the previous February. Now two parties want us to seal their accounts of those three days."
       },
       {
         id: "ep3-open-2",
         speakerId: "chancellor_otto",
         frameId: "formal",
         text:
-          "The papal party submits a chronicler's account: a penitent king, barefoot in the snow, and a pope moved by mercy alone — the Church's authority vindicated, the matter resolved. The Chancellery asks only that the account be tested before it is sealed."
+          "The papal party offers a chronicle of a penitent king, a merciful pope and a quarrel laid to rest. A lovely ending. I should like the court to check whether it happened."
       },
       {
         id: "ep3-open-3",
         speakerId: "magister_canon",
         frameId: "formal",
         text:
-          "And the king submits his own: penance performed, absolution granted, the slate wiped — and every quarrel since laid at other men's feet. I ask what the Chancellor asks. Test it."
+          "The king’s petition says that once Gregory lifted the ban, Henry had settled everything he owed the princes. I ask what the Chancellor asks. Test it."
       },
       {
         id: "ep3-open-4",
@@ -88,13 +88,13 @@ export const episodeThreeScenes: Scene[] = [
         speakerId: "chancellor_otto",
         frameId: "thoughtful",
         text:
-          "Understand my ground, Advocate. My side's account was written by a man who was not there. I would rather it survive questioning now than fail it in front of history."
+          "My king crossed the Alps in winter. I have heard men say that he did it all for a crown. I doubt any of them can see that far into another man’s heart."
       },
       {
         id: "ep3-open-7",
         speakerId: "magister_canon",
         frameId: "dry",
-        text: "And mine: a king who has knelt writes more carefully than a king who has not. Careful documents want careful readers."
+        text: "Our chronicler never saw Canossa. Gregory did. If the two disagree, Advocate, do the Holy Father the courtesy of reading his letter."
       },
       {
         id: "ep3-open-8",
@@ -213,7 +213,7 @@ export const episodeThreeScenes: Scene[] = [
         evidenceId: "ep3-ev-resolution",
         description: "Sorted document bundles — the countess corresponded with everyone.",
         collectFeedback:
-          "Evidence added: the Resolution of the Princes. Sworn at Tribur — read what it schedules, and for when."
+          "Evidence added. The princes’ plans at Tribur. Read what they scheduled, and for when."
       },
       {
         id: "ep3-hotspot-maps",
@@ -318,14 +318,14 @@ export const episodeThreeScenes: Scene[] = [
         frameId: "formal",
         grantsEvidenceId: "ep3-ev-oath",
         text:
-          "At the end, yes. Sworn and sealed before the gate opened — and my name upon it as surety. I guaranteed the king's word to the pope, Advocate. A guarantor keeps her documents, and keeps them honest."
+          "The king gave his word, Advocate, and Gregory sent a copy to the princes. He named me among those who stood surety. I can hardly guarantee a man’s word without knowing what he promised. Here. Read it."
       },
       {
         id: "ep3-matilda-8",
         speakerId: "countess_matilda",
         frameId: "dry",
         text:
-          "Read it before you wave it about. Historia charges for enthusiasm now — and my name is on that parchment. Handle it like it matters."
+          "Take care with it. My good name went into that bargain, and I intend to have it back."
       }
     ],
     nextSceneId: "ep3-great-hall"
@@ -364,7 +364,7 @@ export const episodeThreeScenes: Scene[] = [
         label: "A rider's dispatch, filed late",
         rect: { xPct: 79.34, yPct: 49, widthPct: 8.63, heightPct: 13 },
         evidenceId: "ep3-ev-rudolf",
-        description: "A road-worn dispatch that reached the pope's party as it prepared to leave. Dated March.",
+        description: "A dispatch from Forchheim, filed with the court after the meeting at Canossa. Dated March.",
         collectFeedback:
           "Evidence added: the Dispatch from Forchheim. Less than seven weeks after the gate. Dates matter in this case."
       },
@@ -373,7 +373,7 @@ export const episodeThreeScenes: Scene[] = [
         label: "The chapel door",
         rect: { xPct: 51.73, yPct: 54, widthPct: 6.9, heightPct: 14 },
         description:
-          "Small, plain, and the destination of the whole affair. Whatever was negotiated elsewhere, what happened past this door was a sacrament — and every witness, friendly or hostile, agrees it was performed.",
+          "Through a door like this Henry could once again approach the altar and receive the Body of Christ. Think what that meant to him, even if no prince ever bowed to him again.",
         collectFeedback: ""
       },
       {
@@ -389,7 +389,7 @@ export const episodeThreeScenes: Scene[] = [
         label: "The traveling altar",
         rect: { xPct: 16.35, yPct: 59, widthPct: 9.49, heightPct: 22 },
         description:
-          "The pope's portable altar, packed for a journey he never finished. He was bound for Augsburg, to sit in judgment on a king in Germany. The king arrived first, and the journey became unnecessary.",
+          "A portable altar, packed for a journey across the Alps. The escort Gregory expected failed to arrive. Even after the king left Canossa, the pope still hoped to meet the princes in Germany.",
         collectFeedback: ""
       },
       {
@@ -397,7 +397,7 @@ export const episodeThreeScenes: Scene[] = [
         label: "The mule",
         rect: { xPct: 44.82, yPct: 56, widthPct: 8.63, heightPct: 17 },
         description:
-          "Abbot Hugh's mule, patient in the cold. Cluny's abbot crossed the Alps in winter in his early fifties, because his godson and his friend were about to destroy each other. Some journeys in this story were undoubtedly made for love.",
+          "Hugh’s mule has found a patch of winter sun. In all the arguments about why men crossed the Alps that winter, nobody has asked the mule.",
         collectFeedback: ""
       },
       {
@@ -440,7 +440,7 @@ export const episodeThreeScenes: Scene[] = [
         speakerId: "abbot_hugh",
         frameId: "gentle",
         text:
-          "Yes. Henry is my godson — I held him at the font. Gregory has been my friend forty years; he was a monk under my roof before he was anything at all. When the two people you love most take hold of each other's throats, you do not choose. You go."
+          "Yes. Henry is my godson. Gregory is my friend. When the two people you love most take hold of each other’s throats, you do not choose. You go."
       },
       {
         id: "ep3-hugh-4",
@@ -453,7 +453,7 @@ export const episodeThreeScenes: Scene[] = [
         frameId: "firm",
         grantsEvidenceId: "ep3-ev-hugh",
         text:
-          "Both. Which is to say neither, which is to say you should not take my word for what moved either heart. I have sworn a deposition for the court: what I saw, and only what I saw. The wool. The bare feet. The weeping — true weeping, Advocate; I have heard confessions for forty years and I know the performed kind. And the counsel, taken and taken again, up in the hall. All of it."
+          "Both. I saw the bare feet, the wool, the tears. I believed my godson was sorry. I have known him since he was a child, Advocate, and even I cannot tell you all that passed between that man and God."
       },
       {
         id: "ep3-hugh-6",
@@ -496,20 +496,20 @@ export const episodeThreeScenes: Scene[] = [
         id: "ep3-entrance-1",
         speakerId: "judge_historia",
         frameId: "formal",
-        text: "The court calls Gregory, bishop of Rome."
+        text: "The court calls Gregory, bishop of Rome. Holiness, will you read the claims filed on your behalf?"
       },
       {
         id: "ep3-entrance-2",
         speakerId: "gregory_vii",
         frameId: "calm",
         text:
-          "The court has my letter; it may have my voice as well. I have answered for those three days to God already, Advocate. Answering to a record will be the easier of the two."
+          "Gladly. But the chronicler has put a good many words in my mouth. I wrote to the German princes myself. Keep that letter close, Advocate."
       },
       {
         id: "ep3-entrance-3",
         speakerId: "chancellor_otto",
         frameId: "dry",
-        text: "Do not be certain, Holiness. The record has been taking lessons."
+        text: "Clerk, enter the petition and the pope’s letter under separate seals."
       }
     ],
     nextSceneId: "ep3-gregory-testimony"
@@ -522,7 +522,7 @@ export const episodeThreeScenes: Scene[] = [
     backgroundId: "courtMemory",
     witnessId: "gregory_vii",
     openingPrompt:
-      "The pope answers for the papal party's account. Press each statement for its full meaning; when it contradicts the evidence, present the item that completes the record.",
+      "Gregory reads three claims from the petition filed in his name. Press each one, then present the evidence that tests the chronicler’s story.",
     statements: episodeThreeGregoryStatements,
     contradictions: episodeThreeGregoryContradictions,
     completeFeedback: "Both petitions are answered. The court will enter its ruling.",
@@ -551,7 +551,7 @@ export const episodeThreeScenes: Scene[] = [
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "The court rules on both petitions at once, because the three days will not be divided. To the king's petition: granted, that the penance was real, the absolution valid, and the reconciliation of a soul complete. Denied, that the matter closed — the kingdom's case was never heard at that gate, and less than seven weeks later it was heard elsewhere. To the papal party's petition: granted, that the pope acted as a priest, that he hesitated as an honest judge hesitates, and that mercy — the court will use his word — was truly in it. Denied, that politics stood outside the gate, and denied that the story ends there. The record will carry one account now, and it is longer than either petition wished: a true absolution, sought under a deadline, granted on terms, followed by a war. Sealed."
+          "Henry did penance. Gregory lifted the ban and restored him to communion with the Church. Henry still owed the princes an answer. As for the chronicler’s tale of perfect agreement, Gregory himself preserved the voices of those who begged him to show mercy. We can record what each man did. God alone knows their hearts. Sealed."
       },
       {
         id: "ep3-closing-strong-2",
@@ -564,7 +564,7 @@ export const episodeThreeScenes: Scene[] = [
         speakerId: "gregory_vii",
         frameId: "calm",
         text:
-          "The record says I let the world in on conditions. So does every confessor who has ever set a penance. I can live in that record, Advocate. I have lived in harder ones."
+          "I prayed for his salvation when I bound him and when I loosed him. I shall have to answer for both."
       },
       {
         id: "ep3-closing-strong-4",
@@ -583,7 +583,7 @@ export const episodeThreeScenes: Scene[] = [
         speakerId: "judge_historia",
         frameId: "thoughtful",
         text:
-          "Enjoy the agreement, gentlemen. The last case will ask what fifty years of war did to it — and what kind of settlement can end a quarrel both sides were right about. The court stands adjourned."
+          "Enjoy the agreement, gentlemen. In March 1080 Gregory would excommunicate Henry again and back Rudolf. The next case will ask what it took to make peace when neither man was alive to sign it. The court stands adjourned."
       }
     ],
     nextSceneId: "ep3-reflection"
@@ -606,7 +606,7 @@ export const episodeThreeScenes: Scene[] = [
         speakerId: "judge_historia",
         frameId: "stern",
         text:
-          "The court rules on both petitions, and the ruling is what it would have been — the record keeps what is proven, however long the proving takes. It took long today. The record will note that the court's patience was spent on a road with many wrong turnings, and that the truth arrived cold."
+          "The ruling stands, Advocate, though it took a cold and winding road to get here. Henry returned to communion. His promises to answer the princes remained. The court can record the penance, the pardon and the quarrel that followed. It leaves the judgment of hearts to God."
       },
       {
         id: "ep3-closing-weak-2",
@@ -636,13 +636,17 @@ export const episodeThreeScenes: Scene[] = [
     id: "ep3-reflection",
     episodeId: "episode-3",
     type: "reflection",
-    title: "Reflection: Both at Once",
+    title: "Reflection: What Changed at Canossa?",
+    references: [
+      { label: "Gregory on correcting and receiving Henry, 1076", url: "https://avalon.law.yale.edu/medieval/inv06.asp" },
+      { label: "Gregory’s second sentence against Henry, March 1080", url: "https://avalon.law.yale.edu/medieval/inv12.asp" }
+    ],
     body:
-      "Canossa is the hardest kind of history: an event where everyone told the truth and no one told all of it. The king's grief was real, and so was his deadline. The pope's mercy was real, and so were his terms. The court entered all of it — and entered what both petitions left out: less than seven weeks later, the princes raised a rival king; the war began anyway.",
+      "In January 1077 Pope St. Gregory VII lifted Henry’s excommunication. Henry could receive Holy Communion again. Imagine hearing that news after nearly a year under the ban. Then imagine riding home to face the princes whose grievances you had sworn to address.",
     keyTakeaways: [
-      "Canossa was both at once: a real absolution and real politics. Henry's grief and his deadline traveled the same road; Gregory's mercy and his terms passed through the same gate. The honest record refuses to choose between them, because the men themselves could not.",
-      "No document can see inside a heart. Motive has to be inferred from what was done — what was sworn, when, and before whom. The dramatic chronicle asserted motives; the oath, the letters, and the dispatches proved acts. Trust the documents that know their own limits.",
-      "Canossa ended nothing except an excommunication. Less than seven weeks later the princes raised a rival king with Rome's legates watching in silence. Both sides' stories stop at the gate — because the gate is the last scene that flatters either of them."
+      "The approaching meeting at Augsburg gave Henry reason to hurry. Could a man fear losing his kingdom and sincerely repent of his sins?",
+      "Gregory believed he would answer to God for Henry’s soul. His own letter records that some called him cruel. Why might a shepherd hesitate? Why might he finally open the gate?",
+      "In March 1077, less than seven weeks later, princes elected Rudolf of Swabia at Forchheim. Gregory initially withheld his support. In March 1080 he backed Rudolf and excommunicated Henry again."
     ],
     nextSceneId: "ep3-complete"
   },
@@ -652,8 +656,8 @@ export const episodeThreeScenes: Scene[] = [
     type: "summary",
     title: "Episode 3 Complete",
     body:
-      "You refused both half-stories of Canossa. The record now carries one account, longer than either petition wished: a true absolution, sought under a deadline, granted on terms, followed by a war.",
+      "Henry returned to communion with the Church at Canossa. His oath to address the princes’ grievances still bound him.",
     teacherNote:
-      "This episode assesses whether the student can hold a both-and finding under pressure from two directions at once. The five contradictions target, in plain terms: the belief that Henry's crossing was purely penitential; the belief that Canossa settled the conflict; the belief that Gregory stood above politics; the belief that Gregory was a cold calculator — the correction shows him agonizing, and the proof is his own letter; and the belief that either side's story truly ends at the gate. The strongest sign of understanding is the student's handling of Gregory's testimony: every correction should make him larger, not smaller — a reformer who saw the politics and chose the sacrament anyway. Abbot Hugh's deposition extends the earlier lesson about weighing partisan sources: his bias is affection for both men, and the court weighs his love without discarding his eyes. The Forchheim dispatch defeating both witnesses' final claims is the episode's thesis in mechanical form — no ending is the one thing both sides left out. Partial-credit entries mark places the student resolved a claim with a weaker document than the file contained; treat these as discussion openers, not errors. A good post-play discussion question is the second reflection point: how do historians infer motive when no source can see a heart? Pairs with the Investiture Controversy lectures and the Gregory VII and Henry IV handouts from the course."
+      "Read Gregory’s explanation of his duty to correct Henry alongside his letter from Canossa. Where do you see justice and mercy in each? Hugh’s deposition and the partisan chronicle are imagined. Gregory’s letter names Hugh, Matilda and Adelaide. What does it tell us that the chronicler omits? Compare the legates’ presence in March 1077 with Gregory’s decision in 1080."
   }
 ];

@@ -21,7 +21,7 @@ const episodeFourInvestigationCompleteFeedbackLines: FeedbackLine[] = [
     speakerId: "judge_historia",
     frameId: "stern",
     text:
-      "Five documents, Advocate: two failures, two confessions of interest, and your own three findings. That is everything anyone knows about how this war ends. The envoys will speak now — press them, and mark what each will not say."
+      "Five documents, Advocate. Two failures, two confessions of interest and three findings under our seal. Now the emperor and the pope will speak. Press them, and mark what each will not say."
   },
   {
     id: "ep4-investigation-complete-otto-1",
@@ -50,28 +50,28 @@ export const episodeFourScenes: Scene[] = [
         id: "ep4-open-1",
         speakerId: "judge_historia",
         frameId: "stern",
-        text: "No petition today, Advocate. The court has waited fifty years for one, and it now understands that none is coming."
+        text: "Worms again, Advocate. September 1122. Forty-six years have passed since the bishops sent their letter. Where is the draft of the peace?"
       },
       {
         id: "ep4-open-2",
         speakerId: "chancellor_otto",
         frameId: "formal",
         text:
-          "None can come. The side that proposes peace admits its claim was never winnable. My king will not say the first word. Neither will Rome."
+          "In how many pieces would you like it, Judge? We have a chest full of drafts. Ask Canon what became of the men who began this quarrel."
       },
       {
         id: "ep4-open-3",
         speakerId: "magister_canon",
         frameId: "dry",
         text:
-          "So two old men sit in an antechamber, counsel to envoys who are forbidden to speak first, in a war that has outlived every man who started it."
+          "Henry IV backed a rival to Gregory, the antipope Clement III, who crowned him emperor in Rome in 1084. Gregory died in exile at Salerno the next year. Henry died in 1106. And here we sit, Otto, two old men still arguing their case."
       },
       {
         id: "ep4-open-4",
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "The record of this controversy is complete except for its ending, and a record that ends in a contradiction cannot be sealed — it teaches nothing, and teaching is the only thing this court is for. The court therefore appoints its own instrument. Advocate: your client, as it has always been, is the record. This time you will not test an account of the past. You will draft the entry that ends it."
+          "Then let us put that chest to use. Advocate, examine the bargains that failed. Hear what the emperor and the pope ask today. Then draft a peace that could survive the men who sign it."
       },
       {
         id: "ep4-open-5",
@@ -83,21 +83,21 @@ export const episodeFourScenes: Scene[] = [
         speakerId: "judge_historia",
         frameId: "stern",
         text:
-          "On the record's. Three findings stand entered and sealed — you argued them yourself. Build with them. The envoys of the king and of the pope will answer questions; their counsel wait in the antechamber; the failures of other drafters are preserved for study. Read everything. This court has never sealed a guess, and it will not end on one."
+          "On the court’s. We call Emperor Henry V, son of Henry IV, and Pope Calixtus II. You may question them both here, whatever distance lay between them in life. Their counsel wait in the antechamber. Read the two failed bargains of 1111 before you offer a third."
       },
       {
         id: "ep4-open-7",
         speakerId: "chancellor_otto",
         frameId: "thoughtful",
         text:
-          "I ask one thing, Advocate. When it is done, I must be able to stand before the king and call it no surrender. Draft me that."
+          "Remember Anselm’s bridge, Advocate. The emperor must know who has the right to collect the toll and who has the duty to keep that bridge standing."
       },
       {
         id: "ep4-open-8",
         speakerId: "magister_canon",
         frameId: "thoughtful",
         text:
-          "And I before the pope, the same. If we can both say it, you will have done what fifty years could not."
+          "And if the emperor takes an unjust toll himself, Anselm must be free to tell him so. Put that freedom into your draft."
       }
     ],
     nextSceneId: "ep4-settlement-chamber"
@@ -127,7 +127,7 @@ export const episodeFourScenes: Scene[] = [
         label: "A charter under glass",
         rect: { xPct: 60.35, yPct: 57, widthPct: 12.94, heightPct: 12 },
         evidenceId: "ep4-ev-extorted",
-        description: "The imperial-maximal settlement of 1111 — and how it was obtained.",
+        description: "The April 1111 concession Henry won from a captive pope.",
         collectFeedback:
           "Evidence added: the Privilege of 1111. The parchment is flawless. Ask how the signature was got."
       },
@@ -136,9 +136,9 @@ export const episodeFourScenes: Scene[] = [
         label: "A withdrawn proposal, filed",
         rect: { xPct: 28.43, yPct: 61, widthPct: 12.08, heightPct: 12 },
         evidenceId: "ep4-ev-exchange",
-        description: "Paschal's radical exchange of 1111 — read aloud once, withdrawn before sunset.",
+        description: "Paschal’s proposal of February 1111, abandoned amid protests.",
         collectFeedback:
-          "Evidence added: the Proposal of the Exchange. The most spiritual clause ever drafted, and the margins are furious."
+          "Evidence added. The Proposal of the Exchange. Read what Paschal hoped to free bishops to do, then look at the margins."
       },
       {
         id: "ep4-hotspot-register",
@@ -170,7 +170,7 @@ export const episodeFourScenes: Scene[] = [
         label: "The window over Worms",
         rect: { xPct: 53.45, yPct: 4, widthPct: 10.35, heightPct: 32 },
         description:
-          "The same city where twenty-six bishops signed a renunciation, fifty years ago. Worms keeps being where this quarrel does its paperwork. Cities get reputations the way men do.",
+          "Forty-six years ago the bishops sent their letter from this city. Worms keeps being where this quarrel does its paperwork. Cities get reputations the way men do.",
         collectFeedback: ""
       },
       {
@@ -188,7 +188,7 @@ export const episodeFourScenes: Scene[] = [
     id: "ep4-antechamber",
     episodeId: "episode-4",
     type: "investigation",
-    title: "The Envoys' Antechamber",
+    title: "The Counsel’s Antechamber",
     backgroundId: "envoysAntechamber",
     introduction:
       "The counsel of both sides wait here — forty years of opposition, one shared fire, and nothing left to hide.",
@@ -285,7 +285,7 @@ export const episodeFourScenes: Scene[] = [
         speakerId: "chancellor_otto",
         frameId: "formal",
         text:
-          "Not the ring. Not the staff. Hear me say it in a room with a door, because the king cannot say it anywhere: the symbols were never the treasure. What the crown cannot lose is what stands behind them — the service of the bishops' lands, the counsel of the bishops, and the sure knowledge that a man holding a third of the kingdom is bound to the kingdom."
+          "A court on the road needs a roof. A town needs a judge. If the emperor grants a church the right to hold a court or take a toll, he must know who will answer for it."
       },
       {
         id: "ep4-otto-int-4",
@@ -298,7 +298,7 @@ export const episodeFourScenes: Scene[] = [
         frameId: "thoughtful",
         grantsEvidenceId: "ep4-ev-imperial-lines",
         text:
-          "Then I have a long night's work with the king, and a case I believe I can make. I have put it in writing for the court — what we must keep, what we can grieve and survive. Do not quote it to my side. Build with it."
+          "Then I have a long night’s work ahead of me, and a case I believe I can make. I have written down which duties must survive if the king gives up the ring and staff. Read it before you draft."
       },
       {
         id: "ep4-otto-int-6",
@@ -329,19 +329,19 @@ export const episodeFourScenes: Scene[] = [
       {
         id: "ep4-canon-int-2",
         speakerId: "junior_advocate",
-        text: "Then give me the Church's floor instead. What can Rome not lose?"
+        text: "Then tell me what the Church must be free to do."
       },
       {
         id: "ep4-canon-int-3",
         speakerId: "magister_canon",
         frameId: "formal",
         text:
-          "Free election. Free consecration. And no lay hand — none, ever again — on the ring or the staff. Those three are the reform, Advocate. Everything else Gregory's heirs have fought about is furniture."
+          "Choose a shepherd according to her law. Consecrate him freely. And let no emperor hand him ring and staff as if Christ had entrusted the flock to the emperor."
       },
       {
         id: "ep4-canon-int-4",
         speakerId: "junior_advocate",
-        text: "Everything else? The lands? The king standing in the room?"
+        text: "Could the emperor witness an election? Could he still grant lands?"
       },
       {
         id: "ep4-canon-int-5",
@@ -349,7 +349,7 @@ export const episodeFourScenes: Scene[] = [
         frameId: "thoughtful",
         grantsEvidenceId: "ep4-ev-papal-lines",
         text:
-          "The lands were never the sacrament — a truth Rome has known longer than it has said. And a king present at an election is a king watching, not a king choosing, provided the draft keeps those two things distinct. Whether it can is the whole art. I have sworn a memorandum for the court: the claims that are the treasure, and the claims that are only the box it came in."
+          "Yes. He might even help the better claim in a disputed election, guided by the bishops of the province. But if he can simply name his man, what remains of the election? I have set my answer down for you."
       },
       {
         id: "ep4-canon-int-6",
@@ -369,10 +369,10 @@ export const episodeFourScenes: Scene[] = [
     backgroundId: "wormsSettlement",
     witnessId: "henry_v",
     openingPrompt:
-      "The imperial envoy states the crown's position. There is nothing to break here — press for what stands beneath the words.",
+      "Press Henry V to learn which duties he needs to protect and why he fears losing the ring and staff.",
     statements: episodeFourHenryVStatements,
     contradictions: [],
-    completeFeedback: "The crown's position is heard. The court calls the pope's envoy.",
+    completeFeedback: "The crown’s position is heard. The court calls Pope Calixtus II.",
     nextSceneId: "ep4-hearing-calixtus"
   },
   {
@@ -383,23 +383,28 @@ export const episodeFourScenes: Scene[] = [
     backgroundId: "wormsSettlement",
     witnessId: "calixtus_ii",
     openingPrompt:
-      "The papal envoy states the Church's position. Press for what stands beneath the words.",
+      "Press Calixtus II to learn how he would protect the Church’s freedom and what part the emperor could still play.",
     statements: episodeFourCalixtusStatements,
     contradictions: [],
-    completeFeedback: "Both positions are heard. The table is ready, Advocate.",
+    completeFeedback: "Both witnesses heard. Check the five exhibits before you draft.",
     nextSceneId: "ep4-builder"
   },
   {
     id: "ep4-reflection",
     episodeId: "episode-4",
     type: "reflection",
-    title: "Reflection: The True Seam",
+    title: "What Happened at Worms",
+    references: [
+      { label: "Read both grants of the Concordat of Worms, 1122", url: "https://avalon.law.yale.edu/medieval/inv16.asp" },
+      { label: "Appointments today • Code of Canon Law, canon 377 §1", url: "https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib2-cann368-430_en.html" }
+    ],
     body:
-      "The Concordat of Worms did what fifty years of war could not, because it finally agreed with the record: the bishop's office stood in both worlds, and no draft that pretended otherwise could hold. The peace divided the office along its true seam — and was sealed as two free gifts, so that neither side ever had to say it lost.",
+      "On 23 September 1122 Henry V and Calixtus II made peace in two grants. Henry opened his by invoking the love of God and the healing of his own soul. Compare the promises below with your draft.",
     keyTakeaways: [
-      "The Concordat worked because it accepted what the whole record proved: the bishop's office stood in both worlds, and the peace divided the office along that seam — spiritual signs from spiritual hands, lands and duties from the crown, one man standing in both.",
-      "Neither side won, and that is why both sides could live. A settlement either side could call victory would have restarted the war. Sealing the peace as two free grants — each side giving, neither side asking — let both keep their dignity, which turned out to be a working part of the treaty, not a decoration on it.",
-      "Compromise is not the absence of principle. Rome never yielded the ring; the crown never yielded its bond with the men who held its lands. The negotiators' art was telling which claims were the treasure and which were only the box it came in."
+      "Henry renounced investiture with ring and staff and guaranteed canonical election and free consecration. Calixtus allowed the emperor to grant the regalia by the scepter and receive the service due for them.",
+      "In the German kingdom the emperor could attend elections, which were to be free of simony and violence. In a dispute he could help the side with the better claim, guided by the archbishop and the other bishops of the province.",
+      "The German grant speaks of the bishop-elect receiving the regalia. In Italy and Burgundy the consecrated bishop had up to six months to receive them. Why might the order matter to a ruler?",
+      "A note for readers of the translation below. Where it says “lance,” the Latin reads per sceptrum, meaning “by the scepter.”"
     ],
     nextSceneId: "ep4-complete"
   },
@@ -409,8 +414,8 @@ export const episodeFourScenes: Scene[] = [
     type: "summary",
     title: "The Record Is Complete",
     body:
-      "Your sealed draft is entered with the court's findings beside it. Read each clause below to see where it follows the record, where it leaves a seam, and where it overreaches.",
+      "The court has sealed your draft. Read the findings on each clause and compare your choices with the promises made in 1122.",
     teacherNote:
-      "This finale assesses whether the student can apply the series' three findings rather than merely recall them: the dual office, the reality of both sides' claims, and the impossibility of simple victory. The wrong clauses are not hypotheticals — the imperial-maximal and papal-maximal settlements were both genuinely attempted in 1111, and the refusal feedback cites what actually happened to each. The hardest choice by design is the German exception: the historically correct clause looks like a concession to the crown, and a student who has concluded that the Church was simply right will balk exactly there — that hesitation is the teaching moment, and a good post-play discussion opener is which clause was hardest to commit and why. The two clauses accepted at partial credit are defensible drafting errors, not moral ones; treat a sealed partial as a discussion opener about why vague treaty language fails. A student who reaches a failure ending has still met the episode's richest content — the refusal exchanges and the ending's named consequences — and the endings are written so that replaying to reach the Concordat is a natural next step rather than a punishment lap. Pairs with the course's Investiture Controversy materials; the settlement's actual text is short and rewarding to read side by side with the student's own sealed draft."
+      "What could the emperor do in a disputed election? What could he no longer do with the ring and staff? The Church’s procedures can change. Today the pope freely appoints bishops or confirms those lawfully elected (canon 377 §1). The game models the terms at Worms. The grants also cover peace and restitution. Two alternatives draw on 1111. Other alternatives and their outcomes are imagined."
   }
 ];

@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { decorativeAssets, getEvidenceAsset, sourceReaderFrames } from "../game/assets";
 import { getEvidence, getEpisodeEvidence } from "../game/evidence";
+import { deliverySolved } from "../game/anselm";
 import { uiFeedback } from "../game/feedback";
 import { getScene } from "../game/scenes";
 import { getSourceDocument } from "../game/sources";
@@ -157,7 +158,7 @@ function EvidenceDetail({
     <>
       <div className="detail-topline">
         <div>
-          <p className="eyebrow">Selected Evidence</p>
+          <p className="eyebrow">{source?.provenance ?? "Selected Evidence"}</p>
           <h2>{evidence.title}</h2>
         </div>
         <button type="button" onClick={() => dispatch({ type: "SELECT_EVIDENCE", evidenceId: evidence.id })}>
@@ -175,8 +176,24 @@ function EvidenceDetail({
         ) : null}
         <div>
           <p>{evidence.inspectText}</p>
+          {evidence.id === "ep1-bishopric-lands" && (
+            <p><strong>Map margin · </strong>Oak and Willow mills stand west of the bridge. Abbey Mill stands east.</p>
+          )}
+          {evidence.id === "ep1-royal-service-ledger" && (
+            <p><strong>Easter Monday · </strong>{deliverySolved(state.anselm)
+              ? "Entry restored. Six sacks from Willow Mill crossed the bridge eastward to the royal household."
+              : "Six sacks of flour. The clerk has blotted out the mill and the recipient."}</p>
+          )}
           <p className="teaching-point">{evidence.teachingPoint}</p>
-          {evidence.sourceNote ? <p className="source-note">{evidence.sourceNote}</p> : null}
+          {source && (
+            <p className="source-note">
+              {source.citationUrl ? (
+                <a className="source-reference" href={source.citationUrl} target="_blank" rel="noopener noreferrer">
+                  {source.citation} <span aria-hidden="true">↗</span>
+                </a>
+              ) : source.citation}
+            </p>
+          )}
         </div>
       </div>
       {source ? (
@@ -249,7 +266,6 @@ function SourceReaderPanel({
               </p>
             ))}
           </div>
-          <p className="source-note">{source.citation}</p>
         </div>
         {overflowing ? (
           <button type="button" className="reader-continue" onClick={continueReading}>
@@ -270,7 +286,6 @@ function SourceReaderPanel({
               </p>
             ))}
           </div>
-          <p className="source-note">{source.citation}</p>
         </div>
       </details>
       <div className="reader-actions">

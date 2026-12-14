@@ -74,41 +74,41 @@ export const episodeThreeGregoryStatements: TestimonyStatement[] = [
     id: "ep3-statement-g1-soul",
     speakerId: "gregory_vii",
     text:
-      "At that gate I was not a lord weighing a rival. I was a priest, and before me stood a penitent. I judged a soul, Advocate. Kingdoms did not pass my threshold.",
+      "The petition reads, “Gregory received a penitent. No business of the kingdom passed through the gate.” Attend to that second sentence, Advocate.",
     pressFeedbackLines: [
       {
         id: "ep3-press-g1-advocate-1",
         speakerId: "junior_advocate",
         text:
-          "The court has already entered, Holiness, that the king raced a political calendar to your gate. Did the calendar pass through the gate with him?"
+          "Holiness, when the king knelt, did you see a ruler or a sinner?"
       },
       {
         id: "ep3-press-g1-gregory-1",
         speakerId: "gregory_vii",
         frameId: "calm",
-        text: "Men bring the world with them to confession. The priest is not obliged to receive it."
+        text: "One of the sheep Christ entrusted to Peter. God will ask me what I did when that sheep went astray."
       },
       {
         id: "ep3-press-g1-advocate-2",
         speakerId: "junior_advocate",
-        text: "Three days is long to leave a penitent in the snow."
+        text: "Even if the sheep had led half a kingdom astray with him?"
       },
       {
         id: "ep3-press-g1-gregory-2",
         speakerId: "gregory_vii",
         frameId: "stern",
-        text: "Three days is short to test a king's sorrow. I have waited longer on smaller men."
+        text: "All the more reason to call him back. And a king who has wronged his people has much to set right."
       },
       {
         id: "ep3-press-g1-advocate-3",
         speakerId: "junior_advocate",
-        text: "Then what ended the waiting, Holiness?"
+        text: "Did Henry give you his word that he would?"
       },
       {
         id: "ep3-press-g1-gregory-3",
         speakerId: "gregory_vii",
         frameId: "calm",
-        text: "Mercy. Write that down; it will be doubted, and it will still be true."
+        text: "Find the words he gave me, Advocate. I should like the clerk to hear them."
       }
     ],
     contradictionId: "ep3-contradiction-g1"
@@ -117,30 +117,30 @@ export const episodeThreeGregoryStatements: TestimonyStatement[] = [
     id: "ep3-statement-g2-nodoubt",
     speakerId: "gregory_vii",
     text:
-      "Conditions, then — the record may keep its conditions. But hear what it will not shake: I did not waver. The Church acted with one mind at that gate, her judgment untroubled, her course clear. There was no doubt in me, Advocate. There was only the office.",
+      "Here is the next claim. “All who stood with Gregory agreed the gate must stay shut. No one reproached him for keeping the king waiting.”",
     pressFeedbackLines: [
       {
         id: "ep3-press-g2-advocate-1",
         speakerId: "junior_advocate",
-        text: "Untroubled, Holiness. For all three days?"
+        text: "How long did Henry wait, Holiness?"
       },
       {
         id: "ep3-press-g2-gregory-1",
         speakerId: "gregory_vii",
         frameId: "stern",
-        text: "The office does not tremble because the man is cold."
+        text: "Three days. A long time to listen to a man weeping outside your gate."
       },
       {
         id: "ep3-press-g2-advocate-2",
         speakerId: "junior_advocate",
-        text: "And the men around you — your companions, your host?"
+        text: "And what did you hear inside it?"
       },
       {
         id: "ep3-press-g2-gregory-2",
         speakerId: "gregory_vii",
         frameId: "calm",
         text:
-          "Good souls. They saw a weeping king, and they wept. The judgment was not theirs to carry, so they could afford tears. I could not."
+          "My friends knew they could speak plainly to me. I told the princes just how plainly. Have you my letter?"
       }
     ],
     contradictionId: "ep3-contradiction-g2"
@@ -149,40 +149,40 @@ export const episodeThreeGregoryStatements: TestimonyStatement[] = [
     id: "ep3-statement-g3-finished",
     speakerId: "gregory_vii",
     text:
-      "Then let the record say it plainly. I restored a penitent, and my part in the quarrel was finished. What princes did afterward with crowns is their sin or their right — I made no king, and I unmade none. The story, for me, ends at the gate.",
+      "One last line. “When Gregory lifted the ban, his part in the quarrel ended. The fate of the crown he left entirely to the princes.”",
     pressFeedbackLines: [
       {
         id: "ep3-press-g3-advocate-1",
         speakerId: "junior_advocate",
-        text: "Ends, Holiness. Rome heard nothing further?"
+        text: "Did you consider the case of the princes settled, Holiness?"
       },
       {
         id: "ep3-press-g3-gregory-1",
         speakerId: "gregory_vii",
         frameId: "calm",
-        text: "Rome hears everything. Hearing is not doing."
+        text: "Henry had agreed to answer them. They had yet to be heard."
       },
       {
         id: "ep3-press-g3-advocate-2",
         speakerId: "junior_advocate",
-        text: "And when the princes acted — Rome said?"
+        text: "And when they chose a rival king, did you give him your blessing?"
       },
       {
         id: "ep3-press-g3-gregory-2",
         speakerId: "gregory_vii",
         frameId: "stern",
-        text: "Rome said what a careful judge says while men are still shouting. Rome reserved judgment."
+        text: "I reserved judgment. I would hear the cause before declaring for either man."
       },
       {
         id: "ep3-press-g3-advocate-3",
         speakerId: "junior_advocate",
-        text: "Reserved it. As something still hers to give."
+        text: "Would the princes have known you still took an interest?"
       },
       {
         id: "ep3-press-g3-gregory-3",
         speakerId: "gregory_vii",
         frameId: "calm",
-        text: "...As something still God's to give, through whatever instrument He has appointed. Yes."
+        text: "Look who went to hear them, Advocate."
       }
     ],
     contradictionId: "ep3-contradiction-g3"
@@ -200,7 +200,7 @@ export const episodeThreeHenryContradictions: Contradiction[] = [
         id: "ep3-success-h1-advocate-1",
         speakerId: "junior_advocate",
         text:
-          "The princes' resolution, Judge. Sworn at Tribur after the excommunication: the king answers at Augsburg at Candlemas, the pope invited to preside — and if he stands bound by anathema a year and a day, the throne is forfeit and the princes free to choose. Candlemas, Judge. He knelt at Canossa in January."
+          "The princes’ plans at Tribur, Judge. A meeting at Augsburg on Candlemas, the second of February. Gregory himself invited. A new king threatened if the ban lasted a year. Henry obtained absolution on the twenty-eighth of January. Five days to spare."
       },
       {
         id: "ep3-success-h1-henry-1",
@@ -214,7 +214,7 @@ export const episodeThreeHenryContradictions: Contradiction[] = [
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "No, Majesty, and this court will not ask it of you. Accepted, and entered: the penance was performed, and nothing before this court proves it insincere. Entered beside it: the calendar was political — an absolution in January dissolved a tribunal in February. Repentance and rescue arrived in the same act, and the record will not pretend to divide what the king himself could not."
+          "No, Majesty. Accepted, and entered. The dates give the king a political reason to hurry. They give this court no measure of his sorrow. Strike only the words “nothing else.”"
       }
     ],
     partialSuccessLinesByEvidenceId: {
@@ -223,7 +223,7 @@ export const episodeThreeHenryContradictions: Contradiction[] = [
           id: "ep3-partial-h1-advocate-1",
           speakerId: "junior_advocate",
           text:
-            "The decree, Judge. Excommunication loosed his subjects from their oaths — a king under that bond is a king dissolving. Grief was not the only thing on the mountain with him."
+            "The decree, Judge. Gregory released Henry’s subjects from their oaths as well as excommunicating him. The king risked losing the obedience of his princes."
         },
         {
           id: "ep3-partial-h1-henry-1",
@@ -236,7 +236,7 @@ export const episodeThreeHenryContradictions: Contradiction[] = [
           speakerId: "judge_historia",
           frameId: "thoughtful",
           text:
-            "Accepted, though a stronger proof sat in the Advocate's file. The decree shows what the king stood to lose; it does not show when. Entered, in a smaller hand: the crossing was made under political peril as well as spiritual grief."
+            "Accepted in part. The decree shows what Henry stood to lose. It leaves us asking why he crossed in January. The stronger exhibit would have given us a date to reckon from."
         }
       ]
     },
@@ -256,7 +256,7 @@ export const episodeThreeHenryContradictions: Contradiction[] = [
           speakerId: "judge_historia",
           frameId: "stern",
           text:
-            "The oath was sworn at the gate's opening, Advocate. The king's claim is about what carried him to the gate. Order matters in this court."
+            "The oath was sworn at Canossa. The king’s claim is about what carried him there. Order matters in this court."
         },
         {
           id: "ep3-fail-h1-oath-henry-1",
@@ -354,7 +354,7 @@ export const episodeThreeHenryContradictions: Contradiction[] = [
       title: "The Calendar Crossed With Him",
       evidenceId: "ep3-ev-resolution",
       text:
-        "The princes' resolution set a tribunal at Augsburg and a deadline on the crown. The penance was real, and it was also punctual: repentance and rescue arrived in the same act."
+        "The princes planned to meet at Augsburg on 2 February and threatened to elect another king if the ban lasted a year. Henry had political reasons to seek absolution quickly."
     },
     misconception: "henry_crossing_purely_penitential",
     scoreDelta: { historicalClarity: 2, nuance: 1, sourceUse: 1 },
@@ -384,7 +384,7 @@ export const episodeThreeHenryContradictions: Contradiction[] = [
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "The court hears the king's anger and does not enter it as error. Accepted, and entered: the absolution was real, and the king left the gate reconciled to the Church. Entered beside it: the kingdom's case was never heard at that gate, and less than seven weeks later the princes proceeded as if no gate existed. Canossa closed a soul's account. It closed nothing else."
+          "Accepted. Henry left Canossa reconciled to the Church. Less than seven weeks later his opponents elected another king. Absolution could restore Henry to communion. It could hardly make the princes obey him."
       }
     ],
     partialSuccessLinesByEvidenceId: {
@@ -393,20 +393,20 @@ export const episodeThreeHenryContradictions: Contradiction[] = [
           id: "ep3-partial-h2-advocate-1",
           speakerId: "junior_advocate",
           text:
-            "The pope's own letter to the princes, Judge — absolution granted, and the question of the kingdom expressly reserved for a fuller hearing."
+            "Gregory’s own letter, Judge. Having restored Henry to communion, he still calls on the princes to help settle the quarrel."
         },
         {
           id: "ep3-partial-h2-henry-1",
           speakerId: "henry_iv",
           frameId: "composed",
-          text: "Reserved is not refused, Advocate."
+          text: "A request for counsel is hardly a vote against me, Advocate."
         },
         {
           id: "ep3-partial-h2-judge-1",
           speakerId: "judge_historia",
           frameId: "thoughtful",
           text:
-            "The king reads carefully — kneeling teaches that. Accepted, in part: by the pope's own pen, absolution and restoration were not the same act, and the second was never performed at the gate. What the princes then did, the letter cannot say. Entered, in a smaller hand."
+            "Accepted in part. The pope still wanted to meet the princes. His letter could hardly tell us what they would do in March. For that, we have a later report."
         }
       ]
     },
@@ -487,7 +487,7 @@ export const episodeThreeHenryContradictions: Contradiction[] = [
           speakerId: "judge_historia",
           frameId: "stern",
           text:
-            "The abbot saw the penance and the tears, and then the abbot went home. The king's claim is about the months that followed."
+            "The abbot describes what he saw at Canossa. The king’s claim is about the months that followed."
         },
         {
           id: "ep3-fail-h2-hugh-canon-1",
@@ -527,7 +527,7 @@ export const episodeThreeHenryContradictions: Contradiction[] = [
       title: "The Gate Closed a Soul's Account Only",
       evidenceId: "ep3-ev-rudolf",
       text:
-        "Less than seven weeks after the absolution, the princes raised Rudolf anti-king with papal legates in the hall and Rome saying neither yes nor no. The reconciliation of a soul was complete; the kingdom's case had not yet begun."
+        "The princes elected Rudolf while papal representatives were present. Gregory had restored Henry to communion. The struggle for the crown continued."
     },
     misconception: "canossa_closed_the_matter",
     scoreDelta: { historicalClarity: 2, nuance: 2, sourceUse: 1 },
@@ -547,20 +547,20 @@ export const episodeThreeGregoryContradictions: Contradiction[] = [
         id: "ep3-success-g1-advocate-1",
         speakerId: "junior_advocate",
         text:
-          "The oath, Judge — from the pope's own register. Before the bond was loosed, the king swore terms: to answer the princes' complaint at a time of the pope's judgment, or to make peace by his counsel — sureties named, the countess and the abbot among them. Sworn first, Judge. Absolved after."
+          "Henry’s oath, Judge. He promises to answer the princes’ complaints according to Gregory’s judgment or make peace by his counsel. And if the pope crosses the Alps, Henry pledges him safe passage. That is a good deal of a kingdom to fit through one gate."
       },
       {
         id: "ep3-success-g1-gregory-1",
         speakerId: "gregory_vii",
         frameId: "stern",
-        text: "A confessor may bind a penance to an absolution, Advocate. The terms were the penance."
+        text: "A king who promises to make peace must answer those who say he has wronged them. He named them in his oath."
       },
       {
         id: "ep3-success-g1-judge-1",
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "The court has weighed that answer and finds it has force; the record will carry it in the pope's own words. Accepted, and entered: the absolution was a priest's act, and nothing before this court proves it feigned. Entered beside it: the priest took sworn, witnessed, guaranteed terms before he loosed the bond — terms concerning assemblies and judgments, not fasts and psalms. The gate did not keep the world out, Holiness. It admitted the world on conditions."
+          "Accepted. Gregory lifted the ban. Henry swore to answer the princes and protect Gregory on his journey. The chronicler has left a whole kingdom outside the gate."
       }
     ],
     partialSuccessLinesByEvidenceId: {
@@ -569,20 +569,20 @@ export const episodeThreeGregoryContradictions: Contradiction[] = [
           id: "ep3-partial-g1-advocate-1",
           speakerId: "junior_advocate",
           text:
-            "The princes' resolution again, Judge — the pope was invited to preside at Augsburg. His Holiness was not a bystander to the politics. He was its appointed judge, already on the road."
+            "The princes’ plans, Judge. They had invited Gregory to Augsburg to help settle their dispute with Henry. He was on his way when the king caught up with him."
         },
         {
           id: "ep3-partial-g1-gregory-1",
           speakerId: "gregory_vii",
           frameId: "calm",
-          text: "A judge summoned is not a judge corrupted, Advocate."
+          text: "Yes, I was on my way to hear them. But what did Henry promise when he came to me?"
         },
         {
           id: "ep3-partial-g1-judge-1",
           speakerId: "judge_historia",
           frameId: "thoughtful",
           text:
-            "True, Holiness, and the court will not confuse the two. Accepted, in part: the pope stood inside the political frame — invited, expected, en route. What passed at the gate itself, the resolution cannot see. Entered, in a smaller hand."
+            "Accepted in part. The princes expected Gregory at Augsburg. For what passed at the gate, find the promises Henry made there."
         }
       ]
     },
@@ -602,18 +602,18 @@ export const episodeThreeGregoryContradictions: Contradiction[] = [
           speakerId: "judge_historia",
           frameId: "stern",
           text:
-            "The decree is the bond, Advocate. The pope's claim is about the loosing of it. You have brought the lock to a question about the key."
+            "The decree tells us why Henry came. We need what he promised once he arrived."
         },
         {
           id: "ep3-fail-g1-excomm-gregory-1",
           speakerId: "gregory_vii",
           frameId: "calm",
-          text: "The Advocate searches for the world in my courtyard. Persist. You will find what was actually there."
+          text: "The king gave his word, Advocate. I suggest you find it."
         },
         {
           id: "ep3-fail-g1-excomm-judge-2",
           speakerId: "judge_historia",
-          text: "Judge's question: the pope says only a soul crossed his threshold. What crossed it in writing?"
+          text: "The petition leaves the kingdom outside the gate. What did Henry put in writing there?"
         }
       ],
       "ep3-ev-gregory-letter": [
@@ -628,12 +628,12 @@ export const episodeThreeGregoryContradictions: Contradiction[] = [
           id: "ep3-fail-g1-letter-gregory-1",
           speakerId: "gregory_vii",
           frameId: "calm",
-          text: "The Advocate searches for the world in my courtyard. Persist. You will find what was actually there."
+          text: "The king gave his word, Advocate. I suggest you find it."
         },
         {
           id: "ep3-fail-g1-letter-judge-2",
           speakerId: "judge_historia",
-          text: "Judge's question: the pope says only a soul crossed his threshold. What crossed it in writing?"
+          text: "The petition leaves the kingdom outside the gate. What did Henry put in writing there?"
         }
       ],
       "ep3-ev-hugh": [
@@ -648,12 +648,12 @@ export const episodeThreeGregoryContradictions: Contradiction[] = [
           id: "ep3-fail-g1-hugh-gregory-1",
           speakerId: "gregory_vii",
           frameId: "calm",
-          text: "The Advocate searches for the world in my courtyard. Persist. You will find what was actually there."
+          text: "The king gave his word, Advocate. I suggest you find it."
         },
         {
           id: "ep3-fail-g1-hugh-judge-2",
           speakerId: "judge_historia",
-          text: "Judge's question: the pope says only a soul crossed his threshold. What crossed it in writing?"
+          text: "The petition leaves the kingdom outside the gate. What did Henry put in writing there?"
         }
       ],
       "ep3-ev-rudolf": [
@@ -662,7 +662,7 @@ export const episodeThreeGregoryContradictions: Contradiction[] = [
           speakerId: "judge_historia",
           frameId: "stern",
           text:
-            "March again, Advocate. The pope's claim is about January. Keep the order of events, or the events will not keep you."
+            "March again, Advocate. The chronicler’s claim concerns January. Keep the events in order."
         },
         {
           id: "ep3-fail-g1-rudolf-otto-1",
@@ -673,7 +673,7 @@ export const episodeThreeGregoryContradictions: Contradiction[] = [
         {
           id: "ep3-fail-g1-rudolf-judge-2",
           speakerId: "judge_historia",
-          text: "Judge's question: the pope says only a soul crossed his threshold. What crossed it in writing?"
+          text: "The petition leaves the kingdom outside the gate. What did Henry put in writing there?"
         }
       ],
       "ep3-ev-chronicle": [
@@ -682,18 +682,18 @@ export const episodeThreeGregoryContradictions: Contradiction[] = [
           speakerId: "judge_historia",
           frameId: "stern",
           text:
-            "The chronicle agrees with the pope's claim — which is why the papal party filed it. Agreement is not proof. You should know the difference by now."
+            "You’ve handed me the very story we’re testing. What did Henry swear at the gate?"
         },
         {
           id: "ep3-fail-g1-chronicle-gregory-1",
           speakerId: "gregory_vii",
           frameId: "calm",
-          text: "The Advocate searches for the world in my courtyard. Persist. You will find what was actually there."
+          text: "The king gave his word, Advocate. I suggest you find it."
         },
         {
           id: "ep3-fail-g1-chronicle-judge-2",
           speakerId: "judge_historia",
-          text: "Judge's question: the pope says only a soul crossed his threshold. What crossed it in writing?"
+          text: "The petition leaves the kingdom outside the gate. What did Henry put in writing there?"
         }
       ]
     },
@@ -701,7 +701,7 @@ export const episodeThreeGregoryContradictions: Contradiction[] = [
       title: "The World Entered on Conditions",
       evidenceId: "ep3-ev-oath",
       text:
-        "Before the bond was loosed, the king swore witnessed, guaranteed terms concerning assemblies and judgments. The absolution was a priest's act — performed after the world's business was in writing."
+        "At Canossa Gregory received Henry back into communion. Henry also swore to answer the princes’ complaints and safeguard Gregory’s journey."
     },
     misconception: "gregory_above_politics",
     scoreDelta: { historicalClarity: 2, nuance: 2, sourceUse: 1 },
@@ -718,20 +718,20 @@ export const episodeThreeGregoryContradictions: Contradiction[] = [
         id: "ep3-success-g2-advocate-1",
         speakerId: "junior_advocate",
         text:
-          "His Holiness's own letter, Judge — written to the German princes within days. All who were present, it says, pleaded for the king with tears, and wondered at the unaccustomed hardness of our heart. Some cried out that this was not a pontiff's gravity but a tyrant's cruelty. Three days, Judge — while his own companions accused him to his face. And he records every word of it himself."
+          "Gregory’s own letter, Judge. The chronicler gives us perfect agreement. The pope tells us some people went so far as to call his severity a tyrant’s cruelty."
       },
       {
         id: "ep3-success-g2-gregory-1",
         speakerId: "gregory_vii",
         frameId: "quiet",
-        text: "...I wrote it because it was true. I will not unwrite it here."
+        text: "They pleaded for mercy for a man they saw suffering. Would you have me leave their charity out of my letter?"
       },
       {
         id: "ep3-success-g2-judge-1",
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "No, Holiness, and the court honors a pen that would not flatter its own hand. Accepted, and entered: the pope hesitated three days while his companions wept and called him cruel — and the hesitation is entered as gravity, not weakness. A schemer does not agonize; the record will show that this man did. Entered beside it, from the petition: when at last he acted, he acted wholly, and never took it back."
+          "Certainly not, Holiness. Accepted. Some at Canossa rebuked Gregory. We have his own word for it. Whether they were right to do so is a different question."
       }
     ],
     partialSuccessLinesByEvidenceId: {
@@ -740,20 +740,20 @@ export const episodeThreeGregoryContradictions: Contradiction[] = [
           id: "ep3-partial-g2-advocate-1",
           speakerId: "junior_advocate",
           text:
-            "The abbot's deposition, Judge — he stood beside the pope those three days. Counsel taken and taken again, he swears. A man weighing, not a man decided."
+            "Hugh’s deposition, Judge. He describes repeated appeals inside the walls. There was more than one voice at that gate."
         },
         {
           id: "ep3-partial-g2-gregory-1",
           speakerId: "gregory_vii",
           frameId: "calm",
-          text: "Hugh loves me, Advocate. Loving witnesses see struggle in stillness."
+          text: "Hugh loves us both, Advocate. He would have pleaded for either of us."
         },
         {
           id: "ep3-partial-g2-judge-1",
           speakerId: "judge_historia",
           frameId: "thoughtful",
           text:
-            "The pope names the difficulty precisely. Accepted, in part: an eyewitness attests to visible deliberation — an eyewitness who loves both parties, which the court weighs without discarding. What passed within, only the pope's own words could say. Entered, in a smaller hand."
+            "Accepted in part. The abbot describes the appeals. Gregory’s own letter takes us further. It tells us what some people dared to call his conduct. Enter the distinction in a smaller hand."
         }
       ]
     },
@@ -772,7 +772,7 @@ export const episodeThreeGregoryContradictions: Contradiction[] = [
           id: "ep3-fail-g2-resolution-judge-1",
           speakerId: "judge_historia",
           frameId: "stern",
-          text: "Entered, argued, and about princes. The pope's claim is about the mind behind the gate. Sharply now, Advocate."
+          text: "We have heard the princes’ plans. The petition says no one reproached Gregory. Who could tell us what he heard?"
         },
         {
           id: "ep3-fail-g2-resolution-gregory-1",
@@ -784,7 +784,7 @@ export const episodeThreeGregoryContradictions: Contradiction[] = [
           id: "ep3-fail-g2-resolution-judge-2",
           speakerId: "judge_historia",
           text:
-            "Judge's question: the pope says there was no doubt in him. Who watched him for three days — and what did he himself put on paper afterward?"
+            "Judge’s question. Who asked Gregory to relent, and where did he describe those appeals himself?"
         }
       ],
       "ep3-ev-excommunication": [
@@ -804,7 +804,7 @@ export const episodeThreeGregoryContradictions: Contradiction[] = [
           id: "ep3-fail-g2-excomm-judge-2",
           speakerId: "judge_historia",
           text:
-            "Judge's question: the pope says there was no doubt in him. Who watched him for three days — and what did he himself put on paper afterward?"
+            "Judge’s question. Who asked Gregory to relent, and where did he describe those appeals himself?"
         }
       ],
       "ep3-ev-oath": [
@@ -812,7 +812,7 @@ export const episodeThreeGregoryContradictions: Contradiction[] = [
           id: "ep3-fail-g2-oath-judge-1",
           speakerId: "judge_historia",
           frameId: "stern",
-          text: "The oath is entered against another statement. Terms prove conditions, not composure. You are re-arguing a finding."
+          text: "The king’s promises tell us what he agreed to do. They tell us nothing of the protests Gregory heard."
         },
         {
           id: "ep3-fail-g2-oath-gregory-1",
@@ -824,7 +824,7 @@ export const episodeThreeGregoryContradictions: Contradiction[] = [
           id: "ep3-fail-g2-oath-judge-2",
           speakerId: "judge_historia",
           text:
-            "Judge's question: the pope says there was no doubt in him. Who watched him for three days — and what did he himself put on paper afterward?"
+            "Judge’s question. Who asked Gregory to relent, and where did he describe those appeals himself?"
         }
       ],
       "ep3-ev-rudolf": [
@@ -844,7 +844,7 @@ export const episodeThreeGregoryContradictions: Contradiction[] = [
           id: "ep3-fail-g2-rudolf-judge-2",
           speakerId: "judge_historia",
           text:
-            "Judge's question: the pope says there was no doubt in him. Who watched him for three days — and what did he himself put on paper afterward?"
+            "Judge’s question. Who asked Gregory to relent, and where did he describe those appeals himself?"
         }
       ],
       "ep3-ev-chronicle": [
@@ -852,7 +852,7 @@ export const episodeThreeGregoryContradictions: Contradiction[] = [
           id: "ep3-fail-g2-chronicle-judge-1",
           speakerId: "judge_historia",
           frameId: "stern",
-          text: "The chronicle gives the pope marble serenity, because marble sells. This court prefers testimony with a pulse."
+          text: "A chronicler far from the gate gives us a remarkably clear view of it. Find someone closer."
         },
         {
           id: "ep3-fail-g2-chronicle-gregory-1",
@@ -864,15 +864,15 @@ export const episodeThreeGregoryContradictions: Contradiction[] = [
           id: "ep3-fail-g2-chronicle-judge-2",
           speakerId: "judge_historia",
           text:
-            "Judge's question: the pope says there was no doubt in him. Who watched him for three days — and what did he himself put on paper afterward?"
+            "Judge’s question. Who asked Gregory to relent, and where did he describe those appeals himself?"
         }
       ]
     },
     courtFinding: {
-      title: "The Hesitation Was Gravity",
+      title: "The Voices at the Gate",
       evidenceId: "ep3-ev-gregory-letter",
       text:
-        "By his own letter, the pope deliberated three days while his companions wept and accused him of cruelty. The record enters the hesitation as the gravity of an honest judge — and notes that when he acted, he acted wholly."
+        "Gregory reported appeals on Henry’s behalf and accusations of cruelty. His letter contradicts the claim of unanimity. His private doubts, if any, remain his own."
     },
     misconception: "gregory_cold_calculator",
     scoreDelta: { historicalClarity: 2, nuance: 2, sourceUse: 2 },
@@ -889,7 +889,7 @@ export const episodeThreeGregoryContradictions: Contradiction[] = [
         id: "ep3-success-g3-advocate-1",
         speakerId: "junior_advocate",
         text:
-          "Forchheim again, Judge — but read the witnesses this time. The pope's legates, present at the raising of a rival king. Rome in the hall. Rome not saying no. Rome reserving the question of two crowns to herself. His Holiness's part did not end at the gate. It grew."
+          "Forchheim again, Judge. This time read who was there. Papal legates attended the assembly that elected Rudolf. In March 1077 Gregory still had a choice to make between two kings."
       },
       {
         id: "ep3-success-g3-gregory-1",
@@ -902,7 +902,7 @@ export const episodeThreeGregoryContradictions: Contradiction[] = [
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "It will be, Holiness — exactness is the only mercy this court owns. Accepted, and entered: the pope neither made the anti-king nor blessed him. Entered beside it: when the princes made one, Rome stood in the hall and did not forbid it — and the question of the kingdom remained where the pope's own letter had placed it: open, and awaiting his judgment. The storm had not passed; it had changed quarter. Both petitions end their accounts at the gate, and the court now sees why. It is the last moment either side can call a victory."
+          "Precisely. Accepted, and entered. The princes chose Rudolf. Gregory had yet to declare for either man. His representatives were present and his judgment still mattered. The pope’s part in the dispute did not end at the gate."
       }
     ],
     partialSuccessLinesByEvidenceId: {
@@ -911,7 +911,7 @@ export const episodeThreeGregoryContradictions: Contradiction[] = [
           id: "ep3-partial-g3-advocate-1",
           speakerId: "junior_advocate",
           text:
-            "His Holiness's letter once more, Judge. The question of the kingdom, expressly deferred until a fuller hearing. His own pen kept his part open."
+            "His letter again, Judge. Gregory still meant to travel to Germany and consult the princes. His own pen kept his part open."
         },
         {
           id: "ep3-partial-g3-gregory-1",
@@ -924,7 +924,7 @@ export const episodeThreeGregoryContradictions: Contradiction[] = [
           speakerId: "judge_historia",
           frameId: "thoughtful",
           text:
-            "Both true, Holiness, and the court will carry both. Accepted, in part: by his own letter, the pope's part was not finished — he had reserved it. What became of the reservation, the letter cannot show; for that, the court would want what happened in March. Entered, in a smaller hand."
+            "Accepted in part. Gregory’s letter shows he expected to hear the case. To learn whether he was still involved in March, find a report from the assembly."
         }
       ]
     },
@@ -933,7 +933,7 @@ export const episodeThreeGregoryContradictions: Contradiction[] = [
         id: "ep3-fail-g3-generic-judge-1",
         speakerId: "judge_historia",
         frameId: "stern",
-        text: "That evidence ends before the question does. The pope claims an ending; the court asked about March."
+        text: "That evidence ends before the question does. The petition claims an ending. The court asked about March."
       }
     ],
     failureFeedbackLinesByEvidenceId: {
@@ -943,7 +943,7 @@ export const episodeThreeGregoryContradictions: Contradiction[] = [
           speakerId: "judge_historia",
           frameId: "stern",
           text:
-            "The resolution died at the gate the pope opened — its tribunal never met. You are presenting a cancelled summons against a claim about what followed."
+            "The princes planned a meeting at Augsburg. Find the report of the assembly they actually held in March."
         },
         {
           id: "ep3-fail-g3-resolution-gregory-1",
@@ -955,7 +955,7 @@ export const episodeThreeGregoryContradictions: Contradiction[] = [
           id: "ep3-fail-g3-resolution-judge-2",
           speakerId: "judge_historia",
           text:
-            "Judge's question: the pope says his part ended in January. Where was Rome standing in March — and what did Rome not say?"
+            "The petition says Gregory’s part ended in January. Who represented him in March?"
         }
       ],
       "ep3-ev-excommunication": [
@@ -963,7 +963,7 @@ export const episodeThreeGregoryContradictions: Contradiction[] = [
           id: "ep3-fail-g3-excomm-judge-1",
           speakerId: "judge_historia",
           frameId: "stern",
-          text: "Lifted, Advocate — fourteen months ago in the world's time, and an hour ago in yours. The claim is about endings."
+          text: "The sentence belongs to 1076. Look beyond Canossa to the election in March 1077."
         },
         {
           id: "ep3-fail-g3-excomm-gregory-1",
@@ -975,7 +975,7 @@ export const episodeThreeGregoryContradictions: Contradiction[] = [
           id: "ep3-fail-g3-excomm-judge-2",
           speakerId: "judge_historia",
           text:
-            "Judge's question: the pope says his part ended in January. Where was Rome standing in March — and what did Rome not say?"
+            "The petition says Gregory’s part ended in January. Who represented him in March?"
         }
       ],
       "ep3-ev-oath": [
@@ -996,7 +996,7 @@ export const episodeThreeGregoryContradictions: Contradiction[] = [
           id: "ep3-fail-g3-oath-judge-2",
           speakerId: "judge_historia",
           text:
-            "Judge's question: the pope says his part ended in January. Where was Rome standing in March — and what did Rome not say?"
+            "The petition says Gregory’s part ended in January. Who represented him in March?"
         }
       ],
       "ep3-ev-hugh": [
@@ -1005,7 +1005,7 @@ export const episodeThreeGregoryContradictions: Contradiction[] = [
           speakerId: "judge_historia",
           frameId: "stern",
           text:
-            "The abbot left for Cluny when the gate closed. His deposition ends where the pope claims the story does — which is precisely why it cannot test the claim."
+            "The abbot’s deposition ends at the gate. We need someone who followed the story into March."
         },
         {
           id: "ep3-fail-g3-hugh-otto-1",
@@ -1017,7 +1017,7 @@ export const episodeThreeGregoryContradictions: Contradiction[] = [
           id: "ep3-fail-g3-hugh-judge-2",
           speakerId: "judge_historia",
           text:
-            "Judge's question: the pope says his part ended in January. Where was Rome standing in March — and what did Rome not say?"
+            "The petition says Gregory’s part ended in January. Who represented him in March?"
         }
       ],
       "ep3-ev-chronicle": [
@@ -1038,7 +1038,7 @@ export const episodeThreeGregoryContradictions: Contradiction[] = [
           id: "ep3-fail-g3-chronicle-judge-2",
           speakerId: "judge_historia",
           text:
-            "Judge's question: the pope says his part ended in January. Where was Rome standing in March — and what did Rome not say?"
+            "The petition says Gregory’s part ended in January. Who represented him in March?"
         }
       ]
     },
@@ -1046,7 +1046,7 @@ export const episodeThreeGregoryContradictions: Contradiction[] = [
       title: "The Story Did Not End at the Gate",
       evidenceId: "ep3-ev-rudolf",
       text:
-        "The pope neither made the anti-king nor blessed him — and when the princes made one, Rome stood in the hall, said neither yes nor no, and kept the question of the kingdom open before her own judgment. Both petitions stop at the gate because it is the last scene that flatters either side."
+        "Gregory’s representatives attended the election at Forchheim. As of March 1077 he had yet to decide between the two kings."
     },
     misconception: "canossa_ends_the_story",
     scoreDelta: { historicalClarity: 2, nuance: 2, sourceUse: 2 },

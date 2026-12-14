@@ -4,7 +4,9 @@ import { decorativeAssets, getBackgroundAsset } from "../game/assets";
 import { getCharacter } from "../game/characters";
 import { getEvidence } from "../game/evidence";
 import type { GameAction } from "../game/state";
-import type { FeedbackLine, GameState, TestimonyScene } from "../game/types";
+import { testimonyLinesForState } from "../game/state";
+import { availableQuestions, lastQuestion, leads } from "../game/anselm";
+import type { GameState, TestimonyScene } from "../game/types";
 
 type Props = {
   scene: TestimonyScene;
@@ -24,7 +26,14 @@ export default function TestimonySceneView({ scene, state, dispatch }: Props) {
   const activeSolved = Boolean(activeContradiction && solved.includes(activeContradiction.id));
   const selectedEvidenceId = state.selectedEvidenceId;
   const selectedEvidence = selectedEvidenceId ? getEvidence(selectedEvidenceId) : undefined;
-  const exchangeLines = getExchangeLines();
+  const exchangeLines = testimonyLinesForState(scene, state);
+  const isAnselm = scene.episodeId === "episode-1";
+  const file = state.anselm;
+  const question = isAnselm && lastQuestion(file, active.id);
+  const options = isAnselm ? availableQuestions(file, active.id) : [];
+  const lead = isAnselm && state.testimonyRuling === "failure" && leads[active.id]?.evidence === state.presentedEvidenceId;
+  const recovered = isAnselm && (file.missed.includes(active.id) || file.leads.includes(active.id));
+  const success = phase === "ruling" && state.testimonyRuling === "success";
   const activeLine =
     exchangeLines.length > 0
       ? exchangeLines[Math.min(state.testimonyExchangeLinePosition, exchangeLines.length - 1)]
@@ -58,15 +67,17 @@ export default function TestimonySceneView({ scene, state, dispatch }: Props) {
         />
       </div>
 
-      <article className="testimony-panel">
+      <article className={isAnselm ? "testimony-panel anselm-panel" : "testimony-panel"}>
         <div className="testimony-header">
           <div>
-            <p className="eyebrow">{phase === "ruling" ? "Court Ruling" : "Witness Testimony"}</p>
+            <p className="eyebrow">{lead ? "A promising lead" : isAnselm && success
+              ? recovered ? "Objection sustained · Case recovered" : `Finding ${solved.length} of 3 · Sustained`
+              : phase === "ruling" ? "Court Ruling" : "Witness Testimony"}</p>
             <h1>{phase === "statement" || phase === "challenge" ? witness.displayName : activeSpeaker.displayName}</h1>
           </div>
           <img src={decorativeAssets.markerContradiction} alt="" aria-hidden="true" />
         </div>
-        <p className="testimony-prompt">{scene.openingPrompt}</p>
+        {!isAnselm && <p className="testimony-prompt">{scene.openingPrompt}</p>}
         <blockquote>{active?.text}</blockquote>
 
         <div className="statement-strip" aria-label="Testimony statements">
@@ -94,6 +105,9 @@ export default function TestimonySceneView({ scene, state, dispatch }: Props) {
           })}
         </div>
 
+        {isAnselm && phase === "challenge" && question && (
+          <p className="reply-note"><strong>Your notes · </strong>{question.clue}</p>
+        )}
         {canChooseEvidence ? (
           <div className="selected-evidence-note challenge-note">
             <strong>Evidence Challenge:</strong>{" "}
@@ -104,7 +118,8 @@ export default function TestimonySceneView({ scene, state, dispatch }: Props) {
         {activeLine ? (
           <div className="testimony-exchange-wrap">
             <p className="eyebrow">
-              Exchange {Math.min(state.testimonyExchangeLinePosition + 1, exchangeLines.length)}/{exchangeLines.length}
+              {phase === "press" && question ? question.label :
+                `Exchange ${Math.min(state.testimonyExchangeLinePosition + 1, exchangeLines.length)}/${exchangeLines.length}`}
             </p>
             <FeedbackExchange lines={[activeLine]} className="testimony-exchange" />
           </div>
@@ -113,7 +128,19 @@ export default function TestimonySceneView({ scene, state, dispatch }: Props) {
         ) : null}
 
         <div className="testimony-actions">
-          {phase === "statement" ? (
+          {isAnselm && (phase === "statement" || phase === "challenge") && !activeSolved && (
+            <div className="question-options">
+              <p className="eyebrow">{showChallenge ? "Ask another question or present an exhibit" : "Choose your question"}</p>
+              {options.map(option => (
+                <button key={option.id} type="button"
+                  onClick={() => dispatch({ type: "PRESS_STATEMENT", question: option.id })}>
+                  <span>{file.asked.includes(option.id) ? "Asked" : option.afterMiss ? "Recover" : option.follow ? "Follow up" : "Ask"}</span>
+                  {option.label}
+                </button>
+              ))}
+            </div>
+          )}
+          {phase === "statement" && !isAnselm ? (
             <button
               type="button"
               disabled={activeSolved}
@@ -135,7 +162,7 @@ export default function TestimonySceneView({ scene, state, dispatch }: Props) {
 
           {phase === "press" ? (
             <button type="button" onClick={() => dispatch({ type: "ADVANCE_TESTIMONY_EXCHANGE" })}>
-              {isLastExchangeLine ? (isHearing ? "Return to the Statement" : "Choose Evidence") : "Continue"}
+              {isLastExchangeLine ? (isHearing ? "Return to the Statement" : isAnselm ? "Weigh the answer" : "Choose Evidence") : "Continue"}
             </button>
           ) : null}
 
@@ -158,7 +185,7 @@ export default function TestimonySceneView({ scene, state, dispatch }: Props) {
 
           {phase === "ruling" && isLastExchangeLine && state.testimonyRuling === "failure" ? (
             <button type="button" onClick={() => dispatch({ type: "TRY_TESTIMONY_AGAIN" })}>
-              Try Again
+              {isAnselm ? lead ? "Strengthen the argument" : "Regroup" : "Try Again"}
             </button>
           ) : null}
 
@@ -177,23 +204,4 @@ export default function TestimonySceneView({ scene, state, dispatch }: Props) {
       </article>
     </section>
   );
-
-  function getExchangeLines(): FeedbackLine[] {
-    if (!active) return [];
-    if (phase === "press") return active.pressFeedbackLines ?? [];
-    if (phase !== "ruling" || !activeContradiction) return [];
-    if (state.testimonyRuling === "success") {
-      if (
-        state.contradictionResolutionsByEpisode[scene.episodeId]?.[activeContradiction.id] === "partial" &&
-        state.presentedEvidenceId
-      ) {
-        return activeContradiction.partialSuccessLinesByEvidenceId?.[state.presentedEvidenceId] ?? [];
-      }
-      return activeContradiction.successFeedbackLines ?? [];
-    }
-    if (state.testimonyRuling === "failure" && state.presentedEvidenceId) {
-      return activeContradiction.failureFeedbackLinesByEvidenceId?.[state.presentedEvidenceId] ?? activeContradiction.failureFeedbackLines ?? [];
-    }
-    return [];
-  }
 }

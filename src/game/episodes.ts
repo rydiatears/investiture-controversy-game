@@ -7,21 +7,21 @@ export const episodes: Episode[] = [
     subtitle: "The Bishop's Ring",
     sequence: 1,
     status: "available",
-    description: "Investigate why bishops mattered to royal power before the larger conflict begins.",
+    description: "A bishop receives a staff from a king. What can the king give him, and what must come from Christ?",
     learningGoal:
-      "Explain that bishops were spiritual leaders whose offices could also hold land, income, legal rights, loyalty obligations, and political power.",
+      "Distinguish a bishop’s calling as a successor of the Apostles from the duties attached to his lands.",
     startSceneId: "ep1-opening-court",
     thumbnailBackgroundId: "royalChapel"
   },
   {
     id: "episode-2",
     title: "Episode 2",
-    subtitle: "False Monk, False King",
+    subtitle: "The King and the Keys",
     sequence: 2,
     status: "available",
     description: "Henry IV petitions the court to seal the verdict of Worms as the official record.",
     learningGoal:
-      "Show that in 1076 both king and pope claimed real authority from real institutions — neither side invented its case.",
+      "Explain why the Church fought simony and lay investiture, and why an anointed king resisted Gregory VII.",
     startSceneId: "ep2-opening-court",
     thumbnailBackgroundId: "wormsAssembly"
   },
@@ -32,7 +32,7 @@ export const episodes: Episode[] = [
     sequence: 3,
     status: "available",
     description: "Rival petitions ask the court to seal two accounts of the three days at Canossa — and it cannot seal both.",
-    learningGoal: "Explain how Canossa was both genuinely religious and genuinely political, and why it ended nothing.",
+    learningGoal: "Explain what returning to communion meant for Henry as a Christian and what remained unsettled for him as king.",
     startSceneId: "ep3-opening-court",
     thumbnailBackgroundId: "canossaCourtyard"
   },
@@ -42,9 +42,9 @@ export const episodes: Episode[] = [
     subtitle: "The Concordat Clause",
     sequence: 4,
     status: "available",
-    description: "No one can petition — so the court appoints its own instrument to draft the entry that ends the record.",
+    description: "The court asks you to draft a peace that Henry V and Calixtus II can sign.",
     learningGoal:
-      "Build the Concordat of Worms from the record's own findings: a settlement that divides the bishop's office along its true seam.",
+      "Protect the Church’s freedom to choose and consecrate bishops while settling what holders of royal lands owe the crown.",
     startSceneId: "ep4-opening-court",
     thumbnailBackgroundId: "wormsSettlement"
   }

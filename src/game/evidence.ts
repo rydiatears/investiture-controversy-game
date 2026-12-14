@@ -7,12 +7,11 @@ export const evidence: Evidence[] = [
     title: "Ring and Staff",
     shortDescription: "Symbols given in a bishop's investiture ceremony.",
     inspectText:
-      "The ring and staff identified a bishop's spiritual office. The controversy began because rulers also used these symbols in ceremonies that connected bishops to royal authority.",
+      "The ring speaks of fidelity and the staff of a shepherd’s care. A king might hand them to a bishop-elect at investiture. Bishops conferred the sacrament of Holy Orders at his consecration.",
     teachingPoint:
-      "The symbols mattered because they stood at the point where spiritual office and political power met.",
+      "Why did it matter whose hands gave the signs?",
     assetId: "ringStaff",
     sourceDocumentId: "ep1-ring-staff-source",
-    sourceNote: "Artifact note prepared by the Court of Historical Memory.",
     affiliation: "mixed",
     tags: ["investiture", "bishop", "symbol"]
   },
@@ -22,12 +21,11 @@ export const evidence: Evidence[] = [
     title: "Oath of Fealty",
     shortDescription: "A promise of loyalty and service tied to office and land.",
     inspectText:
-      "A bishop could owe loyalty, counsel, and service connected to lands or rights. That made the appointment politically meaningful, not merely ceremonial.",
+      "Anselm promised counsel and service for the lands he held. A king depending on that service cared who would succeed him.",
     teachingPoint:
-      "An oath of fealty shows why investiture signaled obligations as well as religious status.",
+      "Which duties come from the land, and which would a bishop have even without it?",
     assetId: "oathFealty",
     sourceDocumentId: "ep1-oath-source",
-    sourceNote: "Court reconstruction based on feudal oath language.",
     affiliation: "imperial",
     tags: ["fealty", "loyalty", "service"],
     glossary: {
@@ -43,10 +41,9 @@ export const evidence: Evidence[] = [
     inspectText:
       "A bishopric could include income-producing land, legal rights, towns, mills, and local influence. Whoever influenced the bishop could gain a strong regional ally.",
     teachingPoint:
-      "Bishopric lands made bishops politically useful to royal power.",
+      "Who looks after the bridge, collects the toll and hears the merchant’s case?",
     assetId: "bishopricLands",
     sourceDocumentId: "ep1-lands-source",
-    sourceNote: "Court map prepared from typical bishopric privileges.",
     affiliation: "archive",
     tags: ["land", "income", "rights", "administration"],
     glossary: {
@@ -60,12 +57,11 @@ export const evidence: Evidence[] = [
     title: "Royal Service Ledger",
     shortDescription: "A record of duties owed from a bishopric to the ruler.",
     inspectText:
-      "The ledger lists practical obligations such as court attendance, hospitality, payment, administration, and support for royal business.",
+      "Hospitality, provisions, counsel and military service appear in the account for this bishopric.",
     teachingPoint:
       "The ledger shows how a bishopric could support government, travel, income, and political loyalty.",
     assetId: "royalServiceLedger",
     sourceDocumentId: "ep1-ledger-source",
-    sourceNote: "Court reconstruction based on medieval service obligations.",
     affiliation: "imperial",
     tags: ["ledger", "income", "administration", "service"],
     glossary: {
@@ -77,14 +73,13 @@ export const evidence: Evidence[] = [
     id: "ep2-ev-roll",
     episodeId: "episode-2",
     title: "The Worms Subscription Roll",
-    shortDescription: "The signed renunciation from the assembly, with the clerk's annotations.",
+    shortDescription: "Names and grievances from the bishops’ letter of January 1076.",
     inspectText:
-      "Twenty-six names, twenty-six sees, and a clerk's small hand beneath each noting how the see was filled. The names renounce the pope. The annotations complicate the names.",
+      "Twenty-six bishops are named at the head of a letter renouncing obedience to Gregory. Beneath their names the court has copied their charge against him.",
     teachingPoint:
-      "The judges of Worms were interested parties: their offices came from the practice under dispute.",
+      "Which part of their own office did these bishops fear losing?",
     assetId: "wormsRoll",
     sourceDocumentId: "ep2-src-roll",
-    sourceNote: "Preserved subscription roll with the court clerk's annotations.",
     affiliation: "imperial",
     tags: ["worms", "bishops", "signatures"]
   },
@@ -94,12 +89,11 @@ export const evidence: Evidence[] = [
     title: "Oath of Fealty",
     shortDescription: "The sworn bond between bishop and king, entered last case.",
     inspectText:
-      "The same oath entered last case: counsel and aid, sworn for the lands of the office. It bound Bishop Anselm. It bound the men of Worms no less.",
+      "The promise made for Anselm’s lands, kept in the court’s files. Could a bishop who owed such service sit in judgment on a dispute involving the king?",
     teachingPoint:
-      "Continuity item — the general bond it proves is real but less specific than the roll.",
+      "How far can an example from one see take you at Worms?",
     assetId: "oathFealty",
     sourceDocumentId: "ep2-src-oath",
-    sourceNote: "Court reconstruction based on feudal oath language.",
     affiliation: "imperial",
     tags: ["fealty", "loyalty", "service"]
   },
@@ -109,12 +103,11 @@ export const evidence: Evidence[] = [
     title: "Attestation of the Reform Synods",
     shortDescription: "Magister Canon's sworn deposition on the reform's paper trail.",
     inspectText:
-      "A scholar's deposition, sworn and sealed. Canon lists synods and decrees the way other men list debts — precisely, and expecting to be checked.",
+      "Canon has staked his reputation on the record of a council held in France long before Henry’s letter.",
     teachingPoint:
-      "The case against lay investiture predates the quarrel by decades; a partisan source can still establish dated facts.",
+      "What date in Canon’s account can you check against a record from Reims?",
     assetId: "attestation",
     sourceDocumentId: "ep2-src-attestation",
-    sourceNote: "Sworn deposition, entered as a court exhibit.",
     affiliation: "papal",
     tags: ["reform", "synods", "deposition"]
   },
@@ -124,12 +117,11 @@ export const evidence: Evidence[] = [
     title: "Codex from the Lateran Registry",
     shortDescription: "Numbered claims copied from the pope's own registry, dated 1075.",
     inspectText:
-      "Numbered claims in a court hand, copied from the registry at the Lateran. They read less like theology and more like statutes.",
+      "A list of twenty-seven propositions in the papal register. Four entries are marked for the court.",
     teachingPoint:
-      "Gregory's claims were institutional, written, and numbered — including claims that touch crowns.",
+      "Which entries concern a ruler’s crown or his subjects’ oaths?",
     assetId: "dictatusPapae",
     sourceDocumentId: "ep2-src-dictatus",
-    sourceNote: "Court copy from the papal registry, 1075.",
     affiliation: "papal",
     tags: ["registry", "claims", "papacy"]
   },
@@ -139,12 +131,11 @@ export const evidence: Evidence[] = [
     title: "The King's Letter",
     shortDescription: "Henry's letter to Gregory, written at Worms, January 1076.",
     inspectText:
-      "The king's letter to the pope — or to the false monk, as the salutation insists. The fury is articulate. Every line is dated January 1076: after Worms, after everything.",
+      "The king addresses Hildebrand by name. He will grant his opponent neither a title nor the right to sit in judgment on him.",
     teachingPoint:
-      "Required reading; as presented evidence it teaches chronology and the difference between a party's words and proof.",
+      "What does it mean for a king to call himself anointed?",
     assetId: "henryLetter",
     sourceDocumentId: "ep2-src-letter",
-    sourceNote: "Court excerpts from the king's letter of January 1076.",
     affiliation: "imperial",
     tags: ["henry", "letter", "1076"]
   },
@@ -152,13 +143,12 @@ export const evidence: Evidence[] = [
     id: "ep2-ev-proclamation",
     episodeId: "episode-2",
     title: "Proclamation of the Assembly's Righteousness",
-    shortDescription: "The assembly's public declaration of its own good faith.",
+    shortDescription: "A fictional declaration in defense of the assembly.",
     inspectText:
       "Red wax, fine parchment, and a great many words for one idea: that the assembly judged rightly, on the assembly's own word.",
     teachingPoint: "A claim is not evidence for the claim — not even sealed in red wax.",
     assetId: "proclamation",
     sourceDocumentId: "ep2-src-proclamation",
-    sourceNote: "Issued by the assembly of Worms, concerning itself.",
     affiliation: "imperial",
     tags: ["worms", "proclamation", "assertion"]
   }
@@ -167,14 +157,13 @@ export const evidence: Evidence[] = [
     id: "ep3-ev-resolution",
     episodeId: "episode-3",
     title: "Resolution of the Princes",
-    shortDescription: "The German princes' sworn terms after the excommunication.",
+    shortDescription: "The princes’ plans after Henry’s excommunication.",
     inspectText:
-      "The princes' terms, sworn at Tribur: a tribunal at Augsburg, the pope invited to preside, and a clock running on the king's crown.",
+      "A meeting at Augsburg. A deadline for lifting the ban. The court has put the two dates on one page.",
     teachingPoint:
-      "Henry's crossing had a political deadline; the pope was the appointed judge of the tribunal it preempted.",
+      "Which of the two would come first?",
     assetId: "augsburgNotice",
     sourceDocumentId: "ep3-src-resolution",
-    sourceNote: "Prepared from the resolution of the princes at Tribur.",
     affiliation: "archive",
     tags: ["tribur", "princes", "deadline"]
   },
@@ -184,11 +173,10 @@ export const evidence: Evidence[] = [
     title: "Excommunication Decree",
     shortDescription: "The sentence of the Lenten synod, February 1076.",
     inspectText:
-      "The sentence of the Lenten synod: the kingdom withdrawn, the oaths dissolved. The bond everything else in this case is trying to loose, keep, or survive.",
-    teachingPoint: "What excommunication cost a king — the stakes under the penance.",
+      "Gregory appeals to the power of the keys, binds Henry with excommunication and declares him deprived of his kingdoms. He releases Henry’s subjects from their oaths.",
+    teachingPoint: "What did the sentence mean for Henry as a Christian? What else did Gregory declare about him as king?",
     assetId: "excommunication",
     sourceDocumentId: "ep3-src-excommunication",
-    sourceNote: "Prepared from the sentence of the Lenten synod.",
     affiliation: "papal",
     tags: ["excommunication", "synod", "1076"]
   },
@@ -196,14 +184,13 @@ export const evidence: Evidence[] = [
     id: "ep3-ev-oath",
     episodeId: "episode-3",
     title: "The Oath at Canossa",
-    shortDescription: "The king's sworn undertaking, sealed before the gate opened.",
+    shortDescription: "The promises Henry made at Canossa.",
     inspectText:
-      "Sworn before the gate opened, sealed, and guaranteed — the countess's name is on it, and she keeps her documents. Short, formal, and heavier than it looks.",
+      "The countess brings a copy of Henry’s promises. Gregory’s covering letter names her among those who vouched for him.",
     teachingPoint:
-      "Terms were negotiated inside the absolution; the sacrament was real and so was the diplomacy.",
+      "Whose quarrel must Henry answer for once he leaves Canossa?",
     assetId: "canossaOath",
     sourceDocumentId: "ep3-src-oath",
-    sourceNote: "From the register of Pope Gregory, with the sureties' subscriptions.",
     affiliation: "mixed",
     tags: ["oath", "canossa", "sureties"]
   },
@@ -213,12 +200,11 @@ export const evidence: Evidence[] = [
     title: "The Pope's Letter to the Princes",
     shortDescription: "Gregory's own account of the three days, written within days.",
     inspectText:
-      "Gregory's own account, written within days. It flatters him less than his friends' accounts flatter him — which is worth thinking about.",
+      "Gregory describes Henry’s promise to amend his life, the pleas of those around him and Henry’s return to communion with the Church.",
     teachingPoint:
-      "Gregory's own pen records his hesitation, his companions' accusations, and the reserved kingdom question. What complicates him is never an enemy's document.",
+      "Which questions remained open after the ban was lifted?",
     assetId: "gregoryLetter",
     sourceDocumentId: "ep3-src-gregory-letter",
-    sourceNote: "Prepared from the letter of Pope Gregory to the German princes.",
     affiliation: "papal",
     tags: ["gregory", "letter", "canossa"]
   },
@@ -226,14 +212,13 @@ export const evidence: Evidence[] = [
     id: "ep3-ev-hugh",
     episodeId: "episode-3",
     title: "Deposition of Abbot Hugh",
-    shortDescription: "The eyewitness oath of Cluny's abbot.",
+    shortDescription: "An imagined interview with a participant at Canossa.",
     inspectText:
-      "An old man's careful oath: what he saw, only what he saw, and a first line that hands you his bias before you can hunt for it.",
+      "Hugh gives you a reason to weigh his words in the first line of his testimony.",
     teachingPoint:
-      "An affectionate partisan can still establish observed facts; the court weighs the love, it does not discard the eyes.",
+      "Compare Hugh’s account with what Gregory himself put in writing.",
     assetId: "hughDeposition",
     sourceDocumentId: "ep3-src-hugh",
-    sourceNote: "Sworn before the court and entered as an exhibit.",
     affiliation: "mixed",
     tags: ["hugh", "cluny", "eyewitness"]
   },
@@ -243,12 +228,11 @@ export const evidence: Evidence[] = [
     title: "Dispatch from Forchheim",
     shortDescription: "Report of the princes' assembly, March 1077.",
     inspectText:
-      "Less than seven weeks after the gate: a second king, raised according to custom, with Rome's legates standing in the hall. Dated March. Dates matter in this case.",
+      "Rudolf of Swabia has been elected king. Papal legates were present at Forchheim. The courier’s news is dated March 1077.",
     teachingPoint:
-      "The double-duty item: it defeats both sides' claims of an ending. Canossa closed a soul's case, not a kingdom's.",
+      "Whose position was still uncertain when this news arrived?",
     assetId: "rudolfNotice",
     sourceDocumentId: "ep3-src-rudolf",
-    sourceNote: "Prepared from reports of the assembly at Forchheim.",
     affiliation: "archive",
     tags: ["forchheim", "rudolf", "anti-king"]
   },
@@ -256,13 +240,12 @@ export const evidence: Evidence[] = [
     id: "ep3-ev-chronicle",
     episodeId: "episode-3",
     title: "A Chronicler's Account of Canossa",
-    shortDescription: "The dramatic account attached to the papal petition.",
+    shortDescription: "An invented chronicle attached to the papal petition.",
     inspectText:
-      "Snow melted by tears, a pope above all earthly things, Christendom triumphant. Stirring. The author was hundreds of miles away.",
-    teachingPoint: "The false lead. Drama is not evidence, and no document can see inside a heart.",
+      "The chronicler gives us miraculous snow, perfect agreement and a pope finished with the quarrel. He was far from Canossa.",
+    teachingPoint: "How does this story compare with Gregory’s own account?",
     assetId: "chronicleLeaf",
     sourceDocumentId: "ep3-src-chronicle",
-    sourceNote: "Attached to the papal party's petition.",
     affiliation: "papal",
     tags: ["chronicle", "canossa", "assertion"]
   }
@@ -271,13 +254,12 @@ export const evidence: Evidence[] = [
     id: "ep4-ev-extorted",
     episodeId: "episode-4",
     title: "The Privilege of 1111",
-    shortDescription: "The imperial-maximal settlement, and how it was obtained.",
+    shortDescription: "Paschal II’s concession to Henry V in April 1111.",
     inspectText:
-      "Full investiture rights, granted in the pope's own hand — while the pope sat under guard. The parchment is flawless. The signature is the problem.",
-    teachingPoint: "Coerced settlements do not hold; the imperial-maximal draft was tried and repudiated.",
+      "Henry V had taken Paschal prisoner. During his captivity, Paschal granted the king the right to invest bishops and abbots.",
+    teachingPoint: "What might happen to a concession once the prisoner goes free?",
     assetId: "extortedPrivilege",
     sourceDocumentId: "ep4-src-extorted",
-    sourceNote: "Prepared from the privilege extorted at Ponte Mammolo.",
     affiliation: "imperial",
     tags: ["1111", "privilege", "coercion"]
   },
@@ -287,12 +269,11 @@ export const evidence: Evidence[] = [
     title: "The Proposal of the Exchange",
     shortDescription: "The radical trade offered in 1111.",
     inspectText:
-      "The Church gives up every acre and the crown gives up the ring. Read aloud at a coronation. Withdrawn before sunset. The margins are full of other men's handwriting, none of it calm.",
+      "In February 1111 Paschal proposed that bishops surrender rights held from the crown. Henry was to surrender investiture. The proposal collapsed amid protests before the planned coronation.",
     teachingPoint:
-      "The papal-maximal (radical purity) draft was tried and collapsed at first contact with the people who had to live under it.",
+      "Which lands would still belong to churches under this proposal?",
     assetId: "exchangeProposal",
     sourceDocumentId: "ep4-src-exchange",
-    sourceNote: "Prepared from the proposal of Pope Paschal the Second.",
     affiliation: "papal",
     tags: ["1111", "exchange", "regalia"]
   },
@@ -302,11 +283,10 @@ export const evidence: Evidence[] = [
     title: "The Sealed Findings of the Court",
     shortDescription: "The court's own three rulings, compiled.",
     inspectText:
-      "Three cases, three findings, one hand — yours. The only document in this room the court will not let anyone argue with, including you.",
-    teachingPoint: "The series-coherence item: the player consults their own prior verdicts mid-draft.",
+      "Three cases. Three findings. Otto and Canon have both left fingerprints on this page.",
+    teachingPoint: "Which part of each finding must your draft protect?",
     assetId: "courtRegister",
     sourceDocumentId: "ep4-src-record",
-    sourceNote: "The register of the Court of Historical Memory.",
     affiliation: "archive",
     tags: ["findings", "register", "record"]
   },
@@ -316,11 +296,10 @@ export const evidence: Evidence[] = [
     title: "Memorandum of the Imperial Counsel",
     shortDescription: "Otto's sworn statement of the crown's true interests.",
     inspectText:
-      "What the crown must keep, what it can grieve and survive — in the Chancellor's own careful hand. Fifty years of statecraft, folded once.",
-    teachingPoint: "Stated maximums are not red lines; the crown's treasure is the bond, not the ceremony.",
+      "The emperor wants to know who owes service and hospitality for the lands. Otto suggests the crown could grant them with a different sign.",
+    teachingPoint: "Why would the emperor care when the bishop receives the regalia?",
     assetId: "imperialMemorandum",
     sourceDocumentId: "ep4-src-imperial-lines",
-    sourceNote: "Sworn before the court; not to be quoted to his own side.",
     affiliation: "imperial",
     tags: ["memorandum", "interests", "crown"]
   },
@@ -330,12 +309,11 @@ export const evidence: Evidence[] = [
     title: "Memorandum of the Papal Counsel",
     shortDescription: "Canon's sworn statement of the Church's true interests.",
     inspectText:
-      "The claims that are the treasure and the claims that are only the box — sworn, sealed, and shorter than you would expect. Forty years of scholarship knows what to cut.",
+      "Canon asks for free election, free consecration and an end to royal investiture with ring and staff. He would allow the emperor to witness the election.",
     teachingPoint:
-      "The reform's treasure is election, consecration, and the signs; the lands were never the sacrament.",
+      "When would a witness become the man who chooses the bishop?",
     assetId: "papalMemorandum",
     sourceDocumentId: "ep4-src-papal-lines",
-    sourceNote: "Sworn before the court; not to be quoted to his own side.",
     affiliation: "papal",
     tags: ["memorandum", "interests", "reform"]
   }

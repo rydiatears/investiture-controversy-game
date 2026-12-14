@@ -19,14 +19,14 @@ const episodeTwoInvestigationCompleteFeedbackLines: FeedbackLine[] = [
     speakerId: "judge_historia",
     frameId: "stern",
     text:
-      "Six exhibits — the king's, the pope's, and the court's own files. Notice, Advocate, that the strongest of them disagree with one another and are all true. The court will now hear the king."
+      "Six exhibits. A king’s letter, a pope’s register, the bishops’ own words. Mind whose voice you hear in each, Advocate. The court will now hear the king."
   },
   {
     id: "ep2-investigation-complete-otto-1",
     speakerId: "chancellor_otto",
     frameId: "thoughtful",
     text:
-      "A last word from your patron. Henry will make it easy to forget that he is half right. Do not forget. The half that is right is the half I am paying you to save."
+      "Remember the pilgrim crossing Anselm’s bridge. If the bridge fails, he will want to know why his king let it happen. See that Henry’s temper doesn’t cost us that part of his case."
   }
 ];
 
@@ -69,11 +69,18 @@ export const episodeTwoScenes: Scene[] = [
           "Kings request nothing, Advocate. The petition will be heard like any other. This court does not take dictation — not even from crowns."
       },
       {
+        id: "ep2-open-milan",
+        speakerId: "judge_historia",
+        frameId: "thoughtful",
+        text:
+          "Begin in Milan. In 1075 Henry chose Tedald as archbishop while Rome backed another man. Gregory warned Henry in December. In January 1076 the king gathered his bishops at Worms. Now we have their answer."
+      },
+      {
         id: "ep2-open-5",
         speakerId: "chancellor_otto",
         frameId: "thoughtful",
         text:
-          "Understand me before you begin. Parts of that petition I would carve in stone. The bishops of Worms had real grievances, and no pope had ever deposed a crowned king — the outrage is not invented. But an untested record is worth nothing, Advocate — least of all to the empire. If the king's every word is true, the testing will cost him nothing."
+          "Imagine a bishop who fears he may no longer choose whom to ordain. I would hear him out. I would also want to see the letter he signed. Start there, Advocate."
       },
       {
         id: "ep2-open-6",
@@ -133,7 +140,7 @@ export const episodeTwoScenes: Scene[] = [
         evidenceId: "ep2-ev-oath",
         description: "A plain sworn parchment, pulled from the court's own files.",
         collectFeedback:
-          "Evidence added: Oath of Fealty, from the court's own files. Entered once already, last case; still binding."
+          "Evidence added. Anselm’s Oath of Fealty, brought forward from the last case for comparison."
       },
       {
         id: "ep2-hotspot-petition-ledger",
@@ -223,7 +230,7 @@ export const episodeTwoScenes: Scene[] = [
         label: "A copy of the excommunication decree",
         rect: { xPct: 81.06, yPct: 14, widthPct: 8.63, heightPct: 22 },
         description:
-          "A copy of the pope's answer to the king's letter: excommunication, and the king's subjects loosed from their oaths. Dated February 1076 — the month after Worms. Whatever else is argued in this case, the order of events is not: the king wrote first.",
+          "February 1076. Gregory barred Henry from the sacraments. He also declared Henry deprived of his kingdoms and released his subjects from their oaths. A Christian faced exclusion from Communion. A king faced the loss of his crown.",
         collectFeedback: ""
       },
       {
@@ -239,7 +246,7 @@ export const episodeTwoScenes: Scene[] = [
         label: "A pamphlet against simony",
         rect: { xPct: 37.92, yPct: 47, widthPct: 11.22, heightPct: 12 },
         description:
-          "A tract against the buying of holy office. Anonymous, savage, and older than the present pope's reign. Whoever wrote it was angry a generation early.",
+          "A tract against the buying of holy office. Its author asks what price a man would put on a gift of God. The ink was dry before Gregory became pope.",
         collectFeedback: ""
       },
       {
@@ -278,12 +285,12 @@ export const episodeTwoScenes: Scene[] = [
         speakerId: "magister_canon",
         frameId: "formal",
         text:
-          "The petition says. Come — argue with shelves, not with me. The synods of Pope Leo. The decrees of the Roman councils, year upon year, against simony and against lay hands on holy office. I have spent a life among them."
+          "Come and stand here. These are the records of Reims. A shepherd pays for his see. Whose purse will he empty to recover the price? Whose son will he ordain when his creditors come calling?"
       },
       {
         id: "ep2-canon-4",
         speakerId: "junior_advocate",
-        text: "A life in the pope's service."
+        text: "You serve the pope, Magister. How do I know this quarrel goes back any further than Gregory?"
       },
       {
         id: "ep2-canon-5",
@@ -291,21 +298,21 @@ export const episodeTwoScenes: Scene[] = [
         frameId: "thoughtful",
         grantsEvidenceId: "ep2-ev-attestation",
         text:
-          "Yes. Which is why you should not take my word for it — take my deposition. I have sworn it before this court: dates, councils, decrees. Check every one. That is what dates are for."
+          "Yes. So check the date in my deposition. In 1049 Leo IX was already calling bishops to account for buying holy office. Henry hadn’t even been born."
       },
       {
         id: "ep2-canon-6",
         speakerId: "magister_canon",
         frameId: "formal",
         text:
-          "And Advocate — one honesty you will not hear from either side's heralds. What my pope has done to a crowned king, no pope had done before. The tradition is old. The step is new. If the court's record keeps the first and drops the second, it will be no truer than the king's petition."
+          "Now suppose the king gives the staff away freely. No simony. But when that king sins, will the bishop he chose dare call him to repentance?"
       },
       {
         id: "ep2-canon-7",
         speakerId: "magister_canon",
         frameId: "dry",
         text:
-          "The registry codex is on the reading stand — the pope's claims, numbered, in his registry's own words. Do not present what you have not read. Historia has grown expensive about it."
+          "In December Gregory reminded Henry of Christ’s charge to Peter to feed his sheep. Was the king any less a sheep for wearing a crown? Now find what Gregory claimed he could do about the crown itself. His register is on the stand."
       }
     ],
     nextSceneId: "ep2-archive"
@@ -317,7 +324,7 @@ export const episodeTwoScenes: Scene[] = [
     title: "The Assembly Hall at Worms",
     backgroundId: "wormsAssembly",
     introduction:
-      "The hall at Worms, preserved as it stood in January 1076. Twenty-six bishops signed here. The room remembers more than the roll does.",
+      "Worms, January 1076. The letter that went out from this hall carried twenty-six bishops’ names.",
     requiredEvidenceIds: episodeTwoRequiredEvidenceIds,
     incompleteFeedback: episodeTwoIncompleteFeedback,
     completeFeedbackLines: episodeTwoInvestigationCompleteFeedbackLines,
@@ -335,9 +342,9 @@ export const episodeTwoScenes: Scene[] = [
         label: "The subscription table",
         rect: { xPct: 45.69, yPct: 50, widthPct: 25.89, heightPct: 20 },
         evidenceId: "ep2-ev-roll",
-        description: "The signed renunciation from the assembly, with the clerk's annotations.",
+        description: "The bishops’ names and their charge against Gregory.",
         collectFeedback:
-          "Evidence added: the Worms Subscription Roll. Twenty-six names — and a clerk's small hand beneath each."
+          "Evidence added. The Worms Subscription Roll. Read past the names, Advocate. These men had a grievance."
       },
       {
         id: "ep2-hotspot-dispatch-chest",
@@ -346,14 +353,14 @@ export const episodeTwoScenes: Scene[] = [
         evidenceId: "ep2-ev-letter",
         description: "The king's letter, sealed for the road to Rome.",
         collectFeedback:
-          "Evidence added: the King's Letter. Dated January 1076 — after Worms, after everything."
+          "Evidence added. Henry’s letter to Gregory, January 1076. Read the greeting. If you can call it a greeting."
       },
       {
         id: "ep2-hotspot-empty-dais",
         label: "The empty dais",
         rect: { xPct: 28.43, yPct: 28, widthPct: 18.12, heightPct: 19 },
         description:
-          "The king's seat at the assembly, empty now. From here he watched twenty-six bishops sign. Witnesses disagree on whether he needed to say anything at all.",
+          "The king’s seat at the assembly, empty now. Imagine standing here to argue against him. How loudly would you speak?",
         collectFeedback: ""
       },
       {
@@ -361,7 +368,7 @@ export const episodeTwoScenes: Scene[] = [
         label: "The scribe's bench",
         rect: { xPct: 8.58, yPct: 44, widthPct: 16.39, heightPct: 20 },
         description:
-          "Discarded drafts of the renunciation, crossed through. In one, the phrase false monk is inserted above the line, in a different ink. Someone sharpened this document before it went out.",
+          "A clerk has made two piles. The bishops address their letter to Brother Hildebrand. The king has found a considerably less fraternal way of putting it.",
         collectFeedback: ""
       },
       {
@@ -377,7 +384,7 @@ export const episodeTwoScenes: Scene[] = [
         label: "An abandoned seat",
         rect: { xPct: 81.93, yPct: 40, widthPct: 10.35, heightPct: 13 },
         description:
-          "One bishop's place, left in haste — a cushion, a cloak, and no signature on the roll for this seat. Not every churchman at Worms signed. The record rarely mentions the ones who slipped out.",
+          "An empty seat, a cloak left on the cushion. The clerk can tell you whose names headed the letter. Ask him what each man thought as he went home and he shrugs.",
         collectFeedback: ""
       }
     ],
@@ -420,7 +427,7 @@ export const episodeTwoScenes: Scene[] = [
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "The court rules on the petition of Henry, king of the Romans. Granted in part: the record will carry that the bishops of Worms had true grievances, that the pope's deposition of a crowned king was without precedent, and that the king did not invent his outrage. Denied in part: the record will also carry that the judges of Worms were the king's own men, that the case against lay investiture was decades old, and that the pope's claim over kings stood written before the king's letter was sealed. The petition asked for half a truth. The court has completed it."
+          "The bishops feared for their authority. Their letter proves that much. At Reims the Church was already fighting the sale of holy office before Henry was born. And Gregory’s register shows how far he claimed he could go. A shepherd must call a sinner to repentance. Whether he may also take away a crown is the harder question."
       },
       {
         id: "ep2-closing-strong-2",
@@ -433,7 +440,7 @@ export const episodeTwoScenes: Scene[] = [
         id: "ep2-closing-strong-3",
         speakerId: "judge_historia",
         frameId: "thoughtful",
-        text: "The record would not dare say otherwise, Majesty."
+        text: "And still a Christian, Majesty. That is precisely why Gregory wrote to you."
       },
       {
         id: "ep2-closing-strong-4",
@@ -463,7 +470,7 @@ export const episodeTwoScenes: Scene[] = [
         speakerId: "judge_historia",
         frameId: "stern",
         text:
-          "The court rules on the petition, and the ruling stands as it would have stood — the record keeps what is proven. But the record will also note that the Advocate spent the court's patience freely, and that the proof arrived late and by a wandering road."
+          "The bishops had a stake in the dispute. The Church was fighting simony before Henry was born. Gregory claimed the right to depose rulers as well as to rebuke them. Three findings, Advocate. The clerk has worn out a pen."
       },
       {
         id: "ep2-closing-weak-2",
@@ -486,13 +493,18 @@ export const episodeTwoScenes: Scene[] = [
     id: "ep2-reflection",
     episodeId: "episode-2",
     type: "reflection",
-    title: "Reflection: Both Claims Were Real",
+    title: "Reflection: Is the King One of Peter’s Sheep?",
+    references: [
+      { label: "Gregory’s warning to Henry, December 1075", url: "https://sourcebooks.fordham.edu/source/1075GregoryVIIlettersandconflict1.asp" },
+      { label: "Gregory explains his responsibility for Henry, 1076", url: "https://avalon.law.yale.edu/medieval/inv06.asp" },
+      { label: "Ban on lay investiture, November 1078", url: "https://sourcebooks.fordham.edu/source/g7-invest1.asp" }
+    ],
     body:
-      "The quarrel of 1076 was not a good side against a bad one. Henry's kingship carried real sacred weight and real grievances; Gregory's reform carried a real tradition and real written claims. The court entered both — because the record is only safe when it keeps the half each side would rather drop.",
+      "Henry believed his anointing bound him to protect the Church. Pope St. Gregory VII believed he would answer to God for Henry’s soul. If a king could choose the bishop who must correct him, how free would that shepherd be to speak?",
     keyTakeaways: [
-      "Both sides claimed real authority from real institutions. Henry claimed it from anointed kingship and the long custom of royal investiture; Gregory claimed it from the reform tradition and the written claims of the Roman church. Neither side invented its case, and neither was merely ambitious.",
-      "The bishops of Worms were not neutral judges: their offices came from royal investiture — the very practice under dispute. A source's interest does not make it false. It makes it something to weigh.",
-      "Gregory's case was older than the quarrel, but its use against a crowned king was new. Old argument, unprecedented application — the honest record keeps both."
+      "In 1075 Henry’s intervention in the choice of an archbishop at Milan brought a long dispute to a head. Gregory warned him in December. In January 1076 the bishops at Worms renounced obedience to Gregory.",
+      "The bishops feared losing authority over their clergy. Their letter cannot tell us whether each man signed freely. The Dictatus Papae records claims about deposing rulers and releasing subjects from oaths. Those claims were fiercely disputed.",
+      "Simony meant buying or selling holy things, including office. Lay investiture could take place even when no money changed hands. Historians debate the date of Gregory’s first general prohibition. A clear ban survives from November 1078."
     ],
     nextSceneId: "ep2-complete"
   },
@@ -502,8 +514,8 @@ export const episodeTwoScenes: Scene[] = [
     type: "summary",
     title: "Episode 2 Complete",
     body:
-      "You completed the record of Worms: the king's true grievances stand entered beside the case his petition called nothing.",
+      "You uncovered the bishops’ stake in the quarrel and traced the Church’s struggle against simony back beyond Henry’s reign.",
     teacherNote:
-      "This episode assesses whether the student can defeat the personality-conflict reading of 1076 from both directions. The three contradictions target, in order: the assumption that the Worms bishops were disinterested spiritual judges; the belief that Gregory's case was an ad hoc weapon built against Henry personally; and the belief that Gregory had no institutional, written argument at all. The strongest sign of understanding is the student's handling of statement 2, where they must defend the papal case against the papal side's enemy using a partisan source — and where the ruling models weighing a biased source rather than discarding it. Partial-credit entries (\"in a smaller hand\") mark places where the student resolved a claim with a weaker document than the file contained; treat these as discussion openers, not errors. Pairs with the Dictatus Papae and Henry IV letter handouts and the Madden lectures on the reform movement and the Investiture Controversy. The episode deliberately ends where the history does not: the closing points to Canossa."
+      "Ask for an example of lay investiture without simony. What does Reims in 1049 establish? Read Gregory’s December warning alongside John 21:15–17. Why would a pope be obliged to correct a king? What further authority do claims 12 and 27 of the Dictatus Papae assert? Give Henry and the bishops a hearing too. Which duties did each believe he had to defend?"
   }
 ];

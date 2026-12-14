@@ -1,4 +1,8 @@
 import { getEpisode } from "./episodes";
+import {
+  anselmExchange, anselmFinding, availableQuestions, deliveryError, deliverySolved, destinations,
+  interruptionPending, leads, mills, newAnselmCase, objections
+} from "./anselm";
 import { getEvidence } from "./evidence";
 import { uiFeedback, makeFeedbackRecord } from "./feedback";
 import { getAuthorityScoreMaxima } from "./scoring";
@@ -43,7 +47,11 @@ export type GameAction =
   | { type: "INSPECT_EVIDENCE"; evidenceId: string }
   | { type: "MARK_SOURCE_READ"; sourceDocumentId: string }
   | { type: "SET_ACTIVE_STATEMENT"; statementId: string }
-  | { type: "PRESS_STATEMENT" }
+  | { type: "TRACE_CART"; field: "mill" | "destination"; choice: string }
+  | { type: "CHECK_CART" }
+  | { type: "ANSWER_RECEIPT"; choice: string }
+  | { type: "SEAL_RECORD" }
+  | { type: "PRESS_STATEMENT"; question?: string }
   | { type: "ADVANCE_TESTIMONY_EXCHANGE" }
   | { type: "PRESENT_EVIDENCE" }
   | { type: "TRY_TESTIMONY_AGAIN" }
@@ -66,6 +74,7 @@ const initialScore: AuthorityScore = {
 export function createInitialState(appMode: AppMode = "title"): GameState {
   return {
     saveVersion: SAVE_VERSION,
+    anselm: newAnselmCase(),
     appMode,
     currentDialoguePosition: 0,
     unlockedEvidenceIdsByEpisode: {},
@@ -314,6 +323,11 @@ function getActiveContradiction(scene: TestimonyScene, statementId: string | und
   return scene.contradictions.find((item) => item.id === statement?.contradictionId);
 }
 
+function findingLines(state: GameState, contradiction: Contradiction) {
+  const lines = contradiction.successFeedbackLines ?? [];
+  return state.currentEpisodeId === "episode-1" ? anselmFinding(state.anselm, contradiction.statementId, lines) : lines;
+}
+
 function getActiveStatement(scene: TestimonyScene, state: GameState) {
   return scene.statements.find((item) => item.id === state.activeTestimonyStatementId) ?? scene.statements[0];
 }
@@ -325,7 +339,9 @@ function getNextUnsolvedStatement(scene: TestimonyScene, solvedIds: string[]) {
   });
 }
 
-function testimonyLinesForState(scene: TestimonyScene, state: GameState): FeedbackLine[] {
+export function testimonyLinesForState(scene: TestimonyScene, state: GameState): FeedbackLine[] {
+  const exchange = anselmExchange(state);
+  if (exchange) return exchange;
   const activeStatement = getActiveStatement(scene, state);
   const contradiction = getActiveContradiction(scene, activeStatement?.id);
 
@@ -338,7 +354,7 @@ function testimonyLinesForState(scene: TestimonyScene, state: GameState): Feedba
       if (isPartialResolution(state, scene, contradiction) && state.presentedEvidenceId) {
         return contradiction.partialSuccessLinesByEvidenceId?.[state.presentedEvidenceId] ?? [];
       }
-      return contradiction.successFeedbackLines ?? [];
+      return findingLines(state, contradiction);
     }
 
     if (state.presentedEvidenceId) {
@@ -369,6 +385,9 @@ function enterInvestigationComplete(state: GameState, scene: InvestigationScene)
 function continueToCourt(state: GameState): GameState {
   const scene = getCurrentScene(state);
   if (scene?.type !== "investigation") return state;
+  if (scene.episodeId === "episode-1" && !deliverySolved(state.anselm)) {
+    return allRequiredEvidenceCollected(state, scene) ? enterInvestigationComplete(state, scene) : state;
+  }
   return enterScene(state, scene.nextSceneId);
 }
 
@@ -487,6 +506,7 @@ function reduceGameState(state: GameState, action: GameAction): GameState {
           ...state,
           currentEpisodeId: action.episodeId,
           completedEpisodeIds: state.completedEpisodeIds.filter((id) => id !== action.episodeId),
+          anselm: action.episodeId === "episode-1" ? newAnselmCase() : state.anselm,
           unlockedEvidenceIdsByEpisode: withoutEpisode(state.unlockedEvidenceIdsByEpisode),
           solvedContradictionIdsByEpisode: withoutEpisode(state.solvedContradictionIdsByEpisode),
           contradictionResolutionsByEpisode: withoutEpisode(state.contradictionResolutionsByEpisode),
@@ -508,6 +528,10 @@ function reduceGameState(state: GameState, action: GameAction): GameState {
       );
     }
 
+    case "SEAL_RECORD":
+      if (state.appMode !== "dialogue" || state.currentEpisodeId !== "episode-1" || state.anselm.seal !== "ready") return state;
+      return { ...state, anselm: { ...state.anselm, seal: "sealed" } };
+
     case "ADVANCE_DIALOGUE": {
       const scene = getCurrentScene(state);
       if (scene?.type !== "dialogue") return state;
@@ -520,6 +544,9 @@ function reduceGameState(state: GameState, action: GameAction): GameState {
           lastFeedbackLines: undefined
         };
         return grantDialogueLineEvidence(advancedState, scene, scene.lines[nextPosition]);
+      }
+      if (scene.episodeId === "episode-1" && scene.nextSceneId === "ep1-reflection" && state.anselm.seal !== "sealed") {
+        return { ...state, anselm: { ...state.anselm, seal: "ready" } };
       }
       return enterScene(state, scene.nextSceneId);
     }
@@ -576,6 +603,20 @@ function reduceGameState(state: GameState, action: GameAction): GameState {
         return { ...state, lastFeedback: scene.incompleteFeedback, lastFeedbackLines: undefined };
       }
       return enterInvestigationComplete(state, scene);
+    }
+
+    case "TRACE_CART":
+    case "CHECK_CART": {
+      if (state.currentEpisodeId !== "episode-1" || state.appMode !== "investigationComplete" || deliverySolved(state.anselm)) return state;
+      const file = state.anselm;
+      if (action.type === "TRACE_CART") {
+        const options = action.field === "mill" ? mills : destinations;
+        if (!options.some(item => item.id === action.choice)) return state;
+        return { ...state, anselm: { ...file, [action.field]: action.choice, checked: false } };
+      }
+      if (!file.mill || !file.destination || file.checked) return state;
+      const corrections = (file.corrections ?? 0) + (deliveryError(file) ? 1 : 0);
+      return { ...state, anselm: { ...file, checked: true, corrections } };
     }
 
     case "ADVANCE_INVESTIGATION_COMPLETE": {
@@ -690,13 +731,30 @@ function reduceGameState(state: GameState, action: GameAction): GameState {
       };
     }
 
+    case "ANSWER_RECEIPT": {
+      if (state.appMode !== "testimony" || !interruptionPending(state) || !objections.some(o => o.id === action.choice)) return state;
+      const file = state.anselm;
+      const answered = { ...state, anselm: {
+        ...file, objection: action.choice,
+        corrections: (file.corrections ?? 0) + (action.choice === "bank" ? 0 : 1)
+      } };
+      return action.choice === "bank" ? reduceGameState(answered, { type: "PRESENT_EVIDENCE" }) : answered;
+    }
+
     case "PRESS_STATEMENT": {
       const scene = getCurrentScene(state);
       if (scene?.type !== "testimony") return state;
       const statement =
         scene.statements.find((item) => item.id === state.activeTestimonyStatementId) ?? scene.statements[0];
+      let file = state.anselm;
+      if (scene.episodeId === "episode-1") {
+        const choice = availableQuestions(file, statement.id).find(q => q.id === action.question);
+        if (!choice || !["statement", "challenge"].includes(state.testimonyPhase)) return state;
+        file = { ...file, asked: [...file.asked.filter(id => id !== choice.id), choice.id] };
+      }
       return {
         ...state,
+        anselm: file,
         activeTestimonyStatementId: statement?.id,
         selectedEvidenceId: undefined,
         testimonyPhase: "press",
@@ -709,6 +767,7 @@ function reduceGameState(state: GameState, action: GameAction): GameState {
     }
 
     case "ADVANCE_TESTIMONY_EXCHANGE": {
+      if (interruptionPending(state)) return state;
       const scene = getCurrentScene(state);
       if (scene?.type !== "testimony") return state;
       const lines = testimonyLinesForState(scene, state);
@@ -784,6 +843,10 @@ function reduceGameState(state: GameState, action: GameAction): GameState {
 
       const selectedEvidence = state.selectedEvidenceId;
       if (activeContradiction.acceptedEvidenceIds.includes(selectedEvidence)) {
+        if (activeContradiction.statementId === "ep1-statement-lands" && deliverySolved(state.anselm) && !state.anselm.objection) {
+          return { ...state, anselm: { ...state.anselm, objection: "offered" } };
+        }
+        if (interruptionPending(state)) return state;
         const newSolved = [...solved, activeContradiction.id];
         const currentScore = scoreForEpisode(state, scene.episodeId);
 
@@ -820,7 +883,7 @@ function reduceGameState(state: GameState, action: GameAction): GameState {
             state,
             makeFeedbackRecord(
               scene.episodeId,
-              flattenFeedbackLines(activeContradiction.successFeedbackLines) ?? "",
+              flattenFeedbackLines(findingLines(state, activeContradiction)) ?? "",
               "success",
               undefined,
               [selectedEvidence]
@@ -881,10 +944,16 @@ function reduceGameState(state: GameState, action: GameAction): GameState {
       }
 
       const failure = failureFeedbackFor(activeContradiction, selectedEvidence);
+      const claim = activeContradiction.statementId;
+      const lead = leads[claim]?.evidence === selectedEvidence ? leads[claim] : undefined;
+      const track = lead ? "leads" : "missed";
       const currentScore = scoreForEpisode(state, scene.episodeId);
 
       return {
         ...state,
+        anselm: scene.episodeId === "episode-1"
+          ? { ...state.anselm, [track]: uniquePush(state.anselm[track], claim) }
+          : state.anselm,
         authorityScoreByEpisode: {
           ...state.authorityScoreByEpisode,
           [scene.episodeId]: scoreWithDelta(currentScore, activeContradiction.missPenalty, scene.episodeId)
@@ -897,8 +966,8 @@ function reduceGameState(state: GameState, action: GameAction): GameState {
           state,
           makeFeedbackRecord(
             scene.episodeId,
-            failure.message,
-            "misconception",
+            lead?.reply ?? failure.message,
+            lead ? "hint" : "misconception",
             activeContradiction.misconception,
             [selectedEvidence]
           )
@@ -921,6 +990,7 @@ function reduceGameState(state: GameState, action: GameAction): GameState {
       };
 
     case "NEXT_TESTIMONY_STATEMENT": {
+      if (interruptionPending(state)) return state;
       const scene = getCurrentScene(state);
       if (scene?.type !== "testimony") return state;
       const solved = solvedContradictionsFor(state, scene.episodeId);

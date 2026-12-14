@@ -5,7 +5,7 @@ export const episodeOneTestimonyStatements: TestimonyStatement[] = [
     id: "ep1-statement-ceremony",
     speakerId: "bishop_anselm",
     text:
-      "The investiture ceremony is a sacred rite. The ring represents my marriage to the diocese. The staff marks me as shepherd of souls. That is what the ceremony means.",
+      "This ring binds me in fidelity to my diocese. With this staff I am to seek out the sheep who stray. His Majesty did me the honor of handing me both. That was the whole of his business in the chapel.",
     pressFeedbackLines: [
       {
         id: "ep1-press-ceremony-advocate-1",
@@ -34,7 +34,7 @@ export const episodeOneTestimonyStatements: TestimonyStatement[] = [
     id: "ep1-statement-lands",
     speakerId: "bishop_anselm",
     text:
-      "The lands and properties attached to my diocese exist to support the Church's work. We build churches. We feed the poor. We maintain hospitals. The land serves God's purposes.",
+      "Last winter the mills paid for bread when the harvest failed. We kept the hospital open and sent a priest to the sick. The king has no claim on the provisions of this see.",
     pressFeedbackLines: [
       {
         id: "ep1-press-lands-advocate-1",
@@ -52,7 +52,7 @@ export const episodeOneTestimonyStatements: TestimonyStatement[] = [
         id: "ep1-press-lands-advocate-2",
         speakerId: "junior_advocate",
         text:
-          "A generous accounting, Bishop. And is the diocese's account settled once God is served — or does anyone else have a claim on it?"
+          "And when the king comes through your diocese with his household, Bishop, who pays for their supper?"
       },
       {
         id: "ep1-press-lands-bishop-2",
@@ -74,19 +74,19 @@ export const episodeOneTestimonyStatements: TestimonyStatement[] = [
     id: "ep1-statement-secondary",
     speakerId: "bishop_anselm",
     text:
-      "You have shown me oaths and ledgers. Very well. But none of that changes what I am. I am a bishop. My duties are to God and to the souls in my care. Everything else is secondary - a worldly distraction from the true purpose of the office.",
+      "One day Christ will ask me what became of the souls entrusted to me. That is my first duty. As for the land, I have a few farms to mind. Beyond the cathedral close, who looks to me for justice?",
     pressFeedbackLines: [
       {
         id: "ep1-press-secondary-advocate-1",
         speakerId: "junior_advocate",
         text:
-          'No one in this court denies that you pray, teach, and care for souls. But you said "everything else is secondary." Can those duties really be secondary when they involve armed men, governance of an entire territory, and rents, tolls, dues, and income?'
+          "A few farms? Suppose a merchant disputes the toll at a river crossing. Could he find himself answering to your officers?"
       },
       {
         id: "ep1-press-secondary-bishop-1",
         speakerId: "bishop_anselm",
         text:
-          "I did not seek those things. They came with the office. I accepted them because I had to, not because they define what a bishop is."
+          "I leave such cases to those who know the customs of the place. Whatever rights they exercise came with the office."
       },
       {
         id: "ep1-press-secondary-judge",
@@ -110,7 +110,7 @@ export const episodeOneContradictions: Contradiction[] = [
         id: "ep1-success-ceremony-advocate-1",
         speakerId: "junior_advocate",
         text:
-          "The record keeps the old words the bishop says no one remembers. 'I will be faithful in counsel and aid concerning the lands committed to my office. I will not knowingly work against the peace or rights of the lord from whom these temporal holdings are received.' Spoken in the chapel, Judge. In the same hour as the ring."
+          "Here are Anselm’s own words. “I will be faithful in counsel and aid concerning the lands committed to my office.” Spoken in the chapel, Judge. In the same hour as the ring."
       },
       {
         id: "ep1-success-ceremony-bishop-1",
@@ -122,7 +122,7 @@ export const episodeOneContradictions: Contradiction[] = [
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "Accepted, and entered: the rite that made a man a shepherd of souls made him, in the same hour, a sworn man of the king. Two promises, one ceremony. The court begins to see why men would one day fight over who may hold it."
+          "Accepted, and entered. The king came to hear a promise about the lands. Nowhere does that oath give him power to ordain a bishop."
       },
       {
         id: "ep1-success-ceremony-otto-1",
@@ -158,7 +158,7 @@ export const episodeOneContradictions: Contradiction[] = [
         {
           id: "ep1-fail-ceremony-ring-judge-2",
           speakerId: "judge_historia",
-          text: "Judge's question: what happened during the ceremony that was more than sacred symbolism?"
+          text: "What else happened in the chapel that day? Look for words Anselm spoke to his king."
         }
       ],
       "ep1-bishopric-lands": [
@@ -199,15 +199,15 @@ export const episodeOneContradictions: Contradiction[] = [
         {
           id: "ep1-fail-ceremony-ledger-judge-2",
           speakerId: "judge_historia",
-          text: "Judge's question: what document turns the ceremony into a pledge of loyalty?"
+          text: "What words did Anselm speak to the king about the lands?"
         }
       ]
     },
     courtFinding: {
-      title: "The Ceremony Included an Oath",
+      title: "Anselm’s Oath",
       evidenceId: "ep1-oath-fealty",
       text:
-        "The ring and staff were sacred symbols, but investiture also included a binding oath of fealty that connected the bishop to the king."
+        "In this reconstructed case, Anselm pledged service to the king for the lands attached to his office. Bishops consecrated him in a separate rite."
     },
     misconception: "investiture_only_symbolic",
     scoreDelta: {
@@ -224,19 +224,20 @@ export const episodeOneContradictions: Contradiction[] = [
         id: "ep1-success-lands-advocate-1",
         speakerId: "junior_advocate",
         text:
-          "This royal service ledger records obligations the bishopric owes the crown: knights for military campaigns, counsel at court, and lodging and provisions for the royal household."
+          "This service ledger requires the bishopric to provide lodging and provisions for the king’s household."
       },
       {
         id: "ep1-success-lands-bishop-1",
         speakerId: "bishop_anselm",
-        text: "Those services are... traditional. They do not change the essential nature of the office."
+        frameId: "startled",
+        text: "I had thought of it as hospitality. But yes, the steward would have to provide it even in my absence."
       },
       {
         id: "ep1-success-lands-judge-1",
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "Accepted, and entered: the same lands that fed the poor lodged the king's messengers and mounted his knights. The court does not find hypocrisy in this, Bishop. It finds an office standing in two worlds — and enters that it stood in both honestly."
+          "Accepted. We have heard how the bishop fed the hungry. The ledger shows he also owed provisions to the king’s household. It names the bishopric, so the duty would pass to the next bishop even if he had never met the king."
       }
     ],
     failureFeedbackLines: [
@@ -330,7 +331,7 @@ export const episodeOneContradictions: Contradiction[] = [
         id: "ep1-success-secondary-advocate-1",
         speakerId: "junior_advocate",
         text:
-          'The map shows towns, estates, mills, forests, road tolls, river crossings, and courts. This is not a "worldly distraction." This is a territory.'
+          "Here is the crossing, Judge. Anselm’s officers collect its toll. They hear disputes in his courts. His lands reach from these mills to whole towns. A merchant could go for miles and still answer to the bishop."
       },
       {
         id: "ep1-success-secondary-bishop-startled-1",
@@ -347,14 +348,14 @@ export const episodeOneContradictions: Contradiction[] = [
       {
         id: "ep1-success-secondary-otto-1",
         speakerId: "chancellor_otto",
-        text: "No one says it defines you, Bishop. But it explains why the king cannot be indifferent to who sits in your chair."
+        text: "I believe you, Bishop. But if that merchant is charged twice at the crossing, he will want to know whose court can put it right."
       },
       {
         id: "ep1-success-secondary-judge-1",
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "Accepted, and entered: the office is a pastoral charge and a territorial lordship, and the record will refuse every account that keeps one and drops the other. That refusal, Advocate, is what this court is for."
+          "Accepted, and entered. The care of souls comes first. You were right about that, Bishop. But a man who must come to your court for justice has a great deal riding on the kind of shepherd you are."
       }
     ],
     failureFeedbackLines: [
@@ -392,7 +393,7 @@ export const episodeOneContradictions: Contradiction[] = [
           speakerId: "judge_historia",
           frameId: "stern",
           text:
-            "The oath is answered and entered. The bishop now claims his worldly role is small. You are re-arguing a finding this court has already made."
+            "The oath establishes a bond to the king. We need to know how far the authority of Anselm’s officers extends."
         },
         {
           id: "ep1-fail-secondary-oath-anselm-1",
@@ -412,7 +413,7 @@ export const episodeOneContradictions: Contradiction[] = [
           speakerId: "judge_historia",
           frameId: "stern",
           text:
-            "Close — the ledger shows what the office owed. But the bishop calls all of it secondary. Show the court the scale of what he governs, or concede the point."
+            "The ledger shows what the king can ask of Anselm. The merchant wants to know where Anselm’s officers can collect tolls and hear cases. What would show him?"
         },
         {
           id: "ep1-fail-secondary-ledger-anselm-1",
@@ -428,10 +429,10 @@ export const episodeOneContradictions: Contradiction[] = [
       ]
     },
     courtFinding: {
-      title: "The Office Was Territorial Power",
+      title: "Who Hears the Merchant’s Case?",
       evidenceId: "ep1-bishopric-lands",
       text:
-        "The map showed the scale of towns, estates, mills, road tolls, river crossings, and courts attached to the bishop's office."
+        "The map shows that Anselm’s officers exercised authority over towns, tolls and courts. His first duty remained the care of souls."
     },
     misconception: "bishops_only_religious",
     scoreDelta: {

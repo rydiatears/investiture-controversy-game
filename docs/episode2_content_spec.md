@@ -1,4 +1,4 @@
-# Episode 2 Content Spec — "False Monk, False King"
+# Episode 2 Content Spec — "The King and the Keys"
 
 **Status:** Draft for review. No code or content has been changed.
 **Basis:** Episode 1 shipped and playtested; this spec was designed section-by-section in review (witness structure, petitioner, rooms, partial credit, penalties all settled before drafting).

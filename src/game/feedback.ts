@@ -14,47 +14,47 @@ export const uiFeedback = {
 
 export const misconceptionNotes: Record<Misconception, string> = {
   bishops_only_religious:
-    "A bishop was a spiritual leader, but a bishopric could also carry land, income, legal rights, and public obligations.",
+    "A bishop succeeds the Apostles. Some bishops also held lands, collected tolls and heard cases in their courts.",
   investiture_only_symbolic:
-    "The ring and staff were symbols, but the ceremony also pointed to who controlled an office with real obligations.",
+    "A king handing over the signs of a shepherd’s office could seem to confer that office. Bishops conferred Holy Orders at consecration.",
   bishoprics_not_political:
     "Bishopric lands could support royal government through income, administration, hospitality, and local influence.",
   single_side_simple_answer:
-    "The controversy was not just religion against politics. Bishops stood in both worlds at once.",
+    "Caring for souls came first. Anselm also had duties to his neighbors and to the king for the lands he held.",
   source_not_connected:
     "Evidence works best when it directly answers the claim being challenged.",
   worms_bishops_neutral:
-    "The bishops at Worms were churchmen with stakes of their own: their offices came from royal investiture, the very practice under dispute.",
+    "The bishops feared losing authority over ordinations. They could have a stake in the dispute and still speak sincerely.",
   gregory_case_ad_hoc:
-    "Gregory's case was not invented against Henry personally; the reform decrees accumulated for decades before 1076.",
+    "At Reims in 1049 churchmen investigated simony. Lay investiture raised another question even when no money changed hands.",
   gregory_no_institutional_argument:
-    "Gregory's claims were institutional and written — numbered in his own registry — even though turning them against a crowned king was new.",
+    "Gregory had a duty to correct sin. His register also records the disputed claim that he could depose an emperor.",
   henry_crossing_purely_penitential:
-    "Henry's winter crossing was real penance under a real deadline: the princes' tribunal at Augsburg was weeks away, with the crown forfeit if the ban held a year and a day.",
+    "The princes planned to meet at Augsburg on 2 February 1077 and threatened a new election if the ban lasted a year. The deadline tells us why Henry hurried. God alone knew his heart.",
   canossa_closed_the_matter:
-    "The absolution reconciled a soul; it did not restore a kingdom. Less than seven weeks later the princes elected an anti-king.",
+    "Henry could receive the Eucharist again. Less than seven weeks later, princes elected a rival king.",
   gregory_above_politics:
-    "Gregory acted as a priest inside a political frame: sworn, witnessed terms preceded the absolution.",
+    "Henry’s return to communion went hand in hand with promises to answer the princes’ complaints and safeguard Gregory’s journey.",
   gregory_cold_calculator:
-    "Gregory hesitated three days while his own companions accused him of cruelty — his own letter records it. A schemer does not agonize.",
+    "Gregory himself records pleas for mercy and accusations of cruelty. His letter cannot tell us every thought he had as he listened.",
   canossa_ends_the_story:
-    "Both sides' accounts stop at the gate because everything after flatters neither: Rome's legates stood by at Forchheim and the question of the kingdom stayed open.",
+    "Papal legates attended the assembly at Forchheim in March 1077. Gregory declared for Rudolf in 1080.",
   custom_equals_right:
-    "Eight generations of custom did not make lay investiture defensible; the extorted Privilege of 1111 restored it and was repudiated within the year.",
+    "Long custom explains the emperor’s claim. Henry V obtained the Privilege of 1111 by coercion. A council repudiated it in 1112.",
   reform_as_roman_absolutism:
-    "The reform's claim was freedom from lay hands, not a Roman monopoly on every ring; a draft more papal than the pope is invention, not piety.",
+    "At Worms Henry renounced the ring and staff. The settlement did not require the pope to travel to every diocese or personally give the signs.",
   unstated_veto:
-    "A clause that leaves royal assent ambiguous leaves the war a place to winter; unsaid things in treaties are where quarrels survive.",
+    "If the king withholds his assent, may the election proceed? The agreement allowed him to attend German elections without giving him a general veto.",
   election_abolished_by_its_defenders:
-    "Direct papal appointment would abolish the very elections the reform fought to free — trampling both parties at once.",
+    "The grants of 1122 protected canonical elections. Direct appointment by the pope follows a different procedure, familiar in the Church today.",
   investiture_in_gloves:
-    "Granting the regalia before election, to royal candidates, chooses the man by choosing whom to endow — investiture continued by paperwork.",
+    "Granting the regalia to a royal favorite before the election would put pressure on the electors to choose him.",
   purity_at_any_cost:
-    "The 1111 exchange was tried: stripping the bishops beggared the shepherds, decapitated the kingdom's administration, and collapsed the same day.",
+    "Paschal’s proposal would have returned royal rights to the crown. Consider who relied on those revenues and why the proposal met resistance.",
   one_rule_fits_all:
-    "The Burgundian timing everywhere ignores the German kingdom's need; the crown will sign it, then lean on it, and leaning breaks things.",
+    "In the German kingdom the emperor wanted to settle duties with the bishop-elect. Elsewhere the bishop could receive the regalia after consecration.",
   crown_without_stake:
-    "A king with no bond to the men who hold a third of his lands is not a free Church's neighbor — he is a war that has not started yet."
+    "If the emperor has no part in granting the regalia, how will he establish who owes service for them?"
 };
 
 export function makeFeedbackRecord(

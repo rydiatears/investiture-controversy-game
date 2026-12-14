@@ -1,6 +1,7 @@
 import AuthorityMeter from "./AuthorityMeter";
 import { getBackgroundAsset } from "../game/assets";
 import { getEvidence } from "../game/evidence";
+import { misconceptionNotes } from "../game/feedback";
 import { getAuthorityScoreMaxima } from "../game/scoring";
 import { getEpisodeScenes, getScene } from "../game/scenes";
 import type { GameAction } from "../game/state";
@@ -27,21 +28,15 @@ type Props = {
 };
 
 function clauseStatusLabel(clause: SettlementClauseCard): string {
-  if (clause.kind === "sound") return "Sound";
-  if (clause.kind === "partial") return "Partial";
-  return "Wrong";
+  if (clause.kind === "sound") return "Matches Worms";
+  if (clause.kind === "partial") return "Partial match";
+  return "Differs from Worms";
 }
 
 function resolutionLabel(resolution: "full" | "partial" | undefined): string {
   if (resolution === "partial") return "Partial resolution";
   if (resolution === "full") return "Full resolution";
   return "Resolution: not recorded in this older save";
-}
-
-function clauseComparisonText(clause: SettlementClauseCard): string {
-  if (clause.kind === "sound") return "Matches the court's sound clause.";
-  if (clause.kind === "partial") return "Compare with the sound model to see what the wording leaves unresolved.";
-  return "This clause conflicts with the court's finding; compare with the sound model.";
 }
 
 function EpisodeFourSettlementSummary({ scene, state }: { scene: SummaryScene; state: GameState }) {
@@ -85,13 +80,13 @@ function EpisodeFourSettlementSummary({ scene, state }: { scene: SummaryScene; s
               <p className="sealed-clause-text">
                 {selectedClause?.text ?? "Student clause: not recorded in this older save."}
               </p>
-              <p className="sealed-clause-comparison">
-                {selectedClause
-                  ? clauseComparisonText(selectedClause)
-                  : "Comparison unavailable because the sealed clause is not recorded in this older save."}{" "}
-                <span className="sound-model-label">Sound model:</span>{" "}
-                {modelClause?.text ?? "not recorded in this older save"}
-              </p>
+              {selectedClause?.kind !== "sound" && (
+                <p className="sealed-clause-comparison">
+                  {selectedClause?.misconception && misconceptionNotes[selectedClause.misconception]}{" "}
+                  <span className="sound-model-label">Worms, 1122 (adapted)</span>{" "}
+                  {modelClause?.text ?? "not recorded in this older save"}
+                </p>
+              )}
             </li>
           );
         })}

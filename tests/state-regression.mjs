@@ -9,9 +9,133 @@ try {
   const { createInitialState, gameReducer, migrateGameState, SAVE_VERSION } = stateModule;
   const { getEpisodeScenes, getScene } = scenesModule;
   const { getEvidence } = evidenceModule;
+  const { sourceDocuments, getSourceDocument } = await server.ssrLoadModule("/src/game/sources.ts");
+
+  // Each exhibit should identify its own source, even when two cases share an oath.
+  for (const item of evidenceModule.evidence) {
+    const source = getSourceDocument(item.sourceDocumentId);
+    assert.equal(source?.evidenceId, item.id);
+    assert.equal(source.episodeId, item.episodeId);
+    assert.ok(source.provenance && source.citation.trim(), source.id);
+    if (source.provenance !== "Fictional court exhibit" || source.citationUrl) {
+      assert.equal(new URL(source.citationUrl).protocol, "https:", source.id);
+    }
+  }
+  assert.equal(sourceDocuments.length, evidenceModule.evidence.length);
 
   const reduce = (state, action) => gameReducer(state, action);
   const testimony = (episodeId) => getEpisodeScenes(episodeId).find((scene) => scene.type === "testimony" && scene.contradictions.length > 0);
+
+  // Play through the mill puzzle, an evidentiary recovery, the receipt and the seal.
+  {
+    const { deliveryError, mills, destinations } = await server.ssrLoadModule("/src/game/anselm.ts");
+    const episodeId = "episode-1";
+    const scene = testimony(episodeId);
+    const actions = (type, fields = {}) => { state = reduce(state, { type, ...fields }); };
+    let state = createInitialState();
+    const reload = () => {
+      state = migrateGameState(JSON.parse(JSON.stringify(state)));
+      actions("CONTINUE_GAME");
+    };
+    const lines = () => stateModule.testimonyLinesForState(scene, state);
+    const ask = question => {
+      actions("PRESS_STATEMENT", { question });
+      assert.equal(state.testimonyPhase, "press");
+      const response = lines()[0].text;
+      actions("ADVANCE_TESTIMONY_EXCHANGE");
+      assert.equal(state.testimonyPhase, "challenge");
+      return response;
+    };
+    const present = evidenceId => {
+      actions("SELECT_EVIDENCE", { evidenceId });
+      actions("PRESENT_EVIDENCE");
+    };
+    const finishRuling = () => {
+      assert.equal(state.testimonyPhase, "ruling");
+      for (let i = 1; i < lines().length; i++) actions("ADVANCE_TESTIMONY_EXCHANGE");
+    };
+    actions("START_EPISODE", { episodeId });
+    for (const line of getScene(state.currentSceneId).lines) actions("ADVANCE_DIALOGUE");
+    for (const room of getEpisodeScenes(episodeId).filter(s => s.type === "investigation")) {
+      actions("GO_TO_SCENE", { sceneId: room.id });
+      for (const spot of room.hotspots.filter(h => h.evidenceId)) actions("COLLECT_HOTSPOT", { hotspotId: spot.id });
+    }
+    assert.equal(state.appMode, "investigationComplete");
+    const solutions = mills.flatMap(mill => destinations
+      .filter(stop => !deliveryError({ mill: mill.id, destination: stop.id }))
+      .map(stop => [mill.id, stop.id]));
+    assert.deepEqual(solutions, [["willow", "household"]]);
+    actions("TRACE_CART", { field: "mill", choice: "abbey" });
+    actions("TRACE_CART", { field: "destination", choice: "household" });
+    actions("CHECK_CART");
+    assert.match(deliveryError(state.anselm), /west bank/);
+    actions("CONTINUE_TO_COURT");
+    assert.equal(state.appMode, "investigationComplete");
+    reload();
+    assert.equal(state.anselm.destination, "household");
+    actions("TRACE_CART", { field: "mill", choice: "willow" });
+    actions("CHECK_CART");
+    actions("OPEN_COURT_EVIDENCE");
+    for (const doc of sourceDocuments.filter(doc => doc.episodeId === episodeId)) {
+      actions("MARK_SOURCE_READ", { sourceDocumentId: doc.id });
+    }
+    actions("CONTINUE_TO_COURT");
+    actions("PRESS_STATEMENT", { question: "words" });
+    assert.equal(state.testimonyPhase, "statement", "the clerk follow-up must be earned");
+    assert.match(ask("clerk"), /candle/);
+    assert.match(ask("words"), /counsel/);
+    present("ep1-ring-staff");
+    finishRuling();
+    actions("TRY_TESTIMONY_AGAIN");
+    assert.match(ask("repair1"), /ordain/);
+    present("ep1-royal-service-ledger");
+    assert.equal(state.feedbackRecords[0].kind, "hint");
+    assert.equal(state.solvedContradictionIdsByEpisode[episodeId].length, 0);
+    finishRuling();
+    actions("TRY_TESTIMONY_AGAIN");
+    present("ep1-oath-fealty");
+    finishRuling();
+    actions("NEXT_TESTIMONY_STATEMENT");
+    ask("heir");
+    ask("steward");
+    present("ep1-royal-service-ledger");
+    assert.equal(state.anselm.objection, "offered");
+    actions("ANSWER_RECEIPT", { choice: "date" });
+    actions("NEXT_TESTIMONY_STATEMENT");
+    assert.equal(state.solvedContradictionIdsByEpisode[episodeId].length, 1);
+    reload();
+    assert.equal(state.anselm.objection, "date");
+    actions("ANSWER_RECEIPT", { choice: "bank" });
+    assert.match(lines()[0].text, /Two deliveries/);
+    assert.match(lines()[2].text, /steward/);
+    actions("ANSWER_RECEIPT", { choice: "bank" });
+    assert.equal(state.solvedContradictionIdsByEpisode[episodeId].length, 2);
+    finishRuling();
+    actions("NEXT_TESTIMONY_STATEMENT");
+    ask("appeal");
+    ask("justice");
+    present("ep1-bishopric-lands");
+    assert.match(lines()[3].text, /Two pennies/);
+    finishRuling();
+    actions("COMPLETE_TESTIMONY");
+    for (const line of getScene(state.currentSceneId).lines) actions("ADVANCE_DIALOGUE");
+    assert.equal(state.anselm.seal, "ready");
+    actions("SEAL_RECORD");
+    reload();
+    assert.equal(state.anselm.seal, "sealed");
+    assert.deepEqual(state.authorityScoreByEpisode[episodeId], {
+      historicalClarity: 6, nuance: 3, sourceUse: 7, settlementQuality: 0
+    });
+    actions("ADVANCE_DIALOGUE");
+    assert.equal(state.currentSceneId, "ep1-reflection");
+    actions("CONTINUE_REFLECTION");
+    actions("COMPLETE_EPISODE");
+    actions("REPLAY_EPISODE", { episodeId });
+    assert.deepEqual(state.anselm, createInitialState().anselm);
+    const legacy = JSON.parse(JSON.stringify(state));
+    delete legacy.anselm;
+    assert.deepEqual(migrateGameState(legacy).anselm, createInitialState().anselm);
+  }
 
   // A saved all-solved testimony is repaired into a finishable ruling, and resume retains its checkpoint.
   {

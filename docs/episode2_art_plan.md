@@ -1,6 +1,6 @@
 # Episode 2 Art Plan
 
-Generation checklist for "False Monk, False King." Codex generates art
+Generation checklist for "The King and the Keys." Codex generates art
 reliably, so nothing here hedges toward reuse: every room gets the props
 its hotspots need, every evidence item gets real pickup art. Order
 matters only for the backgrounds (hotspot rects and flavor text get

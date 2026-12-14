@@ -5,7 +5,7 @@ export const episodeTwoTestimonyStatements: TestimonyStatement[] = [
     id: "ep2-statement-neutral-judges",
     speakerId: "henry_iv",
     text:
-      "I summoned my bishops to Worms and they judged freely. Six and twenty men of God renounced Hildebrand — not for my sake, but for the Church's. No man among them had anything to gain.",
+      "I summoned my bishops to Worms and they judged freely. Six and twenty men of God renounced Hildebrand for the good of the Church. They had nothing of their own at stake.",
     pressFeedbackLines: [
       {
         id: "ep2-press-judges-advocate-1",
@@ -22,14 +22,14 @@ export const episodeTwoTestimonyStatements: TestimonyStatement[] = [
       {
         id: "ep2-press-judges-advocate-2",
         speakerId: "junior_advocate",
-        text: "And these honest men — how did they come to their offices?"
+        text: "And did none of these honest men fear for his own authority?"
       },
       {
         id: "ep2-press-judges-henry-2",
         speakerId: "henry_iv",
         frameId: "dismissive",
         text:
-          "As bishops always have. By God's will, through lawful hands. You will not make villains of churchmen for holding what God gave them."
+          "A bishop has a duty to defend the Church. You would make that sound like a man guarding his purse."
       }
     ],
     contradictionId: "ep2-contradiction-neutral-judges"
@@ -38,19 +38,19 @@ export const episodeTwoTestimonyStatements: TestimonyStatement[] = [
     id: "ep2-statement-forged-case",
     speakerId: "henry_iv",
     text:
-      "Very well — my bishops are men, and men hold lands. But mark what Hildebrand is. This so-called case against kings was hammered together in a season — forged for one target. Before he wanted my crown, no such doctrine existed.",
+      "Very well. They defended their office. But this entire reform of Hildebrand’s, this business of examining how bishops got their chairs? Forged in a season, Advocate, for the sole purpose of prying me out of mine.",
     pressFeedbackLines: [
       {
         id: "ep2-press-forged-advocate-1",
         speakerId: "junior_advocate",
-        text: "No such doctrine, Majesty? None at all?"
+        text: "No one asked how a bishop came by his chair before Gregory took an interest in yours?"
       },
       {
         id: "ep2-press-forged-henry-1",
         speakerId: "henry_iv",
         frameId: "dismissive",
         text:
-          "Show me the council that proclaimed it. Show me the ancient canon. You will find a monk's ambition, dressed in a year's worth of ink."
+          "Show me the council that put the question to them. You will find a monk’s ambition dressed in a year’s worth of ink."
       },
       {
         id: "ep2-press-forged-advocate-2",
@@ -121,20 +121,20 @@ export const episodeTwoContradictions: Contradiction[] = [
         id: "ep2-success-judges-advocate-1",
         speakerId: "junior_advocate",
         text:
-          "The roll, Judge. Six and twenty names — and beside each name, a see. Mainz. Utrecht. Constance. And beneath each see, the clerk's annotation: how the chair was filled. The lawful hands were the king's."
+          "The roll, Judge. Beneath the names of Mainz, Utrecht and Constance, the bishops say Gregory is taking authority from them. They even name the power they fear losing. The power to ordain."
       },
       {
         id: "ep2-success-judges-henry-1",
         speakerId: "henry_iv",
         frameId: "defensive",
-        text: "And what of it? A king has always given the staff. That is the very custom Hildebrand would burn."
+        text: "And what of it? Would you have a bishop sit quietly by while strangers decide whom he may ordain?"
       },
       {
         id: "ep2-success-judges-judge-1",
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "Accepted, and entered: the bishops of Worms judged a pope whose reform, had it stood, would unmake the manner of their own appointment. The court does not enter that they lied — a man may defend his office sincerely. It enters that they were not disinterested. The petition said they were."
+          "Accepted. The bishops feared for their authority to ordain. They could sincerely believe they were defending the Church and still have a stake in the outcome. As for fraud, Majesty, an accusation needs proof of its own."
       }
     ],
     partialSuccessLinesByEvidenceId: {
@@ -143,7 +143,7 @@ export const episodeTwoContradictions: Contradiction[] = [
           id: "ep2-partial-judges-advocate-1",
           speakerId: "junior_advocate",
           text:
-            "These men were sworn to the king before they were seated at Worms, Judge — the same oath this court entered last case. Counsel and aid, for the lands of the office."
+            "Anselm’s oath, Judge. A bishop might owe the king counsel and aid for lands he held. Can we be sure these men owed Henry nothing?"
         },
         {
           id: "ep2-partial-judges-henry-1",
@@ -156,7 +156,7 @@ export const episodeTwoContradictions: Contradiction[] = [
           speakerId: "judge_historia",
           frameId: "thoughtful",
           text:
-            "Accepted, though the court notes a stronger proof sat in the Advocate's file. The oath binds bishops in general; the roll would have named these bishops, and their sees, and their debts. Entered, in a smaller hand: the judges of Worms were the king's sworn men."
+            "Accepted in part. That oath shows how a bishop could be bound to a king. It carries none of these men’s names. Their own letter would tell us what they feared losing. Entered in a smaller hand."
         }
       ]
     },
@@ -166,7 +166,7 @@ export const episodeTwoContradictions: Contradiction[] = [
         speakerId: "judge_historia",
         frameId: "stern",
         text:
-          "That evidence does not answer the king's claim about his bishops. Look for what the men at Worms held, and how they came to hold it."
+          "Find the bishops’ own account of what they feared losing."
       }
     ],
     failureFeedbackLinesByEvidenceId: {
@@ -188,7 +188,7 @@ export const episodeTwoContradictions: Contradiction[] = [
           id: "ep2-fail-judges-codex-judge-2",
           speakerId: "judge_historia",
           text:
-            "Judge's question: the king says these men had nothing to gain. What did each man at Worms hold — and who handed it to him?"
+            "Judge’s question. The king says his bishops had nothing at stake. What did they accuse Gregory of taking from them?"
         }
       ],
       "ep2-ev-attestation": [
@@ -209,7 +209,7 @@ export const episodeTwoContradictions: Contradiction[] = [
           id: "ep2-fail-judges-attestation-judge-2",
           speakerId: "judge_historia",
           text:
-            "Judge's question: the king says these men had nothing to gain. What did each man at Worms hold — and who handed it to him?"
+            "Judge’s question. The king says his bishops had nothing at stake. What did they accuse Gregory of taking from them?"
         }
       ],
       "ep2-ev-letter": [
@@ -218,7 +218,7 @@ export const episodeTwoContradictions: Contradiction[] = [
           speakerId: "judge_historia",
           frameId: "stern",
           text:
-            "The letter proves what the king said. His claim is about what his bishops stood to gain. His words do not answer for their holdings."
+            "The king speaks for himself in this letter. Where did the bishops put their own grievances in writing?"
         },
         {
           id: "ep2-fail-judges-letter-henry-1",
@@ -230,7 +230,7 @@ export const episodeTwoContradictions: Contradiction[] = [
           id: "ep2-fail-judges-letter-judge-2",
           speakerId: "judge_historia",
           text:
-            "Judge's question: the king says these men had nothing to gain. What did each man at Worms hold — and who handed it to him?"
+            "Judge’s question. The king says his bishops had nothing at stake. What did they accuse Gregory of taking from them?"
         }
       ],
       "ep2-ev-proclamation": [
@@ -251,15 +251,15 @@ export const episodeTwoContradictions: Contradiction[] = [
           id: "ep2-fail-judges-proclamation-judge-2",
           speakerId: "judge_historia",
           text:
-            "Judge's question: the king says these men had nothing to gain. What did each man at Worms hold — and who handed it to him?"
+            "Judge’s question. The king says his bishops had nothing at stake. What did they accuse Gregory of taking from them?"
         }
       ]
     },
     courtFinding: {
-      title: "The Judges Held the King's Gifts",
+      title: "The Bishops Had a Stake",
       evidenceId: "ep2-ev-roll",
       text:
-        "The subscription roll showed the sees of Worms filled by royal investiture — the assembly judged the very practice its own offices depended on. Not liars; not disinterested."
+        "The signers accused Gregory of encroaching on their own authority, especially in ordinations. Their interest in the dispute gives us a reason to weigh their words carefully."
     },
     misconception: "worms_bishops_neutral",
     scoreDelta: { historicalClarity: 2, nuance: 1, sourceUse: 1 },
@@ -276,7 +276,7 @@ export const episodeTwoContradictions: Contradiction[] = [
         id: "ep2-success-forged-advocate-1",
         speakerId: "junior_advocate",
         text:
-          "The attestation, Judge. Sworn by Magister Canon: the synod of Pope Leo at Reims, twenty years before this quarrel had a name. Decrees against simony, against lay hands on holy office — dated, copied, kept. The king demanded the ancient canon. Here is its paper trail."
+          "Reims, Judge. In 1049 Leo IX asked bishops to swear they had paid nothing for their offices. Henry was born the following year. That would have been remarkably early to devise a quarrel with him."
       },
       {
         id: "ep2-success-forged-henry-1",
@@ -289,14 +289,14 @@ export const episodeTwoContradictions: Contradiction[] = [
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "The court has weighed that, Majesty. The scholar's judgments are a partisan's; the synods he lists are matters of record, and the king's own chancery answered some of those decrees — which it could not have done had they not existed."
+          "A fair objection. We can check his date against the account of the council. Reims concerned simony. A king could give a staff without a penny changing hands, and the dispute over that act needs its own evidence."
       },
       {
         id: "ep2-success-forged-judge-2",
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "Accepted, and entered: the case the king calls a season's forgery was decades in the making. And the court enters what is true in the petition: no pope before this one had turned that case against a crowned king. The doctrine was old. Its use was new."
+          "Accepted. The Church was confronting the sale of holy office before Henry was born. That answers the king’s claim about the age of reform. We still have to hear Gregory’s case about kings."
       }
     ],
     partialSuccessLinesByEvidenceId: {
@@ -380,7 +380,7 @@ export const episodeTwoContradictions: Contradiction[] = [
           speakerId: "judge_historia",
           frameId: "stern",
           text:
-            "The king's letter is dated after everything it denounces. A document cannot testify to what came before it was written."
+            "The king’s letter tells us what he thought of Gregory. Where does it date the beginning of the reform he objects to?"
         },
         {
           id: "ep2-fail-forged-letter-henry-1",
@@ -417,10 +417,10 @@ export const episodeTwoContradictions: Contradiction[] = [
       ]
     },
     courtFinding: {
-      title: "The Case Was Older Than the Quarrel",
+      title: "Reform Before Henry",
       evidenceId: "ep2-ev-attestation",
       text:
-        "The sworn attestation dated the reform decrees decades before 1076. The case the petition called a season's forgery had a generation's paper trail — and had never before been turned on a crowned king."
+        "The Council of Reims investigated simony in 1049. That shows how far back the fight against buying office went. It leaves open the separate question of who could invest a bishop."
     },
     misconception: "gregory_case_ad_hoc",
     scoreDelta: { historicalClarity: 2, nuance: 2, sourceUse: 1 },
@@ -437,7 +437,7 @@ export const episodeTwoContradictions: Contradiction[] = [
         id: "ep2-success-kings-advocate-1",
         speakerId: "junior_advocate",
         text:
-          "It put itself in writing, Majesty. The codex, Judge — from the pope's own registry, set down the year before Worms. That it may be permitted to him to depose emperors. That he himself may be judged by no one. The king asked for one claim that binds a crown. Here are two."
+          "There are two entries, Majesty. Number twelve claims the power to depose emperors. Number twenty-seven claims the power to release subjects from their loyalty to wicked rulers. Which would you rather have your princes read?"
       },
       {
         id: "ep2-success-kings-henry-1",
@@ -450,14 +450,14 @@ export const episodeTwoContradictions: Contradiction[] = [
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "Accepted, and entered: the pope's claim against kings was no improvisation — it stood in his registry, numbered, before the king's letter was sealed."
+          "Accepted. The register records both claims before the breach at Worms. It establishes what Gregory claimed, Majesty. It says nothing of when he decided to act against you."
       },
       {
         id: "ep2-success-kings-judge-2",
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "And the court enters the half the petition buried in the telling: the claim was without precedent. No pontiff had deposed an emperor. The king did not imagine the novelty, Majesty. He mistook novelty for emptiness. Both go in the record."
+          "In February 1076 Gregory excommunicated Henry. He also declared him deposed and released his subjects from their oaths. Imagine the choice facing a man who had sworn loyalty to Henry on the Gospels."
       }
     ],
     partialSuccessLinesByEvidenceId: {
@@ -465,7 +465,7 @@ export const episodeTwoContradictions: Contradiction[] = [
         {
           id: "ep2-partial-kings-advocate-1",
           speakerId: "junior_advocate",
-          text: "The attestation again, Judge — the tradition is sworn and dated. The king cannot call decades of synods nothing."
+          text: "Canon’s deposition, Judge. A council had already called bishops to account for the price of their chairs."
         },
         {
           id: "ep2-partial-kings-henry-1",
@@ -478,7 +478,7 @@ export const episodeTwoContradictions: Contradiction[] = [
           speakerId: "judge_historia",
           frameId: "thoughtful",
           text:
-            "The king divides it correctly, for once. Accepted, in part: the tradition was real and the king knew it. But he asked for a claim that binds a crown, and the attestation lists none. What the pope claimed over kings, the record will want from the pope's own pen. Entered, in a smaller hand."
+            "Accepted in part. The attestation establishes a tradition of reform. The king asked where the pope claimed authority over a crown. For that, Advocate, try the register."
         }
       ]
     },
@@ -581,7 +581,7 @@ export const episodeTwoContradictions: Contradiction[] = [
       title: "The Claim Stood Written",
       evidenceId: "ep2-ev-codex",
       text:
-        "The registry codex held the pope's numbered claims over crowns, set down before the king's letter was sealed. Unprecedented in use; no improvisation in substance."
+        "The Dictatus Papae records claims concerning rulers in 1075. Gregory invoked papal authority against Henry in February 1076. The princes still had to decide how to respond."
     },
     misconception: "gregory_no_institutional_argument",
     scoreDelta: { historicalClarity: 2, nuance: 2, sourceUse: 2 },

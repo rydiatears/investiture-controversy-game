@@ -14,7 +14,7 @@ export const episodeFourSettlementScene: SettlementScene = {
     "ep4-src-papal-lines"
   ],
   lockedPrompt:
-    "Not yet, Advocate. Five documents stand between you and that table, and the last five drafts died of skipping them. Read; then build.",
+    "Five documents stand between you and that table, Advocate. Read them before you draft. The last negotiators left some very useful warnings in the margins.",
   refusalPreambleLines: [
     {
       id: "ep4-refusal-preamble-1",
@@ -57,17 +57,18 @@ export const episodeFourSettlementScene: SettlementScene = {
               id: "ep4-cl-1a-reaction-otto",
               speakerId: "chancellor_otto",
               text:
-                "The king loses a ceremony and keeps his teeth. My side can carry this — barely, and only if the rest of the draft remembers us."
+                "I can explain this to my emperor if you give him another way to grant the lands. What sign will you put in his hand?"
             },
             {
               id: "ep4-cl-1a-reaction-canon",
               speakerId: "magister_canon",
-              text: "Fifty years, and there is the sentence they were about. Rome can build on this stone."
+              text: "There it is. No man receiving the staff from his bishop need wonder whether the emperor gave him the care of souls."
             }
           ]
         },
         {
           id: "ep4-cl-1b",
+          misconception: "custom_equals_right",
           text: "The emperor retains investiture with ring and staff, according to the custom of his ancestors.",
           kind: "wrong",
           direction: "imperial",
@@ -75,13 +76,13 @@ export const episodeFourSettlementScene: SettlementScene = {
             {
               id: "ep4-cl-1b-reaction-otto",
               speakerId: "chancellor_otto",
-              text: "Every emperor since the first Otto has done it. The king would sign this before you finished reading it aloud."
+              text: "His father and grandfather did as much. The emperor would sign this before you finished reading it aloud."
             },
             {
               id: "ep4-cl-1b-reaction-canon",
               speakerId: "magister_canon",
               text:
-                "Then the war was for nothing and the reform was wrong. No pope can sign it and remain pope. Not this one; not any."
+                "Paschal signed away that very point in captivity. Are we to take a prisoner’s bargain for our model?"
             }
           ],
           refusalLines: [
@@ -95,18 +96,19 @@ export const episodeFourSettlementScene: SettlementScene = {
               id: "ep4-cl-1b-refusal-historia-1",
               speakerId: "judge_historia",
               text:
-                "The clause asks the reform to un-happen. The court has entered — you argued it — that the signs are sacred and the claim against lay hands was real and old. A settlement built on one side's memory loss is not a settlement."
+                "The emperor would keep the very signs the reformers wanted out of lay hands. What could Rome show its churches for all these years of resistance?"
             },
             {
               id: "ep4-cl-1b-refusal-historia-2",
               speakerId: "judge_historia",
               text:
-                "History's note: this clause was law once — extorted in the year 1111, while the pope sat imprisoned. Rome repudiated it the moment the coercion lifted, and the war it purchased resumed within the year."
+                "In April 1111 Henry won a similar concession from a captive pope. Bishops opposed it and Rome later annulled it. What will keep your clause alive?"
             }
           ]
         },
         {
           id: "ep4-cl-1c",
+          misconception: "reform_as_roman_absolutism",
           text:
             "The pope alone bestows ring and staff upon every bishop in Christendom, no other hand, royal or episcopal, touching them.",
           kind: "wrong",
@@ -116,13 +118,13 @@ export const episodeFourSettlementScene: SettlementScene = {
               id: "ep4-cl-1c-reaction-canon",
               speakerId: "magister_canon",
               text:
-                "Generous to Rome — too generous. The archbishops and their provinces have consecrated their own for a thousand years. Rome does not want every ring in its own hand. It wants no lay hands on any."
+                "Every bishop in Christendom must come to the pope for his ring? We ask the emperor to lay down the staff. The bishops of the province can still give it."
             },
             {
               id: "ep4-cl-1c-reaction-otto",
               speakerId: "chancellor_otto",
               text:
-                "So the pope becomes emperor of the Church entire. My king would rather keep fighting — and, mark this, so would half the bishops."
+                "How long will the see of Mainz stand empty while a man makes the journey to Rome and back?"
             }
           ],
           refusalLines: [
@@ -131,19 +133,19 @@ export const episodeFourSettlementScene: SettlementScene = {
               speakerId: "chancellor_otto",
               frameId: "stern",
               text:
-                "You have not freed the Church from the crown, Advocate. You have chained every church to a single throne — it merely stands in Rome."
+                "Imagine the bishops of an entire province ready to consecrate a shepherd. Why must they wait for the pope himself to give him the signs?"
             },
             {
               id: "ep4-cl-1c-refusal-historia-1",
               speakerId: "judge_historia",
               text:
-                "The clause tramples the very churches it claims to serve: a thousand years of provinces consecrating their own, traded for a monopoly nobody sought. The reform's claim was freedom from lay hands — not the abolition of every hand but one."
+                "The pope can defend the bishops’ freedom to consecrate without personally handing each new bishop his ring and staff."
             },
             {
               id: "ep4-cl-1c-refusal-historia-2",
               speakerId: "judge_historia",
               text:
-                "History's note: no party at Worms proposed this, because no party could survive proposing it. A draft more papal than the pope is not piety. It is invention."
+                "This is an imagined clause. At Worms Henry renounced lay investiture with ring and staff. The grants left other bishops free to give those signs."
             }
           ]
         }
@@ -156,24 +158,25 @@ export const episodeFourSettlementScene: SettlementScene = {
         {
           id: "ep4-cl-2a",
           text:
-            "Bishops and abbots are chosen by canonical election: the clergy of the church electing freely, according to the law of the Church.",
+            "Bishops and abbots are freely elected under Church law, without simony or violence. Consecration is free.",
           kind: "sound",
           reactionLines: [
             {
               id: "ep4-cl-2a-reaction-canon",
               speakerId: "magister_canon",
-              text: "The reform's second stone. Election belongs to the church that must live under the man."
+              text: "Let the electors choose a shepherd without fearing a threat or counting a purse of silver. I can take this to Rome."
             },
             {
               id: "ep4-cl-2a-reaction-otto",
               speakerId: "chancellor_otto",
               text:
-                "Freely. Hm. The king will want to know what happens when freely elects his enemy — this draft had better answer that somewhere before it ends."
+                "And if two men each claim to be elected? The king will want to know whose claim he may support."
             }
           ]
         },
         {
           id: "ep4-cl-2b",
+          misconception: "unstated_veto",
           text: "Bishops are chosen by canonical election, the king's assent having been sought beforehand.",
           kind: "partial",
           reactionLines: [
@@ -181,7 +184,7 @@ export const episodeFourSettlementScene: SettlementScene = {
               id: "ep4-cl-2b-reaction-canon",
               speakerId: "magister_canon",
               text:
-                "Assent sought is a courtesy; assent required is a chain. This clause does not say which it is — and unsaid things are where wars winter."
+                "May the electors proceed if the king says no? A courtesy and a veto are very different things, Advocate."
             },
             {
               id: "ep4-cl-2b-reaction-otto",
@@ -192,6 +195,7 @@ export const episodeFourSettlementScene: SettlementScene = {
         },
         {
           id: "ep4-cl-2c",
+          misconception: "election_abolished_by_its_defenders",
           text: "The pope appoints every bishop of the empire directly, no election being held.",
           kind: "wrong",
           direction: "papal",
@@ -199,13 +203,13 @@ export const episodeFourSettlementScene: SettlementScene = {
             {
               id: "ep4-cl-2c-reaction-canon",
               speakerId: "magister_canon",
-              text: "You would abolish the very elections the reform bled for. This is not the Church's claim. It is a parody of it."
+              text: "Our churches have asked us to protect their elections. This clause replaces them. How shall I explain that to the electors?"
             },
             {
               id: "ep4-cl-2c-reaction-otto",
               speakerId: "chancellor_otto",
               text:
-                "And every diocese becomes a Roman garrison. The princes would burn this draft in the square, and I would lend them the torch."
+                "If no election takes place, where is the emperor to hear the claims of two men who dispute the same see?"
             }
           ],
           refusalLines: [
@@ -214,19 +218,19 @@ export const episodeFourSettlementScene: SettlementScene = {
               speakerId: "magister_canon",
               frameId: "stern",
               text:
-                "Election is the thing itself, Advocate — the freedom this quarrel's confessors and exiles paid for. This clause abolishes it in Rome's name. I decline the honor."
+                "My brief asks for an election free of purchase and intimidation. Your clause gives us a different way of choosing a bishop."
             },
             {
               id: "ep4-cl-2c-refusal-historia-1",
               speakerId: "judge_historia",
               text:
-                "The clause tramples both parties at once: the churches lose the elections the reform fought to free, and the crown watches every diocese become a foreign appointment. The court has entered that both sides' claims were real. This clause finds that neither was."
+                "The court is testing a settlement in 1122. The churches expected canonical elections. The emperor sought a place at those elections in Germany. What becomes of either provision under this clause?"
             },
             {
               id: "ep4-cl-2c-refusal-historia-2",
               speakerId: "judge_historia",
               text:
-                "History's note: even at the reform's high-water mark, no pope claimed this. What no victor demands, no treaty should volunteer."
+                "At Worms Henry guaranteed canonical elections. Church law can provide for other procedures. Today the pope freely appoints bishops or confirms those lawfully elected."
             }
           ]
         }
@@ -246,17 +250,18 @@ export const episodeFourSettlementScene: SettlementScene = {
               id: "ep4-cl-3a-reaction-otto",
               speakerId: "chancellor_otto",
               text:
-                "The scepter, not the staff. Lands from the king's hand, the office from God's. The king keeps his servants and the pope keeps his shepherds. I can sell this."
+                "The scepter for the lands. The staff for the flock. Now I can tell the emperor precisely what service he may ask."
             },
             {
               id: "ep4-cl-3a-reaction-canon",
               speakerId: "magister_canon",
-              text: "The lands were never the sacrament. Rome has known it longer than it has said it — now the draft can say it for us."
+              text: "And now the bishop can receive the lands without seeming to receive his sacred office from the emperor."
             }
           ]
         },
         {
           id: "ep4-cl-3b",
+          misconception: "investiture_in_gloves",
           text: "The regalia are granted before any election, to candidates of the king's own choosing.",
           kind: "wrong",
           direction: "imperial",
@@ -264,12 +269,12 @@ export const episodeFourSettlementScene: SettlementScene = {
             {
               id: "ep4-cl-3b-reaction-otto",
               speakerId: "chancellor_otto",
-              text: "Efficient. And a lie with better manners — choosing the man by choosing whom to endow is investiture wearing gloves."
+              text: "So the king picks the man first and waits for the electors to catch up. Efficient. I doubt Canon will miss it."
             },
             {
               id: "ep4-cl-3b-reaction-canon",
               speakerId: "magister_canon",
-              text: "The reform can read, Chancellor. So can Rome. This clause is the war, continued by paperwork."
+              text: "Indeed. How free are the electors if the king has already given their church’s lands to his favorite?"
             }
           ],
           refusalLines: [
@@ -277,26 +282,27 @@ export const episodeFourSettlementScene: SettlementScene = {
               id: "ep4-cl-3b-refusal-canon",
               speakerId: "magister_canon",
               frameId: "stern",
-              text: "Investiture wearing gloves, as the Chancellor himself put it. The reform can read a clause through its costume."
+              text: "The draft lets the emperor choose a favorite before the electors even meet. What happens if they choose someone else?"
             },
             {
               id: "ep4-cl-3b-refusal-historia-1",
               speakerId: "judge_historia",
               text:
-                "The clause tramples free election by the purse: whoever chooses whom to endow chooses the man, and the ceremony downstairs becomes theater. The court has entered that the office stood in both worlds — this drafts one world buying the other."
+                "Imagine the electors choose a worthy man. A different man already holds the revenues that support the church and its poor. How much freedom have you left them?"
             },
             {
               id: "ep4-cl-3b-refusal-historia-2",
               speakerId: "judge_historia",
               text:
-                "History's note: control by endowment is how the quarrel began, not how it ends. A treaty that restates the grievance in better handwriting settles nothing."
+                "At Worms the grant of regalia followed the choice of a bishop. Think what would change if an emperor could make the grant first."
             }
           ]
         },
         {
           id: "ep4-cl-3c",
+          misconception: "purity_at_any_cost",
           text:
-            "The Church restores to the crown all regalia whatsoever — cities, lands, tolls, courts — and bishops shall live upon tithes and offerings alone.",
+            "The churches return all royal lands and rights to the crown, keeping their offerings and their own inherited property.",
           kind: "wrong",
           direction: "papal",
           reactionLines: [
@@ -304,13 +310,13 @@ export const episodeFourSettlementScene: SettlementScene = {
               id: "ep4-cl-3c-reaction-canon",
               speakerId: "magister_canon",
               text:
-                "It was tried, Advocate. I have read the account until I know it by heart: the most spiritual clause ever drafted, and it did not survive being read aloud."
+                "Paschal hoped that giving back the rights of the crown would free bishops to attend to their flocks. Have you seen the objections in the margin?"
             },
             {
               id: "ep4-cl-3c-reaction-otto",
               speakerId: "chancellor_otto",
               text:
-                "Because the empire runs on those lands and on the men who hold them. Strip the bishops and you do not purify the Church — you decapitate the kingdom and beggar the shepherds in one stroke."
+                "Take Anselm’s bridge. Tomorrow the toll belongs to the king. Whose men will collect it? Who will pay for repairs? Multiply that question by every crossing on the Rhine."
             }
           ],
           refusalLines: [
@@ -318,19 +324,19 @@ export const episodeFourSettlementScene: SettlementScene = {
               id: "ep4-cl-3c-refusal-otto",
               speakerId: "chancellor_otto",
               frameId: "stern",
-              text: "The most spiritual clause ever drafted, Advocate. It has been tried. I have read what happened next, and so have you."
+              text: "Paschal wanted bishops free to care for souls. Read his proposal of February 1111, then ask why it failed."
             },
             {
               id: "ep4-cl-3c-refusal-historia-1",
               speakerId: "judge_historia",
               text:
-                "The clause tramples nearly everyone: the bishops lose the lands that feed their churches, the crown loses the sworn service of the men who hold a third of the kingdom, and the poor lose both. Purity purchased at the price of the world it was meant to serve."
+                "A bishop returns a market, a court, perhaps a whole town. Who then bears the cost of governing it? The proposal met fierce resistance in 1111."
             },
             {
               id: "ep4-cl-3c-refusal-historia-2",
               speakerId: "judge_historia",
               text:
-                "History's note: proposed in February 1111, read aloud at a coronation, and dead before sunset — withdrawn amid the revolt of the very bishops it claimed to liberate. The court admires the sentiment. The court does not seal sentiments."
+                "In February 1111 Paschal proposed returning royal rights in exchange for an end to lay investiture. The plan collapsed amid opposition. By April Henry had extracted a very different bargain from his prisoner."
             }
           ]
         }
@@ -343,14 +349,14 @@ export const episodeFourSettlementScene: SettlementScene = {
         {
           id: "ep4-cl-4a",
           text:
-            "In the German kingdom, elections are held in the presence of the emperor, and the one elected receives the regalia by the scepter before his consecration. In the rest of the empire, within six months after.",
+            "In Germany the emperor attends elections. If electors disagree, he may support the better claim with the provincial bishops’ advice. He grants regalia before consecration. Elsewhere in the empire he grants them within six months afterward.",
           kind: "sound",
           reactionLines: [
             {
               id: "ep4-cl-4a-reaction-canon",
               speakerId: "magister_canon",
               text:
-                "Presence is not appointment, and a scepter is not a staff. It is more than Rome dreamed of conceding — and less than Rome feared. The distinction holds; I have checked it twice."
+                "The emperor may help the better claim under the bishops’ guidance. If he tries to name his own man, I shall have this clause read back to him."
             },
             {
               id: "ep4-cl-4a-reaction-otto",
@@ -362,6 +368,7 @@ export const episodeFourSettlementScene: SettlementScene = {
         },
         {
           id: "ep4-cl-4b",
+          misconception: "one_rule_fits_all",
           text:
             "In all parts of the empire alike, the one elected receives the regalia within six months after consecration, the emperor being present at no election.",
           kind: "partial",
@@ -370,17 +377,18 @@ export const episodeFourSettlementScene: SettlementScene = {
               id: "ep4-cl-4b-reaction-otto",
               speakerId: "chancellor_otto",
               text:
-                "The Burgundian rule, everywhere. Livable in Burgundy. But in Germany, the king learns who holds a third of his lands half a year after the man is sacred and settled. The crown will sign it, and then it will lean on it — and leaning breaks things."
+                "The rule for Burgundy, everywhere. In Germany, the king might have to wait half a year after consecration to settle the service owed to him. He will sign it, then press to change it."
             },
             {
               id: "ep4-cl-4b-reaction-canon",
               speakerId: "magister_canon",
-              text: "Cleaner for Rome, I confess. Clean is not the same as durable."
+              text: "That leaves the electors free. I still need an answer for Otto about the German lands."
             }
           ]
         },
         {
           id: "ep4-cl-4c",
+          misconception: "crown_without_stake",
           text: "The emperor has no part in elections or in the bestowal of regalia, in any part of the empire, in any form.",
           kind: "wrong",
           direction: "papal",
@@ -388,13 +396,13 @@ export const episodeFourSettlementScene: SettlementScene = {
             {
               id: "ep4-cl-4c-reaction-canon",
               speakerId: "magister_canon",
-              text: "And who defends the churches, when the crown owes them nothing? The reform never asked for a king with no reason to care."
+              text: "Where does this leave the towns that depend on rights granted by the emperor? Their people are part of the bishop’s flock too."
             },
             {
               id: "ep4-cl-4c-reaction-otto",
               speakerId: "chancellor_otto",
               text:
-                "The bishops hold a third of the German lands, Advocate. A king with no bond to the men who hold a third of his kingdom is not a king. It is a war that has not started yet."
+                "A church may hold a town with its courts and tolls. If the king can no longer grant those rights, how shall he claim the service due for them?"
             }
           ],
           refusalLines: [
@@ -403,19 +411,19 @@ export const episodeFourSettlementScene: SettlementScene = {
               speakerId: "chancellor_otto",
               frameId: "stern",
               text:
-                "A third of the German lands, Advocate, held by men the crown may no longer know, bind, or trust. You have not drafted the king out of the Church. You have drafted him out of his kingdom."
+                "You have left the crown responsible for a kingdom while cutting the ties that help it govern. Who will answer for those lands?"
             },
             {
               id: "ep4-cl-4c-refusal-historia-1",
               speakerId: "judge_historia",
               text:
-                "The clause tramples the crown's one interest this court has found legitimate at every step since the first case: that the man who holds imperial lands be bound to the empire. Remove every bond and you do not get a free Church — you get an ungovernable one, and a king with fifty years of reasons to take it back."
+                "The bishops hold rights that came from the crown. If the emperor can no longer grant them, the draft must explain who now holds those rights and who owes the service attached to them."
             },
             {
               id: "ep4-cl-4c-refusal-historia-2",
               speakerId: "judge_historia",
               text:
-                "History's note: the settlement this quarrel finally reached did not exclude the king. Ask why a Church that had fought fifty years for freedom chose, freely, to keep him in the room."
+                "The 1122 grants gave the emperor a role in German elections and the right to grant the regalia. Where did the agreement draw the limit on his part in choosing a bishop?"
             }
           ]
         }
@@ -446,7 +454,7 @@ export const episodeFourSettlementScenes: Scene[] = [
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "The court has read the draft, and finds it does what fifty years could not: it loses the war for both sides, and ends it for both. Before sealing, the court makes one amendment — of form, not substance. The record will not carry one treaty. It will carry two privileges, each freely granted: the emperor's, renouncing the ring and the staff; the pope's, granting elections in the royal presence and the regalia by the scepter. Two gifts, freely given. That way neither side spoke first — and each may tell its grandsons it conceded nothing that was truly its own."
+          "The court will seal the draft. Clerk, make two grants. In his, the emperor renounces investiture with ring and staff and guarantees free election and consecration. In his, the pope allows the emperor to attend German elections and grant the regalia by scepter. Each will go home with the other’s promise."
       },
       {
         id: "ep4-ending-concordat-strong-2",
@@ -458,14 +466,14 @@ export const episodeFourSettlementScenes: Scene[] = [
         id: "ep4-ending-concordat-strong-3",
         speakerId: "magister_canon",
         frameId: "quiet",
-        text: "And I before the pope. Chancellor — it appears we were counsel to the same client all along."
+        text: "And I before the pope. Otto, do you remember the widow at Anselm’s altar?"
       },
       {
         id: "ep4-ending-concordat-strong-4",
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "You were. Everyone in this court always is. The record now reads, in the order of its own findings: that the office stood in both worlds; that crown and altar each claimed it with real authority; that neither could take it whole — a true absolution, a real politics, and no ending; and that peace came when the office was divided along the seam where it had always been joined. Spiritual signs from spiritual hands. Lands and duties from the crown. The one man, standing in both worlds, exactly as the first case found him."
+          "I remember her. Anselm offered Mass for her husband. His officers collected the toll when she crossed the bridge. Nothing in the emperor’s gift of that toll could make Anselm a bishop. Your draft lets the crown grant its rights and call him to account for them. It leaves the Church free to choose and consecrate her shepherd."
       },
       {
         id: "ep4-ending-concordat-strong-5",
@@ -478,7 +486,7 @@ export const episodeFourSettlementScenes: Scene[] = [
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "The court has no further cases, Advocate. Go and be one of the grandsons this settlement was written for. And when someone tells you an old quarrel had a simple villain — you know the procedure. Ask for the record."
+          "One last question to take home, Advocate. If the emperor wrongs that widow tomorrow, who must have the courage to tell him? The court is adjourned."
       }
     ],
     nextSceneId: "ep4-reflection"
@@ -497,14 +505,14 @@ export const episodeFourSettlementScenes: Scene[] = [
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "The court has read the draft, and finds it does what fifty years could not: it loses the war for both sides, and ends it for both. Before sealing, the court makes one amendment — of form, not substance. The record will not carry one treaty. It will carry two privileges, each freely granted: the emperor's, renouncing the ring and the staff; the pope's, granting elections in the royal presence and the regalia by the scepter. Two gifts, freely given. That way neither side spoke first — and each may tell its grandsons it conceded nothing that was truly its own."
+          "The court will seal the draft. One clause departs from the settlement the negotiators reached at Worms. Your version will stand beside theirs. A clerk may find that the distance between the two comes down to a single word."
       },
       {
         id: "ep4-ending-concordat-strong-partial-insert",
         speakerId: "judge_historia",
         frameId: "thoughtful",
         text:
-          "The court notes one clause entered in a smaller hand. History will lean on that seam — it always finds the smaller hand. The settlement holds regardless. The record simply knows where to watch."
+          "The clerk has marked the difference. When the next see falls vacant, ask who gains a choice under your wording and who must wait."
       },
       {
         id: "ep4-ending-concordat-strong-partial-2",
@@ -516,14 +524,14 @@ export const episodeFourSettlementScenes: Scene[] = [
         id: "ep4-ending-concordat-strong-partial-3",
         speakerId: "magister_canon",
         frameId: "quiet",
-        text: "And I before the pope. Chancellor — it appears we were counsel to the same client all along."
+        text: "And I before the pope. Otto, do you remember the widow at Anselm’s altar?"
       },
       {
         id: "ep4-ending-concordat-strong-partial-4",
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "You were. Everyone in this court always is. The record now reads, in the order of its own findings: that the office stood in both worlds; that crown and altar each claimed it with real authority; that neither could take it whole — a true absolution, a real politics, and no ending; and that peace came when the office was divided along the seam where it had always been joined. Spiritual signs from spiritual hands. Lands and duties from the crown. The one man, standing in both worlds, exactly as the first case found him."
+          "I remember her. Anselm offered Mass for her husband. His officers collected the toll when she crossed the bridge. Nothing in the emperor’s gift of that toll could make Anselm a bishop. Your draft lets the crown grant its rights and call him to account for them. It leaves the Church free to choose and consecrate her shepherd."
       },
       {
         id: "ep4-ending-concordat-strong-partial-5",
@@ -536,7 +544,7 @@ export const episodeFourSettlementScenes: Scene[] = [
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "The court has no further cases, Advocate. Go and be one of the grandsons this settlement was written for. And when someone tells you an old quarrel had a simple villain — you know the procedure. Ask for the record."
+          "One last question to take home, Advocate. If the emperor wrongs that widow tomorrow, who must have the courage to tell him? The court is adjourned."
       }
     ],
     nextSceneId: "ep4-reflection"
@@ -555,7 +563,7 @@ export const episodeFourSettlementScenes: Scene[] = [
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "The court has read the second draft, and it seals. The settlement is sound: the signs from spiritual hands, the lands from the crown, the elections free and witnessed, the kingdom's need answered. The record will also carry — in a hand only the court will read — that the road here ran through a draft the court refused, and that the treaty arrived the way most treaties do: late, revised, and better for the bruises."
+          "The court seals the draft. You have found terms both parties can live with, but the clerk will preserve the wording you chose. When the next election is disputed, an archbishop and an emperor may read the same sentence very differently."
       },
       {
         id: "ep4-ending-concordat-weak-2",
@@ -568,14 +576,14 @@ export const episodeFourSettlementScenes: Scene[] = [
         speakerId: "magister_canon",
         frameId: "dry",
         text:
-          "The pope will sign it, denounce it once for form, and keep it for four hundred years. Which, Advocate, is what winning looks like from inside history — you should know that by now."
+          "I shall take it to the Holy Father. I know which passages he will read twice."
       },
       {
         id: "ep4-ending-concordat-weak-4",
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "The record reads as it would have read: both worlds, both claims, no simple victory — and a peace along the true seam. Entered, sealed, finished. The court has no further cases, Advocate. When someone tells you an old quarrel had a simple villain, you know the procedure. Ask for the record."
+          "Remember Anselm. The emperor could give him rights over a bridge. Only the Church could consecrate him a bishop. Look back at your clauses when you read the two historical grants. Where might the next dispute begin? The court is adjourned."
       }
     ],
     nextSceneId: "ep4-reflection"
@@ -594,27 +602,27 @@ export const episodeFourSettlementScenes: Scene[] = [
         speakerId: "judge_historia",
         frameId: "stern",
         text:
-          "The court warned once, and the court keeps its word: the draft seals as written. Three clauses hold the true seam. One does not — and the record will name it plainly, because someone's grandson will need to know where the peace was thin."
+          "The court seals your second draft as promised. Three clauses can stand. The clerk has marked the fourth. Let us imagine its first test."
       },
       {
         id: "ep4-ending-partial-2",
         speakerId: "chancellor_otto",
         frameId: "stern",
         text:
-          "Half my side will call it victory and half will call it surrender, which is how I know it is neither. It is a truce wearing a treaty's seal."
+          "A bishop has died. His flock needs a shepherd. I have an imperial courier at my door asking what happens next."
       },
       {
         id: "ep4-ending-partial-3",
         speakerId: "magister_canon",
         frameId: "stern",
-        text: "It will hold while the men who signed it live, Advocate. Treaties with a trampled clause always do. It is the sons who reread them."
+        text: "And I have the same question from the clergy of the cathedral. Shall we send them the same answer, Otto?"
       },
       {
         id: "ep4-ending-partial-4",
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "The record's last entry: a settlement, signed and genuine, with one clause that answers neither the findings of this court nor the interests of the parties. History will test that clause within a generation — history always audits the seam. What the auditors find is beyond this record, which closes here: nearly finished, which the court enters without contempt. Nearly was more than fifty years managed before you."
+          "There is the danger. One disputed clause may leave those men waiting for different answers. Compare it with the grants of 1122. What would you change before the courier rides?"
       }
     ],
     nextSceneId: "ep4-reflection"
@@ -633,28 +641,28 @@ export const episodeFourSettlementScenes: Scene[] = [
         speakerId: "judge_historia",
         frameId: "stern",
         text:
-          "The court warned once. The draft seals as written: a settlement in which the crown's claims stand whole and the reform's stand cancelled. The court does not doubt it will be signed. Documents like this are always signed. The question the record must answer is what happens after the ink."
+          "The court seals the second draft. Several clauses strengthen the emperor’s hand. Now imagine a see falls vacant and the emperor has a favorite."
       },
       {
         id: "ep4-ending-imperial-2",
         speakerId: "magister_canon",
         frameId: "stern",
         text:
-          "Rome will repudiate it — this pope or the next, the moment it can be done without a spear at the throat. Not from pride, Advocate. Because the court itself entered, two cases ago, that the reform's claims were real, and old, and written. A church ordered to forget its own case does not forget. It waits."
+          "Will the electors dare choose someone else? And if his favorite receives the staff, will he dare tell his benefactor when the king has sinned?"
       },
       {
         id: "ep4-ending-imperial-3",
         speakerId: "chancellor_otto",
         frameId: "quiet",
         text:
-          "And my side will spend a generation defending a total victory, which is the most expensive thing a crown can own. I asked you for a draft I could call no surrender. You have handed me one the other side can call nothing else."
+          "I can tell my emperor what he has gained. I cannot tell him who will trust the next election."
       },
       {
         id: "ep4-ending-imperial-4",
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "The record's last entry: the war resumed, wearing the treaty's name. What was extorted in 1111 lasted a year; the court sees no reason this should last longer. The controversy outlives the settlement, and the record cannot close — it can only stop. The court adjourns unfinished, which it enters with regret and without surprise. Fifty years of drafts in that chest, Advocate. Yours joins them."
+          "We have seen how quickly the grant Henry obtained from a captive pope in 1111 fell apart. In this imagined ending the churches contest the emperor’s choice and the quarrel begins again. Which of your clauses gave him that opening?"
       }
     ],
     nextSceneId: "ep4-reflection"
@@ -663,7 +671,7 @@ export const episodeFourSettlementScenes: Scene[] = [
     id: "ep4-ending-papal",
     episodeId: "episode-4",
     type: "dialogue",
-    title: "Papal Overreach",
+    title: "Beyond the Papal Petition",
     backgroundId: "courtMemory",
     focusSpeakerOnly: true,
     characterPlacements: endingCharacterPlacements,
@@ -673,28 +681,28 @@ export const episodeFourSettlementScenes: Scene[] = [
         speakerId: "judge_historia",
         frameId: "stern",
         text:
-          "The court warned once. The draft seals as written: a settlement in which the reform's claims stand whole and the crown is drafted out of its own kingdom. The court does not doubt Rome could be persuaded to sign it. The question the record must answer is who else must live under it — and whether they will."
+          "The court seals the second draft. Clerk, put Canon’s memorandum beside it. How much of what you have written did the pope actually ask for?"
       },
       {
         id: "ep4-ending-papal-2",
         speakerId: "chancellor_otto",
         frameId: "stern",
         text:
-          "The bishops hold a third of the German lands, and this draft cuts every bond between those lands and the crown that must defend them. The princes will not wait for the king's answer — they will give their own, and it will be armed. Not from impiety, Advocate. Because a kingdom cannot run on lands that owe it nothing."
+          "I promised the emperor an account of his part in the settlement. I can already hear his first question. What becomes of the rights we granted the churches?"
       },
       {
         id: "ep4-ending-papal-3",
         speakerId: "magister_canon",
         frameId: "quiet",
         text:
-          "And the Church will discover what the most spiritual clause ever drafted discovered in 1111: that shepherds beggared in the name of purity feed no one, and that the reform's own bishops will be the first to revolt. I asked you for a draft I could call no surrender. This one I cannot even call mercy."
+          "And I promised the churches a way to choose their shepherds freely. You have gone beyond the terms I brought you, Advocate. Some of the first objections may come from bishops."
       },
       {
         id: "ep4-ending-papal-4",
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "The record's last entry: the settlement served an idea of the Church that the Church itself, when it was offered, refused — and the war resumed with the crown's grievance now entered as legitimate. The controversy outlives the settlement; the record stops without closing. The court adjourns unfinished. The chest of dead drafts is in the chamber, Advocate. It has room."
+          "In this imagined ending the envoys reopen negotiations. Compare your clauses with the promises Calixtus actually secured. Which of your additions was necessary to keep the Church free?"
       }
     ],
     nextSceneId: "ep4-reflection"
@@ -713,28 +721,28 @@ export const episodeFourSettlementScenes: Scene[] = [
         speakerId: "judge_historia",
         frameId: "stern",
         text:
-          "The court warned once. The draft seals as written — and the court has read it three times, because it could not at first believe its order. One clause hands victory to the crown; another hands it to Rome. Each side will read the whole and find its defeat in it. A treaty both parties lose is not a compromise, Advocate. A compromise divides the office along its true seam. This divides it along whatever line the pen happened to be on."
+          "The court seals the second draft. One clause pulls toward the emperor, another toward Rome. Let us test them together. A bishop has died this morning. Who chooses his successor and who grants the lands?"
       },
       {
         id: "ep4-ending-chaos-2",
         speakerId: "chancellor_otto",
         frameId: "stern",
         text:
-          "I cannot tell the king what he has kept. Canon cannot tell the pope what Rome has won. A settlement no counsel can explain is a settlement no envoy can defend."
+          "If the emperor acts on the clause he likes best, can the electors still choose freely?"
       },
       {
         id: "ep4-ending-chaos-3",
         speakerId: "magister_canon",
         frameId: "stern",
         text:
-          "It will be signed — desperate men sign — and then each side will enforce the clauses it likes and ignore the ones it does not, which has a name, Advocate. The name is the last fifty years."
+          "If the electors proceed, will their new bishop receive the rights his church depends on? We owe them a clear answer."
       },
       {
         id: "ep4-ending-chaos-4",
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "The record's last entry: the quarrel continued under a document that described it without ending it. The controversy outlives the settlement; the record stops without closing; the court adjourns unfinished. Study the chest of drafts, Advocate — every one of them is also a set of clauses that did not answer each other. Yours will file beside them, and teach the next drafter what it taught you."
+          "In this imagined ending each envoy goes home with a different answer. The quarrel continues. Compare your draft with the grants at Worms. Follow one bishop from election to consecration and see where your clauses get in each other’s way."
       }
     ],
     nextSceneId: "ep4-reflection"

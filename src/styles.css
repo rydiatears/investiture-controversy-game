@@ -490,6 +490,50 @@ li {
   width: min(55vw, 262px);
 }
 
+/* Both speakers stand behind the archive desk. Keep the portrait row
+   registered to the top 646 pixels of the 1672px-wide painting, so the
+   dialogue can grow without moving the speaker relative to the books. */
+.dialogue-scene[data-scene="ep2-canon-interview"] {
+  --archive-width: max(100%, clamp(940px, 105vw, 1200px));
+  grid-template: auto auto / minmax(0, 1fr);
+  align-content: start;
+  min-height: 0;
+  background-color: #18110e;
+  background-size: var(--archive-width) auto;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+
+.dialogue-scene[data-scene="ep2-canon-interview"]::before {
+  inset: 0 auto auto 50%;
+  transform: translateX(-50%);
+  width: var(--archive-width);
+  aspect-ratio: 1672 / 941;
+  background: linear-gradient(rgba(12, 15, 20, 0.06), rgba(12, 15, 20, 0.28) 65%, #18110e);
+}
+
+.dialogue-scene[data-scene="ep2-canon-interview"] .character-layer {
+  display: block;
+  justify-self: center;
+  width: var(--archive-width);
+  aspect-ratio: 1672 / 646;
+  min-height: 0;
+  padding: 0;
+  /* Back edge of the desk, open register and bundle of papers. */
+  clip-path: polygon(0 0, 100% 0, 100% 83%, 61% 81.5%,
+    60.6% 80.5%, 58.8% 78.7%, 57.5% 78.2%, 56.9% 78.7%,
+    56.4% 77.7%, 55.4% 77.5%, 54.1% 77.8%, 53% 79%, 52.5% 80.7%,
+    44.5% 79.7%, 44.3% 75.9%, 41% 75.3%, 39.5% 74.9%,
+    36% 77.8%, 35% 78.8%, 34.8% 82.5%, 0 83%);
+}
+
+.dialogue-scene[data-scene="ep2-canon-interview"] .character-sprite {
+  position: absolute;
+  width: 30%;
+  left: 35%;
+  top: 9%;
+}
+
 .character-sprite.placeholder {
   display: grid;
   place-items: center;

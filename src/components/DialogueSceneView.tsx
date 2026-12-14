@@ -27,7 +27,7 @@ export default function DialogueSceneView({ scene, state, dispatch }: Props) {
   const activePlacement = scene.characterPlacements.find((placement) => placement.characterId === line.speakerId);
 
   return (
-    <section className="scene-frame dialogue-scene" style={{ backgroundImage: `url(${background.path})` }}>
+    <section className="scene-frame dialogue-scene" data-scene={scene.id} style={{ backgroundImage: `url(${background.path})` }}>
       <div className="character-layer" aria-hidden="true">
         {scene.focusSpeakerOnly ? (
           <CharacterSprite

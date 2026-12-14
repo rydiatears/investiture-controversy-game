@@ -160,12 +160,15 @@ export default function InvestigationSceneView({ scene, state, dispatch }: Props
                 .filter((hotspot) => hotspot.characterId)
                 .map((hotspot) => {
                   const rect = toFrameRect(hotspot.rect, coverFit);
+                  // The archive uses the interview's desk mask and portrait placement.
+                  // Its hotspot only covers the visible part of Canon.
+                  const atDesk = hotspot.id === "ep2-hotspot-canon";
                   return (
                     <div
                       key={`npc-${hotspot.id}`}
-                      className="investigation-npc"
+                      className={atDesk ? "investigation-npc archive-desk" : "investigation-npc"}
                       aria-hidden="true"
-                      style={{
+                      style={atDesk ? undefined : {
                         left: `${rect.xPct}%`,
                         top: `${rect.yPct}%`,
                         width: `${rect.widthPct}%`,

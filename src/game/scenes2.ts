@@ -206,11 +206,7 @@ export const episodeTwoScenes: Scene[] = [
       {
         id: "ep2-hotspot-canon",
         label: "Magister Canon",
-        // NPC rects must be pixel-square in the painting (heightPct =
-        // widthPct * 1672/941) so the sprite keeps its proportions, and
-        // bottom-anchored (yPct = 100 - heightPct) so the waist-up bust's
-        // cut edge hides below the frame.
-        rect: { xPct: 31.02, yPct: 58.61, widthPct: 23.3, heightPct: 41.39 },
+        rect: { xPct: 40, yPct: 14, widthPct: 20, heightPct: 39 },
         characterId: "magister_canon",
         dialogueSceneId: "ep2-canon-interview",
         description: "The court's papal-law scholar, at work among his shelves.",
@@ -244,7 +240,7 @@ export const episodeTwoScenes: Scene[] = [
       {
         id: "ep2-hotspot-pamphlet",
         label: "A pamphlet against simony",
-        rect: { xPct: 37.92, yPct: 47, widthPct: 11.22, heightPct: 12 },
+        rect: { xPct: 41, yPct: 57, widthPct: 9.5, heightPct: 10 },
         description:
           "A tract against the buying of holy office. Its author asks what price a man would put on a gift of God. The ink was dry before Gregory became pope.",
         collectFeedback: ""

@@ -519,6 +519,17 @@ li {
   aspect-ratio: 1672 / 646;
   min-height: 0;
   padding: 0;
+}
+
+.investigation-npc.archive-desk {
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1672 / 646;
+}
+
+.investigation-npc.archive-desk,
+.dialogue-scene[data-scene="ep2-canon-interview"] .character-layer {
   /* Back edge of the desk, open register and bundle of papers. */
   clip-path: polygon(0 0, 100% 0, 100% 83%, 61% 81.5%,
     60.6% 80.5%, 58.8% 78.7%, 57.5% 78.2%, 56.9% 78.7%,
@@ -532,6 +543,15 @@ li {
   width: 30%;
   left: 35%;
   top: 9%;
+}
+
+.investigation-npc.archive-desk .character-sprite,
+.dialogue-scene[data-scene="ep2-canon-interview"] .character-sprite[data-character="magister_canon"] {
+  position: absolute;
+  width: 25.5%;
+  height: auto;
+  left: 37.25%;
+  top: 19%;
 }
 
 .character-sprite.placeholder {
@@ -772,8 +792,8 @@ li {
   pointer-events: auto;
 }
 
-/* This single portrait fills its frame, including the hands and hem. */
-.hotspot.character-hotspot[data-character="agnes"] {
+/* These targets already fit the visible portraits. */
+.hotspot.character-hotspot:is([data-character="agnes"], [data-character="magister_canon"]) {
   pointer-events: auto;
 }
 

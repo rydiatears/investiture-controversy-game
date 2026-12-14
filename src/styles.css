@@ -654,6 +654,7 @@ li {
 
 .investigation-picture {
   position: relative;
+  container-type: inline-size;
   min-width: 0;
 }
 
@@ -752,22 +753,14 @@ li {
 
 .hotspot span {
   position: absolute;
-  right: 0.35rem;
-  bottom: 0.35rem;
-  left: 0.35rem;
-  display: grid;
+  display: none;
+  width: min(18rem, 100cqw - 16px);
   gap: 0.2rem;
-  max-width: calc(100% - 0.7rem);
   overflow-wrap: anywhere;
   padding: 0.48rem 0.55rem;
   border-radius: 6px;
   background: rgba(20, 26, 34, 0.86);
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
-  opacity: 0;
-  transform: translateY(6px);
-  transition:
-    opacity 140ms ease,
-    transform 140ms ease;
   pointer-events: none;
 }
 
@@ -796,8 +789,7 @@ li {
 
 .hotspot:hover span,
 .hotspot:focus-visible span {
-  opacity: 1;
-  transform: translateY(0);
+  display: grid;
 }
 
 .hotspot.collected:hover,

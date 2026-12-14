@@ -360,6 +360,7 @@ export type Episode = {
 };
 
 export type GameState = {
+  worms: import("./worms").WormsCase;
   anselm: import("./anselm").AnselmCase;
   saveVersion: number;
   appMode: AppMode;

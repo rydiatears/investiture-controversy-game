@@ -338,7 +338,7 @@ export const episodeTwoContradictions: Contradiction[] = [
           speakerId: "judge_historia",
           frameId: "stern",
           text:
-            "The roll answered the last claim, and the court has entered it. The king now speaks of when the pope's case was made. You are re-arguing a finding."
+            "The roll tells us what the bishops feared at Worms. The king has challenged you to find an earlier inquiry. How far back can you go?"
         },
         {
           id: "ep2-fail-forged-roll-otto-1",
@@ -365,7 +365,7 @@ export const episodeTwoContradictions: Contradiction[] = [
           id: "ep2-fail-forged-oath-henry-1",
           speakerId: "henry_iv",
           frameId: "confident",
-          text: "You see, Judge? Even his own advocate cannot find this ancient doctrine."
+          text: "You see, Judge? Even the court’s own advocate cannot find this ancient doctrine."
         },
         {
           id: "ep2-fail-forged-oath-judge-2",
@@ -386,7 +386,7 @@ export const episodeTwoContradictions: Contradiction[] = [
           id: "ep2-fail-forged-letter-henry-1",
           speakerId: "henry_iv",
           frameId: "confident",
-          text: "You see, Judge? Even his own advocate cannot find this ancient doctrine."
+          text: "You see, Judge? Even the court’s own advocate cannot find this ancient doctrine."
         },
         {
           id: "ep2-fail-forged-letter-judge-2",
@@ -400,7 +400,7 @@ export const episodeTwoContradictions: Contradiction[] = [
           id: "ep2-fail-forged-proclamation-judge-1",
           speakerId: "judge_historia",
           frameId: "stern",
-          text: "Still the proclamation? The assembly's opinion of itself has not improved with repetition."
+          text: "The proclamation? I know what the assembly thought of me. Where is your earlier council?"
         },
         {
           id: "ep2-fail-forged-proclamation-henry-1",
@@ -498,7 +498,7 @@ export const episodeTwoContradictions: Contradiction[] = [
           speakerId: "judge_historia",
           frameId: "stern",
           text:
-            "Sharply now, Advocate: the roll is entered and twice argued, and the king is not speaking of his bishops. Read the claim. Then choose."
+            "The roll gives us the bishops’ words. This time the king has asked for Gregory’s. Where did the pope record his claims?"
         },
         {
           id: "ep2-fail-kings-roll-henry-1",
@@ -561,13 +561,13 @@ export const episodeTwoContradictions: Contradiction[] = [
           speakerId: "judge_historia",
           frameId: "stern",
           text:
-            "No. The court has told you what this document is worth, and the record is one careless afternoon from carrying an empty assembly's self-praise as proof. Read, Advocate."
+            "The assembly has given itself a glowing account. Did Gregory write a single word of it?"
         },
         {
           id: "ep2-fail-kings-proclamation-otto-1",
           speakerId: "chancellor_otto",
           frameId: "stern",
-          text: "The Chancellery's patience, Advocate, expired one proclamation ago."
+          text: "If we could settle this by praising ourselves, Advocate, I would have had us home by dinner."
         },
         {
           id: "ep2-fail-kings-proclamation-judge-2",

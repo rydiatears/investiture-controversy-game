@@ -227,6 +227,118 @@ try {
     assert.equal(state.presentedEvidenceIdsByContradictionByEpisode["episode-2"][contradiction.id], evidenceId);
   }
 
+  // Reconstruct Worms, reopen a finding twice and challenge the clerk's reading of Henry.
+  {
+    const { wormsStage, henryQuestions, partialJudgment } = await server.ssrLoadModule("/src/game/worms.ts");
+    const episodeId = "episode-2";
+    const scene = testimony(episodeId);
+    let state = createInitialState();
+    const act = (type, fields = {}) => { state = reduce(state, { type, ...fields }); };
+    const reload = () => {
+      state = migrateGameState(JSON.parse(JSON.stringify(state)));
+      act("CONTINUE_GAME");
+    };
+    const ask = question => {
+      act("PRESS_STATEMENT", { question });
+      assert.equal(state.testimonyPhase, "press", question);
+      act("ADVANCE_TESTIMONY_EXCHANGE");
+      assert.equal(state.testimonyPhase, "challenge");
+    };
+    const present = evidenceId => {
+      act("SELECT_EVIDENCE", { evidenceId });
+      act("PRESENT_EVIDENCE");
+      assert.equal(state.testimonyPhase, "ruling");
+      const lines = stateModule.testimonyLinesForState(scene, state);
+      for (let i = 1; i < lines.length; i++) act("ADVANCE_TESTIMONY_EXCHANGE");
+    };
+    const canAskScribe = () => henryQuestions(state.worms, "ep2-statement-neutral-judges").some(q => q.id === "greetings");
+    act("START_EPISODE", { episodeId });
+    assert.equal(canAskScribe(), false);
+    for (const room of getEpisodeScenes(episodeId).filter(s => s.type === "investigation")) {
+      act("GO_TO_SCENE", { sceneId: room.id });
+      if (room.hotspots.some(h => h.id === "ep2-hotspot-scribes-bench")) {
+        act("COLLECT_HOTSPOT", { hotspotId: "ep2-hotspot-scribes-bench" });
+      }
+      for (const spot of room.hotspots.filter(h => h.evidenceId || h.dialogueSceneId)) {
+        act("COLLECT_HOTSPOT", { hotspotId: spot.id });
+        if (spot.dialogueSceneId) for (const line of getScene(spot.dialogueSceneId).lines) act("ADVANCE_DIALOGUE");
+      }
+    }
+    assert.equal(canAskScribe(), true);
+    assert.equal(wormsStage(state), "chronology");
+    for (const event of ["reims", "worms", "register", "sentence"]) act("PLACE_EVENT", { event });
+    act("CHECK_ORDER");
+    act("CONTINUE_TO_COURT");
+    reload();
+    assert.equal(wormsStage(state), "chronology");
+    assert.equal(state.worms.misplaced, 1);
+    act("REVISE_ORDER", { index: 1 });
+    for (const event of ["register", "worms", "sentence"]) act("PLACE_EVENT", { event });
+    act("CHECK_ORDER");
+    act("OPEN_COURT_EVIDENCE");
+    for (const doc of sourceDocuments.filter(doc => doc.episodeId === episodeId)) {
+      act("MARK_SOURCE_READ", { sourceDocumentId: doc.id });
+    }
+    act("CONTINUE_TO_COURT");
+    act("PRESS_STATEMENT", { question: "signers" });
+    assert.equal(state.testimonyPhase, "statement");
+    ask("greetings");
+    const initial = state.authorityScoreByEpisode[episodeId];
+    for (let attempt = 0; attempt < 2; attempt++) {
+      present("ep2-ev-oath");
+      assert.match(partialJudgment(state), /One finding is partial/);
+      reload();
+      act("REOPEN_FINDING");
+      assert.deepEqual(state.authorityScoreByEpisode[episodeId], initial);
+      assert.deepEqual(state.presentedEvidenceIdsByContradictionByEpisode[episodeId], {});
+    }
+    ask("interest");
+    ask("signers");
+    present("ep2-ev-roll");
+    act("NEXT_TESTIMONY_STATEMENT");
+    ask("clock");
+    present("ep2-ev-letter");
+    assert.equal(state.testimonyRuling, "failure");
+    assert.ok(state.worms.lost.historicalClarity > 0);
+    act("TRY_TESTIMONY_AGAIN");
+    ask("witness");
+    ask("price");
+    ask("sale");
+    reload();
+    present("ep2-ev-attestation");
+    act("NEXT_TESTIMONY_STATEMENT");
+    ask("crown");
+    ask("keys");
+    present("ep2-ev-codex");
+    assert.equal(partialJudgment(state), undefined);
+    assert.deepEqual(state.authorityScoreByEpisode[episodeId],
+      { historicalClarity: 6, nuance: 5, sourceUse: 10, settlementQuality: 0 });
+    act("COMPLETE_TESTIMONY");
+    act("ADVANCE_DIALOGUE");
+    act("CITE_HENRY", { passage: "letter-1" });
+    assert.equal(wormsStage(state), "letter");
+    act("CITE_HENRY", { passage: "letter-2" });
+    act("DEFEND_READING", { argument: "verdict" });
+    act("RESUME_RULING");
+    assert.equal(wormsStage(state), "defend");
+    act("DEFEND_READING", { argument: "limit" });
+    reload();
+    assert.equal(wormsStage(state), "answered");
+    act("RESUME_RULING");
+    for (const line of getScene(state.currentSceneId).lines) act("ADVANCE_DIALOGUE");
+    assert.equal(wormsStage(state), "judgment");
+    act("ENTER_JUDGMENT");
+    reload();
+    assert.equal(wormsStage(state), "entered");
+    act("ADVANCE_DIALOGUE");
+    assert.equal(state.currentSceneId, "ep2-reflection");
+    act("REPLAY_EPISODE", { episodeId });
+    assert.deepEqual(state.worms, createInitialState().worms);
+    const legacy = { ...state, saveVersion: SAVE_VERSION - 1 };
+    delete legacy.worms;
+    assert.deepEqual(migrateGameState(legacy).worms, createInitialState().worms);
+  }
+
   const settlementScene = getEpisodeScenes("episode-4").find((scene) => scene.type === "settlement");
   const endingFor = (clauses, refused) => {
     const wrong = clauses.filter((clause) => clause.kind === "wrong");

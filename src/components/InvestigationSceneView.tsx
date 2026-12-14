@@ -77,6 +77,37 @@ export default function InvestigationSceneView({ scene, state, dispatch }: Props
     };
   }, [background.path]);
 
+  // Measure the wrapped text when a tooltip opens. The visible part of a
+  // phone's panning canvas can be much narrower than the painting itself.
+  useLayoutEffect(() => {
+    const pan = panRef.current;
+    if (!pan || !coverFit) return;
+    const placeTips = () => {
+      const view = pan.getBoundingClientRect();
+      const gap = 8;
+      const bottom = view.top + pan.clientHeight - gap;
+      pan.querySelectorAll<HTMLElement>(".hotspot:is(:hover, :focus-visible) > span").forEach(tip => {
+        const button = tip.parentElement!;
+        const target = button.getBoundingClientRect();
+        const { width, height } = tip.getBoundingClientRect();
+        const center = target.left + (target.width - width) / 2;
+        const left = Math.max(view.left + gap, Math.min(center, view.right - width - gap));
+        const above = target.top - gap - height;
+        const top = above >= view.top + gap ? above : Math.min(target.bottom + gap, bottom - height);
+        tip.style.left = `${left - target.left - button.clientLeft}px`;
+        tip.style.top = `${top - target.top - button.clientTop}px`;
+      });
+    };
+    const observer = new ResizeObserver(placeTips);
+    observer.observe(pan);
+    pan.querySelectorAll(".hotspot > span").forEach(tip => observer.observe(tip));
+    pan.addEventListener("scroll", placeTips);
+    return () => {
+      observer.disconnect();
+      pan.removeEventListener("scroll", placeTips);
+    };
+  }, [coverFit, scene.id]);
+
   // Below 1180px the note follows the painting and exits. If it lands below
   // the screen after a tap, bring it into view. (Above that it is hidden here
   // and shown in the deck, so its bottom edge measures zero.)

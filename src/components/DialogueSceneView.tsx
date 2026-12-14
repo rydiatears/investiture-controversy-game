@@ -2,6 +2,7 @@ import CharacterSprite from "./CharacterSprite";
 import { getBackgroundAsset } from "../game/assets";
 import { getCharacter } from "../game/characters";
 import { getScene } from "../game/scenes";
+import { partialJudgment } from "../game/worms";
 import type { GameAction } from "../game/state";
 import type { DialogueScene, GameState } from "../game/types";
 
@@ -15,11 +16,14 @@ export default function DialogueSceneView({ scene, state, dispatch }: Props) {
   const background = getBackgroundAsset(scene.backgroundId);
   const line = scene.lines[state.currentDialoguePosition] ?? scene.lines[0];
   const speaker = getCharacter(line.speakerId);
+  const judgment = scene.nextSceneId === "ep2-reflection" && state.currentDialoguePosition === 0
+    ? partialJudgment(state) : undefined;
   const isLast = state.currentDialoguePosition >= scene.lines.length - 1;
   const nextScene = getScene(scene.nextSceneId);
   const advanceLabel = isLast && scene.id === "ep1-agnes-bridge" ? "Return to the chapel" :
     isLast && nextScene?.type === "investigation" ? "Enter Investigation" :
-    isLast && scene.nextSceneId === "ep1-reflection" ? "Review the findings" : "Continue";
+    isLast && scene.nextSceneId === "ep1-reflection" ? "Review the findings" :
+    isLast && scene.nextSceneId === "ep2-reflection" ? "Review the royal petition" : "Continue";
   const activePlacement = scene.characterPlacements.find((placement) => placement.characterId === line.speakerId);
 
   return (
@@ -44,7 +48,7 @@ export default function DialogueSceneView({ scene, state, dispatch }: Props) {
       </div>
       <article className="dialogue-panel">
         <div className="speaker-name">{speaker.displayName}</div>
-        <p>{line.text}</p>
+        <p>{judgment ?? line.text}</p>
         {isLast && scene.finalChoices ? (
           <div className="dialogue-choices">
             {scene.finalChoices.map(choice => (

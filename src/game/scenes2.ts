@@ -19,7 +19,7 @@ const episodeTwoInvestigationCompleteFeedbackLines: FeedbackLine[] = [
     speakerId: "judge_historia",
     frameId: "stern",
     text:
-      "Six exhibits. A king’s letter, a pope’s register, the bishops’ own words. Mind whose voice you hear in each, Advocate. The court will now hear the king."
+      "Reims in 1049. The register in 1075. Worms in January, the sentence in February. Keep those dates handy, Advocate. A year can make all the difference to a king’s case."
   },
   {
     id: "ep2-investigation-complete-otto-1",
@@ -99,7 +99,7 @@ export const episodeTwoScenes: Scene[] = [
         speakerId: "judge_historia",
         frameId: "stern",
         text:
-          "One more thing, Advocate. This court's patience now has a price. Present carelessly, and the record will note it against you. Begin."
+          "If I accept only part of your argument, you may reopen it before moving on. If the king catches you out, ask a sharper question and bring me stronger proof."
       }
     ],
     nextSceneId: "ep2-records-annex"
@@ -368,7 +368,7 @@ export const episodeTwoScenes: Scene[] = [
         label: "The scribe's bench",
         rect: { xPct: 8.58, yPct: 44, widthPct: 16.39, heightPct: 20 },
         description:
-          "A clerk has made two piles. The bishops address their letter to Brother Hildebrand. The king has found a considerably less fraternal way of putting it.",
+          "The bishops write to Brother Hildebrand. Henry calls him a false monk. The clerk has separated the letters for you. You can now ask the king about the two greetings.",
         collectFeedback: ""
       },
       {
@@ -514,7 +514,7 @@ export const episodeTwoScenes: Scene[] = [
     type: "summary",
     title: "Episode 2 Complete",
     body:
-      "You uncovered the bishops’ stake in the quarrel and traced the Church’s struggle against simony back beyond Henry’s reign.",
+      "You tested Henry’s account of Worms and restored the exception the clerk left out of the king’s letter.",
     teacherNote:
       "Ask for an example of lay investiture without simony. What does Reims in 1049 establish? Read Gregory’s December warning alongside John 21:15–17. Why would a pope be obliged to correct a king? What further authority do claims 12 and 27 of the Dictatus Papae assert? Give Henry and the bishops a hearing too. Which duties did each believe he had to defend?"
   }

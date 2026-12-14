@@ -6,6 +6,7 @@ import { getEvidence } from "../game/evidence";
 import type { GameAction } from "../game/state";
 import { testimonyLinesForState } from "../game/state";
 import { availableQuestions, lastQuestion, leads } from "../game/anselm";
+import { askedRecovery, henryQuestion, henryQuestions } from "../game/worms";
 import type { GameState, TestimonyScene } from "../game/types";
 
 type Props = {
@@ -28,12 +29,18 @@ export default function TestimonySceneView({ scene, state, dispatch }: Props) {
   const selectedEvidence = selectedEvidenceId ? getEvidence(selectedEvidenceId) : undefined;
   const exchangeLines = testimonyLinesForState(scene, state);
   const isAnselm = scene.episodeId === "episode-1";
-  const file = state.anselm;
-  const question = isAnselm && lastQuestion(file, active.id);
-  const options = isAnselm ? availableQuestions(file, active.id) : [];
+  const isHenry = scene.episodeId === "episode-2";
+  const interactive = isAnselm || isHenry;
+  const file = isHenry ? state.worms : state.anselm;
+  const question = isHenry ? henryQuestion(state.worms, active.id) : isAnselm && lastQuestion(state.anselm, active.id);
+  const options = isHenry ? henryQuestions(state.worms, active.id) : isAnselm ? availableQuestions(state.anselm, active.id) : [];
   const lead = isAnselm && state.testimonyRuling === "failure" && leads[active.id]?.evidence === state.presentedEvidenceId;
-  const recovered = isAnselm && (file.missed.includes(active.id) || file.leads.includes(active.id));
+  const recoveryReady = isHenry && askedRecovery(state.worms, active.id);
+  const recovered = isAnselm ? (file.missed.includes(active.id) || state.anselm.leads.includes(active.id))
+    : isHenry && (state.worms.reopened.includes(active.id) || recoveryReady);
   const success = phase === "ruling" && state.testimonyRuling === "success";
+  const partial = isHenry && success && activeContradiction &&
+    state.contradictionResolutionsByEpisode[scene.episodeId]?.[activeContradiction.id] === "partial";
   const activeLine =
     exchangeLines.length > 0
       ? exchangeLines[Math.min(state.testimonyExchangeLinePosition, exchangeLines.length - 1)]
@@ -67,17 +74,17 @@ export default function TestimonySceneView({ scene, state, dispatch }: Props) {
         />
       </div>
 
-      <article className={isAnselm ? "testimony-panel anselm-panel" : "testimony-panel"}>
+      <article className={interactive ? "testimony-panel anselm-panel" : "testimony-panel"}>
         <div className="testimony-header">
           <div>
-            <p className="eyebrow">{lead ? "A promising lead" : isAnselm && success
+            <p className="eyebrow">{partial ? "Partial finding" : lead ? "A promising lead" : interactive && success
               ? recovered ? "Objection sustained · Case recovered" : `Finding ${solved.length} of 3 · Sustained`
               : phase === "ruling" ? "Court Ruling" : "Witness Testimony"}</p>
             <h1>{phase === "statement" || phase === "challenge" ? witness.displayName : activeSpeaker.displayName}</h1>
           </div>
           <img src={decorativeAssets.markerContradiction} alt="" aria-hidden="true" />
         </div>
-        {!isAnselm && <p className="testimony-prompt">{scene.openingPrompt}</p>}
+        {!interactive && <p className="testimony-prompt">{scene.openingPrompt}</p>}
         <blockquote>{active?.text}</blockquote>
 
         <div className="statement-strip" aria-label="Testimony statements">
@@ -105,7 +112,7 @@ export default function TestimonySceneView({ scene, state, dispatch }: Props) {
           })}
         </div>
 
-        {isAnselm && phase === "challenge" && question && (
+        {interactive && phase === "challenge" && question && (
           <p className="reply-note"><strong>Your notes · </strong>{question.clue}</p>
         )}
         {canChooseEvidence ? (
@@ -128,19 +135,24 @@ export default function TestimonySceneView({ scene, state, dispatch }: Props) {
         ) : null}
 
         <div className="testimony-actions">
-          {isAnselm && (phase === "statement" || phase === "challenge") && !activeSolved && (
+          {interactive && (phase === "statement" || phase === "challenge") && !activeSolved && (
             <div className="question-options">
+              {isHenry && file.missed.includes(active.id) && (
+                <p className="reply-note">{recoveryReady
+                  ? "Henry has answered. Present the strongest exhibit to earn back lost points on this claim."
+                  : "Ask the recovery question, then present the strongest exhibit to earn back lost points on this claim."}</p>
+              )}
               <p className="eyebrow">{showChallenge ? "Ask another question or present an exhibit" : "Choose your question"}</p>
               {options.map(option => (
                 <button key={option.id} type="button"
                   onClick={() => dispatch({ type: "PRESS_STATEMENT", question: option.id })}>
-                  <span>{file.asked.includes(option.id) ? "Asked" : option.afterMiss ? "Recover" : option.follow ? "Follow up" : "Ask"}</span>
+                  <span>{option.afterMiss ? "Recover" : file.asked.includes(option.id) ? "Asked" : option.follow ? "Follow up" : option.id === "greetings" ? "Scribe" : "Ask"}</span>
                   {option.label}
                 </button>
               ))}
             </div>
           )}
-          {phase === "statement" && !isAnselm ? (
+          {phase === "statement" && !interactive ? (
             <button
               type="button"
               disabled={activeSolved}
@@ -162,7 +174,7 @@ export default function TestimonySceneView({ scene, state, dispatch }: Props) {
 
           {phase === "press" ? (
             <button type="button" onClick={() => dispatch({ type: "ADVANCE_TESTIMONY_EXCHANGE" })}>
-              {isLastExchangeLine ? (isHearing ? "Return to the Statement" : isAnselm ? "Weigh the answer" : "Choose Evidence") : "Continue"}
+              {isLastExchangeLine ? (isHearing ? "Return to the Statement" : interactive ? "Weigh the answer" : "Choose Evidence") : "Continue"}
             </button>
           ) : null}
 
@@ -185,19 +197,22 @@ export default function TestimonySceneView({ scene, state, dispatch }: Props) {
 
           {phase === "ruling" && isLastExchangeLine && state.testimonyRuling === "failure" ? (
             <button type="button" onClick={() => dispatch({ type: "TRY_TESTIMONY_AGAIN" })}>
-              {isAnselm ? lead ? "Strengthen the argument" : "Regroup" : "Try Again"}
+              {interactive ? lead ? "Strengthen the argument" : "Regroup" : "Try Again"}
             </button>
           ) : null}
 
+          {partial && isLastExchangeLine && (
+            <button type="button" onClick={() => dispatch({ type: "REOPEN_FINDING" })}>Reopen for full credit</button>
+          )}
           {phase === "ruling" && isLastExchangeLine && state.testimonyRuling === "success" && !allSolved ? (
             <button type="button" onClick={() => dispatch({ type: "NEXT_TESTIMONY_STATEMENT" })}>
-              Next Statement
+              {partial ? "Keep partial finding" : "Next Statement"}
             </button>
           ) : null}
 
           {phase === "ruling" && isLastExchangeLine && state.testimonyRuling === "success" && allSolved ? (
             <button type="button" onClick={() => dispatch({ type: "COMPLETE_TESTIMONY" })}>
-              Finish Cross-Examination
+              {partial ? "Keep partial finding and finish" : "Finish Cross-Examination"}
             </button>
           ) : null}
         </div>

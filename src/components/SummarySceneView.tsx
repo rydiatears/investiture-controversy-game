@@ -1,6 +1,7 @@
 import AuthorityMeter from "./AuthorityMeter";
 import { getBackgroundAsset } from "../game/assets";
 import { getEvidence } from "../game/evidence";
+import { petitionClaims } from "../game/worms";
 import { misconceptionNotes } from "../game/feedback";
 import { getAuthorityScoreMaxima } from "../game/scoring";
 import { getEpisodeScenes, getScene } from "../game/scenes";
@@ -127,11 +128,12 @@ export default function SummarySceneView({ scene, state, dispatch }: Props) {
                 const submittedEvidence = submittedEvidenceId ? getEvidence(submittedEvidenceId) : undefined;
                 const modelEvidence = getEvidence(contradiction.courtFinding.evidenceId);
                 const resolution = state.contradictionResolutionsByEpisode[scene.episodeId]?.[contradiction.id];
+                const open = resolution === "partial" ? petitionClaims.find(row => row.id === contradiction.id) : undefined;
                 return (
                   <li key={contradiction.id} className={resolution === "partial" ? "partial-finding" : undefined}>
-                    <strong>{contradiction.courtFinding.title}</strong>
+                    <strong>{open ? "Claim examined · " + open.claim : contradiction.courtFinding.title}</strong>
                     <small className="court-finding-resolution">{resolutionLabel(resolution)}</small>
-                    <span>{contradiction.courtFinding.text}</span>
+                    <span>{open?.partial ?? contradiction.courtFinding.text}</span>
                     {submittedEvidence ? (
                       <em className="submitted-exhibit">Submitted exhibit: {submittedEvidence.title}</em>
                     ) : (

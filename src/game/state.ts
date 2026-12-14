@@ -1,4 +1,6 @@
 import { getEpisode } from "./episodes";
+import { askedRecovery, henryFinding, henryQuestions, henryReply, newWormsCase, updateWorms, wormsStage } from "./worms";
+import type { WormsAction } from "./worms";
 import {
   anselmExchange, anselmFinding, availableQuestions, deliveryError, deliverySolved, destinations,
   interruptionPending, leads, mills, newAnselmCase, objections
@@ -27,6 +29,7 @@ export const SAVE_VERSION = 5;
 export const SAVE_KEY = "ring-staff-crown-save-v1";
 
 export type GameAction =
+  | WormsAction
   | { type: "GO_TO_TITLE" }
   | { type: "GO_TO_EPISODE_SELECT" }
   | { type: "START_NEW_GAME" }
@@ -75,6 +78,7 @@ export function createInitialState(appMode: AppMode = "title"): GameState {
   return {
     saveVersion: SAVE_VERSION,
     anselm: newAnselmCase(),
+    worms: newWormsCase(),
     appMode,
     currentDialoguePosition: 0,
     unlockedEvidenceIdsByEpisode: {},
@@ -326,6 +330,7 @@ function getActiveContradiction(scene: TestimonyScene, statementId: string | und
 
 function findingLines(state: GameState, contradiction: Contradiction) {
   const lines = contradiction.successFeedbackLines ?? [];
+  if (state.currentEpisodeId === "episode-2") return henryFinding(state.worms, contradiction.statementId, lines);
   return state.currentEpisodeId === "episode-1" ? anselmFinding(state.anselm, contradiction.statementId, lines) : lines;
 }
 
@@ -347,6 +352,9 @@ export function testimonyLinesForState(scene: TestimonyScene, state: GameState):
   const contradiction = getActiveContradiction(scene, activeStatement?.id);
 
   if (state.testimonyPhase === "press") {
+    if (scene.episodeId === "episode-2" && activeStatement) {
+      return henryReply(state.worms, activeStatement.id) ?? activeStatement.pressFeedbackLines ?? [];
+    }
     return activeStatement?.pressFeedbackLines ?? [];
   }
 
@@ -386,7 +394,8 @@ function enterInvestigationComplete(state: GameState, scene: InvestigationScene)
 function continueToCourt(state: GameState): GameState {
   const scene = getCurrentScene(state);
   if (scene?.type !== "investigation") return state;
-  if (scene.episodeId === "episode-1" && !deliverySolved(state.anselm)) {
+  if ((scene.episodeId === "episode-1" && !deliverySolved(state.anselm)) ||
+      (scene.episodeId === "episode-2" && !state.worms.chronologyDone)) {
     return allRequiredEvidenceCollected(state, scene) ? enterInvestigationComplete(state, scene) : state;
   }
   return enterScene(state, scene.nextSceneId);
@@ -409,6 +418,14 @@ function failureFeedbackFor(
 
 function reduceGameState(state: GameState, action: GameAction): GameState {
   switch (action.type) {
+    case "PLACE_EVENT":
+    case "REVISE_ORDER":
+    case "CHECK_ORDER":
+    case "CITE_HENRY":
+    case "DEFEND_READING":
+    case "RESUME_RULING":
+    case "ENTER_JUDGMENT":
+      return updateWorms(state, action);
     case "GO_TO_TITLE":
       return { ...state, appMode: "title", lastFeedback: undefined, lastFeedbackLines: undefined };
 
@@ -508,6 +525,7 @@ function reduceGameState(state: GameState, action: GameAction): GameState {
           currentEpisodeId: action.episodeId,
           completedEpisodeIds: state.completedEpisodeIds.filter((id) => id !== action.episodeId),
           anselm: action.episodeId === "episode-1" ? newAnselmCase() : state.anselm,
+          worms: action.episodeId === "episode-2" ? newWormsCase() : state.worms,
           unlockedEvidenceIdsByEpisode: withoutEpisode(state.unlockedEvidenceIdsByEpisode),
           solvedContradictionIdsByEpisode: withoutEpisode(state.solvedContradictionIdsByEpisode),
           contradictionResolutionsByEpisode: withoutEpisode(state.contradictionResolutionsByEpisode),
@@ -536,6 +554,8 @@ function reduceGameState(state: GameState, action: GameAction): GameState {
     case "ADVANCE_DIALOGUE": {
       const scene = getCurrentScene(state);
       if (scene?.type !== "dialogue") return state;
+      const stage = wormsStage(state);
+      if (stage && stage !== "entered") return state;
       if (state.currentDialoguePosition < scene.lines.length - 1) {
         const nextPosition = state.currentDialoguePosition + 1;
         const advancedState: GameState = {
@@ -548,6 +568,9 @@ function reduceGameState(state: GameState, action: GameAction): GameState {
       }
       if (scene.episodeId === "episode-1" && scene.nextSceneId === "ep1-reflection" && state.anselm.seal !== "sealed") {
         return { ...state, anselm: { ...state.anselm, seal: "ready" } };
+      }
+      if (scene.nextSceneId === "ep2-reflection" && stage !== "entered") {
+        return { ...state, worms: { ...state.worms, ending: "judgment" } };
       }
       return enterScene(state, scene.nextSceneId);
     }
@@ -563,6 +586,9 @@ function reduceGameState(state: GameState, action: GameAction): GameState {
         return enterScene(state, hotspot.dialogueSceneId);
       }
       if (!hotspot?.evidenceId) {
+        if (hotspot?.id === "ep2-hotspot-scribes-bench") {
+          return { ...state, worms: { ...state.worms, sawBench: true }, lastFeedback: hotspot.description, lastFeedbackLines: undefined };
+        }
         return { ...state, lastFeedback: hotspot?.description, lastFeedbackLines: undefined };
       }
 
@@ -748,6 +774,12 @@ function reduceGameState(state: GameState, action: GameAction): GameState {
       const statement =
         scene.statements.find((item) => item.id === state.activeTestimonyStatementId) ?? scene.statements[0];
       let file = state.anselm;
+      let worms = state.worms;
+      if (scene.episodeId === "episode-2") {
+        const choice = henryQuestions(worms, statement.id).find(q => q.id === action.question);
+        if (!choice || !["statement", "challenge"].includes(state.testimonyPhase)) return state;
+        worms = { ...worms, asked: [...worms.asked.filter(id => id !== choice.id), choice.id] };
+      }
       if (scene.episodeId === "episode-1") {
         const choice = availableQuestions(file, statement.id).find(q => q.id === action.question);
         if (!choice || !["statement", "challenge"].includes(state.testimonyPhase)) return state;
@@ -756,6 +788,7 @@ function reduceGameState(state: GameState, action: GameAction): GameState {
       return {
         ...state,
         anselm: file,
+        worms,
         activeTestimonyStatementId: statement?.id,
         selectedEvidenceId: undefined,
         testimonyPhase: "press",
@@ -811,6 +844,39 @@ function reduceGameState(state: GameState, action: GameAction): GameState {
       return state;
     }
 
+    case "REOPEN_FINDING": {
+      const scene = getCurrentScene(state);
+      if (scene?.type !== "testimony" || scene.episodeId !== "episode-2" || state.appMode !== "testimony" ||
+          state.testimonyPhase !== "ruling" || state.testimonyRuling !== "success") return state;
+      const current = getActiveContradiction(scene, state.activeTestimonyStatementId);
+      if (!current || !isPartialResolution(state, scene, current)) return state;
+      const id = scene.episodeId;
+      // Withdraw the provisional award and exhibit together so points cannot stack.
+      const withdraw = <T,>(records: Record<string, Record<string, T>>) => {
+        const remaining = { ...records[id] };
+        delete remaining[current.id];
+        return { ...records, [id]: remaining };
+      };
+      const points = current.partialScoreDelta ?? {};
+      return {
+        ...state, testimonyPhase: "challenge", testimonyExchangeLinePosition: 0,
+        testimonyRuling: undefined, selectedEvidenceId: undefined, presentedEvidenceId: undefined,
+        worms: { ...state.worms, reopened: uniquePush(state.worms.reopened, current.statementId) },
+        solvedContradictionIdsByEpisode: {
+          ...state.solvedContradictionIdsByEpisode,
+          [id]: solvedContradictionsFor(state, id).filter(item => item !== current.id)
+        },
+        contradictionResolutionsByEpisode: withdraw(state.contradictionResolutionsByEpisode),
+        presentedEvidenceIdsByContradictionByEpisode: withdraw(state.presentedEvidenceIdsByContradictionByEpisode),
+        authorityScoreByEpisode: {
+          ...state.authorityScoreByEpisode,
+          [id]: scoreWithDelta(scoreForEpisode(state, id), {
+            historicalClarity: -(points.historicalClarity ?? 0), nuance: -(points.nuance ?? 0), sourceUse: -(points.sourceUse ?? 0)
+          }, id)
+        }
+      };
+    }
+
     case "PRESENT_EVIDENCE": {
       const scene = getCurrentScene(state);
       if (scene?.type !== "testimony") return state;
@@ -850,9 +916,12 @@ function reduceGameState(state: GameState, action: GameAction): GameState {
         if (interruptionPending(state)) return state;
         const newSolved = [...solved, activeContradiction.id];
         const currentScore = scoreForEpisode(state, scene.episodeId);
+        const reclaim = scene.episodeId === "episode-2" && askedRecovery(state.worms, activeContradiction.statementId);
+        const restored = reclaim ? scoreWithDelta(currentScore, state.worms.lost, scene.episodeId) : currentScore;
 
         return {
           ...state,
+          worms: scene.episodeId === "episode-2" ? { ...state.worms, lost: {} } : state.worms,
           solvedContradictionIdsByEpisode: {
             ...state.solvedContradictionIdsByEpisode,
             [scene.episodeId]: newSolved
@@ -873,7 +942,7 @@ function reduceGameState(state: GameState, action: GameAction): GameState {
           },
           authorityScoreByEpisode: {
             ...state.authorityScoreByEpisode,
-            [scene.episodeId]: scoreWithDelta(currentScore, activeContradiction.scoreDelta, scene.episodeId)
+            [scene.episodeId]: scoreWithDelta(restored, activeContradiction.scoreDelta, scene.episodeId)
           },
           selectedEvidenceId: undefined,
           testimonyPhase: "ruling",
@@ -949,15 +1018,24 @@ function reduceGameState(state: GameState, action: GameAction): GameState {
       const lead = leads[claim]?.evidence === selectedEvidence ? leads[claim] : undefined;
       const track = lead ? "leads" : "missed";
       const currentScore = scoreForEpisode(state, scene.episodeId);
+      const reduced = scoreWithDelta(currentScore, activeContradiction.missPenalty, scene.episodeId);
 
       return {
         ...state,
+        worms: scene.episodeId === "episode-2" ? {
+          ...state.worms,
+          missed: uniquePush(state.worms.missed, claim),
+          lost: {
+            historicalClarity: (state.worms.lost.historicalClarity ?? 0) + currentScore.historicalClarity - reduced.historicalClarity,
+            sourceUse: (state.worms.lost.sourceUse ?? 0) + currentScore.sourceUse - reduced.sourceUse
+          }
+        } : state.worms,
         anselm: scene.episodeId === "episode-1"
           ? { ...state.anselm, [track]: uniquePush(state.anselm[track], claim) }
           : state.anselm,
         authorityScoreByEpisode: {
           ...state.authorityScoreByEpisode,
-          [scene.episodeId]: scoreWithDelta(currentScore, activeContradiction.missPenalty, scene.episodeId)
+          [scene.episodeId]: reduced
         },
         testimonyPhase: "ruling",
         testimonyExchangeLinePosition: 0,
@@ -998,6 +1076,7 @@ function reduceGameState(state: GameState, action: GameAction): GameState {
       const nextStatement = getNextUnsolvedStatement(scene, solved);
       return {
         ...state,
+        worms: scene.episodeId === "episode-2" ? { ...state.worms, lost: {} } : state.worms,
         activeTestimonyStatementId: nextStatement?.id ?? state.activeTestimonyStatementId,
         selectedEvidenceId: undefined,
         testimonyPhase: "statement",
@@ -1037,7 +1116,10 @@ function reduceGameState(state: GameState, action: GameAction): GameState {
           misses <= scene.nextSceneIdByPerformance.maxMissesForStrong
             ? scene.nextSceneIdByPerformance.strong
             : scene.nextSceneIdByPerformance.weak;
-        return enterScene(state, nextSceneId, scene.completeFeedback);
+        const ruling = enterScene(state, nextSceneId, scene.completeFeedback);
+        return scene.episodeId === "episode-2"
+          ? { ...ruling, worms: { ...state.worms, ending: "letter" } }
+          : ruling;
       }
       return enterScene(state, scene.nextSceneId, scene.completeFeedback);
     }

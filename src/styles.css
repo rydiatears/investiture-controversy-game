@@ -480,6 +480,16 @@ li {
   padding: 2rem 4rem 0;
 }
 
+.dialogue-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+
+.dialogue-scene .character-sprite[data-character="agnes"] {
+  width: min(55vw, 262px);
+}
+
 .character-sprite.placeholder {
   display: grid;
   place-items: center;
@@ -715,6 +725,29 @@ li {
   inset: 0 14%;
   content: "";
   pointer-events: auto;
+}
+
+/* This single portrait fills its frame, including the hands and hem. */
+.hotspot.character-hotspot[data-character="agnes"] {
+  pointer-events: auto;
+}
+
+.hotspot[data-character="agnes"]::after {
+  content: "Speak";
+  position: absolute;
+  left: 50%;
+  bottom: .2rem;
+  transform: translateX(-50%);
+  background: #392317ec;
+  color: #fff3d8;
+  padding: .22rem .65rem;
+  border: 1px solid #d7b874;
+  border-radius: 1rem;
+  font-size: .85rem;
+}
+
+.hotspot[data-character="agnes"]:is(:hover, :focus-visible)::after {
+  display: none;
 }
 
 .hotspot span {

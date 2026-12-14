@@ -18,6 +18,14 @@ export const characters: Character[] = [
     defaultFrameId: "stern"
   },
   {
+    id: "agnes",
+    displayName: "Agnes, the widow",
+    shortName: "Agnes",
+    role: "Parishioner",
+    description: "A fictional widow from across the river in Anselm’s diocese.",
+    defaultFrameId: "neutral"
+  },
+  {
     id: "bishop_anselm",
     displayName: "Bishop Anselm",
     shortName: "Anselm",

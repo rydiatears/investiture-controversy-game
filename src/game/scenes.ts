@@ -104,7 +104,7 @@ const episodeOneScenes: Scene[] = [
     title: "Royal Chapel Investigation",
     backgroundId: "royalChapel",
     introduction:
-      "The chapel has been preserved at the moment of investiture. Examine the objects that reveal why the office mattered.",
+      "Examine the chapel for evidence. You can also speak with the widow kneeling beside the aisle.",
     requiredEvidenceIds: episodeOneRequiredEvidenceIds,
     incompleteFeedback:
       "The court needs two items from the chapel — ring and staff, and the oath of fealty — plus two from the chancery: the map of bishopric lands and the royal service ledger.",
@@ -143,7 +143,7 @@ const episodeOneScenes: Scene[] = [
         label: "The altar cloth",
         rect: { xPct: 47.41, yPct: 43, widthPct: 26.75, heightPct: 9 },
         description:
-          "Fresh linen on the altar. Tomorrow the bishop will offer Mass here. Ask the widow kneeling by the pillar what she wants of him. Her husband’s name remembered at this altar.",
+          "Fresh linen on the altar. Tomorrow the bishop will offer Mass here. The widow kneeling beside the aisle has come to ask him a favor.",
         collectFeedback: ""
       },
       {
@@ -157,7 +157,7 @@ const episodeOneScenes: Scene[] = [
       {
         id: "ep1-hotspot-processional-carpet",
         label: "The processional carpet",
-        rect: { xPct: 39.65, yPct: 68, widthPct: 15.53, heightPct: 18 },
+        rect: { xPct: 48.5, yPct: 75, widthPct: 8.1, heightPct: 16 },
         description:
           "A woven cross runs its length, straight to the altar steps. Everyone who walked it — bishop, chancellor, king — ended it kneeling. Worth remembering when someone tells you this was simple.",
         collectFeedback: ""
@@ -169,9 +169,69 @@ const episodeOneScenes: Scene[] = [
         description:
           "A painted nobleman offers a tiny church held in both hands. His name is worn away. His gift is not. Land given to God — and someone's grandson still argues about who administers it.",
         collectFeedback: ""
+      },
+      {
+        id: "ep1-hotspot-agnes",
+        label: "Speak with Agnes",
+        description: "The widow kneeling beside the aisle.",
+        rect: { xPct: 33, yPct: 52, widthPct: 15, heightPct: 40 },
+        characterId: "agnes",
+        dialogueSceneId: "ep1-agnes",
+        collectFeedback: ""
       }
     ],
     nextSceneId: "ep1-cross-examination"
+  },
+  {
+    id: "ep1-agnes",
+    episodeId: "episode-1",
+    type: "dialogue",
+    title: "A Prayer for Martin",
+    backgroundId: "royalChapel",
+    characterPlacements: [{ characterId: "agnes", position: "center" }],
+    lines: [
+      {
+        id: "ep1-agnes-1",
+        speakerId: "agnes",
+        text: "You may kneel here if you like. My husband always knelt on this side. He said the stone was softer."
+      },
+      {
+        id: "ep1-agnes-2",
+        speakerId: "junior_advocate",
+        text: "I’m sorry for your loss. Have you come to see Bishop Anselm?"
+      },
+      {
+        id: "ep1-agnes-3",
+        speakerId: "agnes",
+        text: "Yes. Tomorrow it will be a year since Martin died. I’ve come to ask the bishop to offer Mass for the repose of his soul. I thought of him when I paid my penny at the bridge this morning."
+      }
+    ],
+    finalChoices: [
+      { label: "Who collected the toll?", targetSceneId: "ep1-agnes-bridge" },
+      { label: "Leave her to pray", targetSceneId: "ep1-royal-chapel-investigation" }
+    ],
+    nextSceneId: "ep1-royal-chapel-investigation"
+  },
+  {
+    id: "ep1-agnes-bridge",
+    episodeId: "episode-1",
+    type: "dialogue",
+    title: "The Bridge Toll",
+    backgroundId: "royalChapel",
+    characterPlacements: [{ characterId: "agnes", position: "center" }],
+    lines: [
+      {
+        id: "ep1-agnes-bridge-1",
+        speakerId: "agnes",
+        text: "The bishop’s man. When the floods took the bridge, it was the bishop who sent the carpenters, too. Martin was one of them."
+      },
+      {
+        id: "ep1-agnes-bridge-2",
+        speakerId: "junior_advocate",
+        text: "Thank you, Agnes. I’ll remember Martin in my prayers. And when Anselm takes the stand, I can ask him about that bridge."
+      }
+    ],
+    nextSceneId: "ep1-royal-chapel-investigation"
   },
   {
     id: "ep1-royal-chancery-antechamber",
@@ -296,7 +356,7 @@ const episodeOneScenes: Scene[] = [
         id: "ep1-closing-strong-3",
         speakerId: "judge_historia",
         frameId: "thoughtful",
-        text: "It will. The clerk will put the care of souls first, as you asked. Think of the widow who came to have her husband remembered at Mass. What would she say if you offered her only a well-kept bridge?"
+        text: "It will. Agnes, a widow in your diocese, crossed the bridge to ask you to offer Mass for her husband. She needed that bridge. She needed her shepherd even more."
       },
       {
         id: "ep1-closing-strong-4",

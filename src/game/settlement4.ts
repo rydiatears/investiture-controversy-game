@@ -466,14 +466,14 @@ export const episodeFourSettlementScenes: Scene[] = [
         id: "ep4-ending-concordat-strong-3",
         speakerId: "magister_canon",
         frameId: "quiet",
-        text: "And I before the pope. Otto, do you remember the widow at Anselm’s altar?"
+        text: "And I before the pope. I keep thinking of Agnes, the widow who crossed the bridge to ask Bishop Anselm to offer Mass for her husband."
       },
       {
         id: "ep4-ending-concordat-strong-4",
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "I remember her. Anselm offered Mass for her husband. His officers collected the toll when she crossed the bridge. Nothing in the emperor’s gift of that toll could make Anselm a bishop. Your draft lets the crown grant its rights and call him to account for them. It leaves the Church free to choose and consecrate her shepherd."
+          "Anselm’s officers collected her toll. Anselm offered Mass for Martin. The emperor could grant the right to collect that penny. He could never make Anselm a bishop. Your draft leaves the Church free to choose and consecrate her shepherd."
       },
       {
         id: "ep4-ending-concordat-strong-5",
@@ -486,7 +486,7 @@ export const episodeFourSettlementScenes: Scene[] = [
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "One last question to take home, Advocate. If the emperor wrongs that widow tomorrow, who must have the courage to tell him? The court is adjourned."
+          "One last question to take home, Advocate. If the emperor had wronged Agnes, who would have had the duty to tell him? The court is adjourned."
       }
     ],
     nextSceneId: "ep4-reflection"
@@ -524,14 +524,14 @@ export const episodeFourSettlementScenes: Scene[] = [
         id: "ep4-ending-concordat-strong-partial-3",
         speakerId: "magister_canon",
         frameId: "quiet",
-        text: "And I before the pope. Otto, do you remember the widow at Anselm’s altar?"
+        text: "And I before the pope. I keep thinking of Agnes, the widow who crossed the bridge to ask Bishop Anselm to offer Mass for her husband."
       },
       {
         id: "ep4-ending-concordat-strong-partial-4",
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "I remember her. Anselm offered Mass for her husband. His officers collected the toll when she crossed the bridge. Nothing in the emperor’s gift of that toll could make Anselm a bishop. Your draft lets the crown grant its rights and call him to account for them. It leaves the Church free to choose and consecrate her shepherd."
+          "Anselm’s officers collected her toll. Anselm offered Mass for Martin. The emperor could grant the right to collect that penny. He could never make Anselm a bishop. Your draft leaves the Church free to choose and consecrate her shepherd."
       },
       {
         id: "ep4-ending-concordat-strong-partial-5",
@@ -544,7 +544,7 @@ export const episodeFourSettlementScenes: Scene[] = [
         speakerId: "judge_historia",
         frameId: "formal",
         text:
-          "One last question to take home, Advocate. If the emperor wrongs that widow tomorrow, who must have the courage to tell him? The court is adjourned."
+          "One last question to take home, Advocate. If the emperor had wronged Agnes, who would have had the duty to tell him? The court is adjourned."
       }
     ],
     nextSceneId: "ep4-reflection"

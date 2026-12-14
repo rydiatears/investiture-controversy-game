@@ -182,6 +182,7 @@ export default function InvestigationSceneView({ scene, state, dispatch }: Props
                   <button
                     type="button"
                     key={hotspot.id}
+                    data-character={hotspot.characterId}
                     className={`hotspot ${collected ? "collected" : ""} ${hotspot.characterId ? "character-hotspot" : ""}`}
                     style={{
                       left: `${rect.xPct}%`,

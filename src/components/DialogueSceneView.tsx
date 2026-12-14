@@ -17,7 +17,8 @@ export default function DialogueSceneView({ scene, state, dispatch }: Props) {
   const speaker = getCharacter(line.speakerId);
   const isLast = state.currentDialoguePosition >= scene.lines.length - 1;
   const nextScene = getScene(scene.nextSceneId);
-  const advanceLabel = isLast && nextScene?.type === "investigation" ? "Enter Investigation" :
+  const advanceLabel = isLast && scene.id === "ep1-agnes-bridge" ? "Return to the chapel" :
+    isLast && nextScene?.type === "investigation" ? "Enter Investigation" :
     isLast && scene.nextSceneId === "ep1-reflection" ? "Review the findings" : "Continue";
   const activePlacement = scene.characterPlacements.find((placement) => placement.characterId === line.speakerId);
 
@@ -44,9 +45,18 @@ export default function DialogueSceneView({ scene, state, dispatch }: Props) {
       <article className="dialogue-panel">
         <div className="speaker-name">{speaker.displayName}</div>
         <p>{line.text}</p>
-        <button type="button" onClick={() => dispatch({ type: "ADVANCE_DIALOGUE" })}>
+        {isLast && scene.finalChoices ? (
+          <div className="dialogue-choices">
+            {scene.finalChoices.map(choice => (
+              <button key={choice.targetSceneId} type="button"
+                onClick={() => dispatch({ type: "GO_TO_SCENE", sceneId: choice.targetSceneId })}>
+                {choice.label}
+              </button>
+            ))}
+          </div>
+        ) : <button type="button" onClick={() => dispatch({ type: "ADVANCE_DIALOGUE" })}>
           {advanceLabel}
-        </button>
+        </button>}
       </article>
     </section>
   );

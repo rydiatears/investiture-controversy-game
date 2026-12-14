@@ -13,6 +13,7 @@ import envoysAntechamber from "../assets/backgrounds/envoys-antechamber.png";
 import juniorAdvocateSprite from "../assets/characters/junior_advocate/sprites/junior-advocate-sprite-sheet.png";
 import judgeHistoriaSprite from "../assets/characters/judge_historia/sprites/judge-historia-sprite-sheet.png";
 import bishopAnselmSprite from "../assets/characters/bishop_anselm/sprites/bishop-anselm-sprite-sheet.png";
+import agnesSprite from "../assets/characters/chapel_widow/agnes.png";
 import chancellorOttoSprite from "../assets/characters/chancellor_otto/sprites/chancellor-otto-sprite-sheet.png";
 import magisterCanonSprite from "../assets/characters/magister_canon/sprites/magister-canon-sprite-sheet.png";
 import henrySprite from "../assets/characters/henry_iv/sprites/henry-iv-sprite-sheet.png";
@@ -243,6 +244,12 @@ const henrySpriteAsset: CharacterSpriteAsset = (() => {
 })();
 
 export const characterSpriteAssets: Record<string, CharacterSpriteAsset> = {
+  agnes: {
+    id: "agnes-kneeling", characterId: "agnes", path: agnesSprite,
+    sheetWidth: 1024, sheetHeight: 1536, frameWidth: 1024, frameHeight: 1536,
+    columns: 1, rows: 1,
+    frames: { neutral: frame(0, 0, 1024, 1536, "Kneeling in prayer by the chapel aisle.") }
+  },
   junior_advocate: spriteAsset("junior-advocate-sheet", "junior_advocate", juniorAdvocateSprite),
   judge_historia: spriteAsset("judge-historia-sheet", "judge_historia", judgeHistoriaSprite),
   bishop_anselm: spriteAsset("bishop-anselm-sheet", "bishop_anselm", bishopAnselmSprite, 1402, 1024),

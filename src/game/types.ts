@@ -250,6 +250,7 @@ export type DialogueScene = {
   lines: DialogueLine[];
   characterPlacements: CharacterPlacement[];
   focusSpeakerOnly?: boolean;
+  finalChoices?: { label: string; targetSceneId: string }[];
   nextSceneId: string;
 };
 
@@ -417,7 +418,7 @@ export type CharacterSpriteAsset = {
   rows: number;
   frameWidth: number;
   frameHeight: number;
-  frames: Record<CharacterFrameId, SpriteFrame>;
+  frames: Partial<Record<CharacterFrameId, SpriteFrame>> & { neutral: SpriteFrame };
 };
 
 export type BackgroundAsset = {

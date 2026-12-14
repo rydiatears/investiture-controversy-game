@@ -20,6 +20,7 @@ export const objections = [
 ] as const;
 
 export type AnselmCase = {
+  heardBridgeStory?: boolean;
   mill?: string;
   destination?: string;
   checked?: boolean;
@@ -54,6 +55,7 @@ export function interruptionPending(state: GameState) {
 }
 
 type Question = {
+  requiresBridgeStory?: boolean;
   id: string;
   label: string;
   reply: string;
@@ -76,6 +78,7 @@ export const questions: Record<string, Question[]> = {
     { id: "repair2", label: "Could your successor refuse to supply the king?", afterMiss: true, reply: "He might refuse a private favor. The chancery keeps a list of things he owes by office.", clue: "Find the entry that names the bishopric as debtor." }
   ],
   "ep1-statement-secondary": [
+    { id: "agnes", requiresBridgeStory: true, label: "Agnes paid your man a toll. Who rebuilt her bridge?", reply: "I sent the carpenters. Martin set the first beam himself. A dozen villages would have been cut off if we had left it to the spring floods.", clue: "Look for the river crossings and toll rights in the bishopric’s inventory." },
     { id: "appeal", label: "A merchant is charged twice. Who hears his appeal?", reply: "My officers. The men at the bridge answer to them. A poor merchant deserves an honest hearing.", clue: "Find the extent of Anselm’s courts and tolls." },
     { id: "farms", label: "How far do these few farms stretch?", reply: "From the river to the forest, if you count the towns between. I suppose you will insist on counting them.", clue: "Look for mills, towns and forest on the same exhibit." },
     { id: "justice", label: "Can your officers order a refund?", follow: "appeal", reply: "Yes. Last week they made the collector return two pennies. I told him to carry them back himself.", clue: "Look for the lands inventory that describes the bishop’s courts." },
@@ -85,6 +88,7 @@ export const questions: Record<string, Question[]> = {
 
 export function availableQuestions(file: AnselmCase, statement: string) {
   return questions[statement]?.filter(q =>
+    (!q.requiresBridgeStory || file.heardBridgeStory) &&
     (!q.follow || file.asked.includes(q.follow)) &&
     (!q.afterMiss || file.missed.includes(statement) || file.leads.includes(statement))
   ) ?? [];
@@ -112,6 +116,9 @@ export function anselmFinding(file: AnselmCase, statement: string, lines: Feedba
   }
   if (path?.id === "justice") {
     replies["ep1-success-secondary-otto-1"] = "Two pennies, Bishop. You remembered the sum and the collector’s walk. I suspect you care more about justice on that bridge than you let on.";
+  }
+  if (path?.id === "agnes") {
+    replies["ep1-success-secondary-otto-1"] = "A dozen villages, Bishop. That’s a long way from a few farms. I’m glad you stopped to speak with Agnes, Advocate.";
   }
   return lines.map(line => replies[line.id] ? { ...line, text: replies[line.id] } : line);
 }

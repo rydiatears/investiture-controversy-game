@@ -28,6 +28,7 @@ export default function CharacterSprite({ characterId, frameId, position = "cent
   return (
     <div
       className={`character-sprite ${position}`}
+      data-character={characterId}
       role="img"
       aria-label={`${character.displayName}: ${frame.alt}`}
       style={{

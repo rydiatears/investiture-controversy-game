@@ -26,6 +26,35 @@ try {
   const reduce = (state, action) => gameReducer(state, action);
   const testimony = (episodeId) => getEpisodeScenes(episodeId).find((scene) => scene.type === "testimony" && scene.contradictions.length > 0);
 
+  // A conversation in the chapel is optional. Only asking about the bridge unlocks the question.
+  {
+    const { availableQuestions, anselmFinding } = await server.ssrLoadModule("/src/game/anselm.ts");
+    const episodeId = "episode-1";
+    const chapel = getScene("ep1-royal-chapel-investigation");
+    const widow = chapel.hotspots.find(spot => spot.characterId === "agnes");
+    const meeting = getScene(widow.dialogueSceneId);
+    const statement = "ep1-statement-secondary";
+    const canAsk = s => availableQuestions(s.anselm, statement).some(q => q.id === "agnes");
+    let state = reduce(createInitialState(), { type: "START_EPISODE", episodeId });
+    state = reduce(state, { type: "GO_TO_SCENE", sceneId: chapel.id });
+    state = reduce(state, { type: "COLLECT_HOTSPOT", hotspotId: "ep1-hotspot-ring-staff" });
+    state = reduce(state, { type: "COLLECT_HOTSPOT", hotspotId: widow.id });
+    assert.equal(state.currentSceneId, meeting.id);
+    for (const line of meeting.lines.slice(1)) state = reduce(state, { type: "ADVANCE_DIALOGUE" });
+    const branches = meeting.finalChoices.map(choice => reduce(state, { type: "GO_TO_SCENE", sceneId: choice.targetSceneId }));
+    const leave = branches.find(s => s.currentSceneId === chapel.id);
+    assert.equal(canAsk(leave), false);
+    const bridge = branches.find(s => s.currentSceneId === "ep1-agnes-bridge");
+    state = reduce(migrateGameState(JSON.parse(JSON.stringify(bridge))), { type: "CONTINUE_GAME" });
+    for (const line of getScene(state.currentSceneId).lines) state = reduce(state, { type: "ADVANCE_DIALOGUE" });
+    assert.equal(state.currentSceneId, chapel.id);
+    assert.deepEqual(state.unlockedEvidenceIdsByEpisode[episodeId], ["ep1-ring-staff"]);
+    assert.equal(canAsk(state), true);
+    const lines = testimony(episodeId).contradictions.find(c => c.statementId === statement).successFeedbackLines;
+    assert.ok(anselmFinding({ ...state.anselm, asked: ["agnes"] }, statement, lines).some(line => line.text.includes("Agnes")));
+    assert.equal(canAsk(reduce(state, { type: "REPLAY_EPISODE", episodeId })), false);
+  }
+
   // Play through the mill puzzle, an evidentiary recovery, the receipt and the seal.
   {
     const { deliveryError, mills, destinations } = await server.ssrLoadModule("/src/game/anselm.ts");

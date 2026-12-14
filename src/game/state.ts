@@ -234,6 +234,7 @@ function enterScene(state: GameState, sceneId: string, feedback?: string, feedba
 
   const enteredState: GameState = {
     ...state,
+    anselm: scene.id === "ep1-agnes-bridge" ? { ...state.anselm, heardBridgeStory: true } : state.anselm,
     appMode: sceneMode(scene),
     currentEpisodeId: scene.episodeId,
     currentSceneId: scene.id,
